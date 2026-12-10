@@ -9,54 +9,81 @@
     <link rel="stylesheet" href="../css/dashboard.css">
     <link rel="stylesheet" href="../css/baon-tracker.css">
 </head>
-<body class="app-page baon-tracker-page">
+<body class="app-page dark-glass-page baon-tracker-page">
 
     <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
 
     <!-- SIDEBAR -->
-    <aside class="sidebar" id="app-sidebar">
+    <aside class="sidebar dashboard-sidebar" id="app-sidebar" aria-label="Dashboard sidebar">
+        <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"></button>
+        <a class="dashboard-brand" href="dashboard.html" aria-label="AralKap dashboard">
+            <img src="../Icons/blue.svg" class="blue-icon" alt="">
+            <img src="../Icons/white.svg" class="white-icon" alt="">
+            <span>AralKap<small>STUDENT COMPANION</small></span>
+        </a>
 
-        <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"> ☰ </button>
-
-        <div class="brand">
-            <a href="../dashboard.html" class="landing-brand">
-                <img src="../Icons/blue.svg" class="blue-icon" alt="AralKap Logo">
-                <img src="../Icons/white.svg" class="white-icon" alt="AralKap Logo">
-                <h2>AralKap</h2>
+        <nav class="sidebar-nav dashboard-sidebar-nav" aria-label="Main navigation">
+            <a href="../dashboard.html" class="nav-link" aria-current="page">
+                <img src="../Icons/dashboard-lightmode.webp" class="nav-icon icon-lightmode" alt="Dashboard">
+                <img src="../Icons/dashboard-darkmode.webp" class="nav-icon icon-darkmode" alt="Dashboard">
+                <span class="nav-text">Dashboard</span>
             </a>
-            <p>Your Student Companion</p>
 
-        </div>
+            <a href="tasks.html#task-list-section" class="nav-link ">
+                <img src="../Icons/todo-lightmode.webp" class="nav-icon icon-lightmode" alt="Tasks">
+                <img src="../Icons/todo.webp" class="nav-icon icon-darkmode" alt="Tasks">
+                <span class="nav-text">My Tasks</span>
+            </a>
 
-        
-       <nav class="sidebar-nav">
-            <a href="../dashboard.html" class="nav-link"><span class="dashboard-nav-glyph">&#8962;</span><span class="nav-text">Dashboard</span></a>
-            <a href="tasks.html#task-list-section" class="nav-link"><span class="dashboard-nav-glyph">&#10003;</span><span class="nav-text">Tasks</span></a>
-            <a href="baon-tracker.html" class="nav-link active" aria-current="page"><span class="dashboard-nav-glyph">&#8369;</span><span class="nav-text">Baon Tracker</span></a>
-            <a href="Acassistant.html" class="nav-link"><span class="dashboard-nav-glyph">&#10022;</span><span class="nav-text">Acassistant</span></a>
-            <a href="reviewer.html" class="nav-link"><span class="dashboard-nav-glyph">&#9641;</span><span class="nav-text">Reviewer</span></a>
-            <a href="notifications.html" class="nav-link"><span class="dashboard-nav-glyph">&#128276;</span><span class="nav-text">Notifications</span><span class="notification-count" data-notification-count aria-live="polite" hidden></span></a>
+            <a href="baon-tracker.html" class="nav-link active">
+                <img src="../Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon Tracker">
+                <img src="../Icons/baon-darkmode.webp" class="nav-icon icon-darkmode" alt="Baon Tracker">
+                <span class="nav-text">Baon Tracker</span>
+            </a>
+
+            <a href="Acassistant.html" class="nav-link">
+                <img src="../Icons/aralkapAI-lightmode.webp" class="nav-icon icon-lightmode" alt="Acassistant">
+                <img src="../Icons/aralkapAI-darkmode.webp" class="nav-icon icon-darkmode" alt="Acassistant">
+                <span class="nav-text">Acassistant</span>
+            </a>
+
+            <a href="reviewer.html" class="nav-link">
+                <img src="../Icons/reviewer_blue.webp" class="nav-icon icon-lightmode" alt="Reviewer">
+                <img src="../Icons/reviewer_white.webp" class="nav-icon icon-darkmode" alt="Reviewer">
+                <span class="nav-text">Reviewer</span>
+            </a>
+
+            <a href="notifications.html" class="nav-link">
+                <img src="../Icons/notif-blue.webp" class="nav-icon icon-lightmode" alt="Notifications">
+                <img src="../Icons/notif-white.webp" class="nav-icon icon-darkmode" alt="Notifications">
+                <span class="nav-text">Notifications</span>
+                <span class="notification-count" data-notification-count aria-live="polite" hidden></span>
+            </a>
         </nav>
 
-            <div class="sidebar-footer">
-                <a class="sidebar-profile-link" href="profile.html">
-                    <img data-user-avatar data-fallback-avatar="../Icons/user.png" src="../Icons/user.png" alt="">
-                    <span class="nav-text">My Profile</span>
-                </a>
-                <a href="settings.html" class="nav-link"><span class="dashboard-nav-glyph">&#9881;</span><span class="nav-text">Settings</span></a>
-                <a href="/Pages/about.html" class="nav-link"><span class="dashboard-nav-glyph">?</span><span class="nav-text">Help / About</span></a>
-                <button class="nav-link logout-button" type="button" data-account-signout>
-
-                    <span class="nav-icon logout-icon">
-                        <img src="../Icons/logout.png" alt="Logout">
-                    </span>
-
-                    <span class="nav-text">Logout</span>
-                </button>
-            </div>
-
+        <div class="dashboard-sidebar-footer sidebar-footer">
+            <a class="sidebar-profile-link" href="Pages/profile.html">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="../Icons/user.png" alt="">
+                <span class="nav-text">My Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link">
+                <img src="../Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
+                <img src="../Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
+                <span class="nav-text">Settings</span>
+            </a>
+            <a href="about.html" class="nav-link">
+                <img src="../Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
+                <img src="../Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
+                <span class="nav-text">Help / About</span>
+            </a>
+            <button type="button" class="nav-link logout-button" data-account-signout>
+                <span class="nav-icon logout-icon">
+                    <img src="../Icons/door-blue.webp" class="icon-lightmode" alt=""><img src="../Icons/door-white.webp" class="icon-darkmode" alt="">
+                </span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
     </aside>
-
 
     <!-- MAIN CONTENT -->
     <main class="main-content">
@@ -553,7 +580,7 @@
                 );
                 return [
                     category,
-                    marker ? getComputedStyle(marker).backgroundColor : "#9333ea",
+                    marker ? getComputedStyle(marker).backgroundColor : "#0E367C",
                 ];
             }),
         );
@@ -803,3 +830,4 @@
 
 </body>
 </html>
+
