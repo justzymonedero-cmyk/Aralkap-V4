@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f8f7fb">
     <title>AralKap | Dashboard</title>
     <link rel="stylesheet" href="css/design.css">
-    <link rel="stylesheet" href="css/enhancedMagic.css">
+    <link rel="stylesheet" href="css/design-dashboard.css">
 </head>
 <body class="dashboard-page app-page">
     <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
@@ -60,19 +60,22 @@
 
         <div class="dashboard-sidebar-footer sidebar-footer">
             <a class="sidebar-profile-link" href="Pages/profile.html">
-                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="Icons/user.png" alt="">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="Icons/profile_icon_default.webp" alt="">
                 <span class="nav-text">My Profile</span>
             </a>
+            
             <a href="Pages/settings.html" class="nav-link">
                 <img src="Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
                 <img src="Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
                 <span class="nav-text">Settings</span>
             </a>
+
             <a href="Pages/about.html" class="nav-link">
                 <img src="Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
                 <img src="Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
                 <span class="nav-text">Help / About</span>
             </a>
+
             <button type="button" class="nav-link logout-button" data-account-signout>
                 <span class="nav-icon logout-icon">
                     <img src="Icons/door-blue.webp" class="icon-lightmode" alt=""><img src="Icons/door-white.webp" class="icon-darkmode" alt="">
@@ -174,7 +177,6 @@
             <section class="dashboard-section dashboard-module-card" id="dashboard-reviewers" aria-labelledby="dashboard-reviewers-title">
                 <div class="dashboard-section-heading dashboard-section-heading-compact">
                     <div>
-                        <span class="dashboard-section-index">04 / REVIEW</span>
                         <h2 id="dashboard-reviewers-title">Reviewer</h2>
                     </div>
                     <a class="dashboard-icon-link" href="Pages/reviewer.html" aria-label="Generate a reviewer">+</a>
