@@ -6,7 +6,6 @@
   <title>Login | AralKap</title>
 
   <link rel="stylesheet" href="css/design.css">
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
 </head>
 <body class="auth-split-page">
   <a class="auth-wordmark" href="index.html" aria-label="AralKap home">
@@ -48,17 +47,30 @@
                   required
               > 
 
-              <button class="password-toggle" type="button"data-toggle-password="login-password"aria-label="Show password">
-              <img src="Icons/show.png" alt=""> </button>
-
+              <button class="password-toggle" type="button" data-toggle-password="login-password" aria-label="Show password">
+                <img src="Icons/show.png" alt="">
+              </button>
             </div>
 
             <p class="form-message" id="login-message" role="status"></p>
             <button class="primary-button" type="submit">Log In <span>→</span></button>
-            <div class="auth-divider"> <span>OR</span> </div>
-            <div id="google-signin-button"></div>
+            <div class="auth-divider"><span>OR</span></div>
+            <div id="google-signin-button">
+              <button
+                id="google-login-btn"
+                type="button"
+                style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 16px; border: 1px solid #dadce0; border-radius: 10px; background: #ffffff; color: #1f1f1f; font: inherit; font-weight: 600; cursor: pointer;"
+              >
+                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                  <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                  <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                  <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                  <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                </svg>
+                <span>Continue with Google</span>
+              </button>
+            </div>
             <p class="form-message" id="google-message" role="status"></p>
-
           </form>
 
           <p class="switch-prompt">
@@ -91,61 +103,17 @@
       </footer>
     </section>
 
-    <section class="auth-brand-panel" aria-label="AralKap student dashboard preview">
-      <div class="auth-dashboard-preview">
-        <div class="preview-toolbar">
-          <span class="preview-app-mark">A</span>
-          <strong>AralKap</strong>
-          <span class="preview-toolbar-label">Student dashboard</span>
-          <span class="preview-avatar" aria-hidden="true">S</span>
-        </div>
-        <div class="preview-content">
-          <div class="preview-greeting">
-            <span class="preview-kicker">YOUR STUDENT LIFE</span>
-            <h2>A little more organized.</h2>
-            <p>Everything you need for this week, in one place.</p>
-          </div>
-          <div class="preview-summary">
-            <article>
-              <span>Baon balance</span>
-              <strong>₱2,450</strong>
-              <small><i></i> Looking good this week</small>
-            </article>
-            <article>
-              <span>Tasks completed</span>
-              <strong>8 <small>/ 10</small></strong>
-              <small>You're nearly there</small>
-            </article>
-          </div>
-          <div class="preview-tasks">
-            <div class="preview-card-heading">
-              <strong>This week's tasks</strong>
-              <span>View all&nbsp; →</span>
-            </div>
-            <div class="preview-task-row">
-              <span class="preview-check">✓</span>
-              <span>Review lecture notes</span>
-              <small>Today</small>
-            </div>
-            <div class="preview-task-row">
-              <span class="preview-check"></span>
-              <span>Finish project outline</span>
-              <small>Tomorrow</small>
-            </div>
-            <div class="preview-task-row">
-              <span class="preview-check"></span>
-              <span>Prepare for quiz</span>
-              <small>Friday</small>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="auth-benefits" aria-label="AralKap benefits">
-        <p><span>✓</span> Keep classes, tasks, and deadlines in one clear list.</p>
-        <p><span>✓</span> Track your baon and everyday spending.</p>
-        <p><span>✓</span> Get study support whenever you need it.</p>
+            <section class="auth-brand-panel" aria-label="AralKap student dashboard preview">
+      <div class="auth-dashboard-preview" style="padding: 0; overflow: hidden;">
+        <img
+          src="Icons/dashboardpreview.png"
+          alt="AralKap student dashboard preview"
+          style="width: 100%; height: auto; display: block;"
+        >
       </div>
     </section>
+
+
   </main>
   <script src="javascript.js"></script>
 
@@ -155,6 +123,8 @@
       browserLocalPersistence,
       setPersistence,
       signInWithEmailAndPassword,
+      GoogleAuthProvider,
+      signInWithPopup,
       reload,
       sendPasswordResetEmail,
       sendEmailVerification
@@ -171,7 +141,7 @@
 
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      e.stopImmediatePropagation(); // Prevents old placeholder script from running
+      e.stopImmediatePropagation();
       loginMessage.textContent = "Logging in...";
       loginMessage.style.color = "inherit";
 
@@ -220,7 +190,47 @@
       }
     }, true);
 
-    // 2. FORGOT PASSWORD HANDLER
+    // 2. GOOGLE SIGN-IN HANDLER
+    const googleBtn = document.getElementById("google-login-btn");
+    const googleMessage = document.getElementById("google-message");
+    const googleProvider = new GoogleAuthProvider();
+    googleProvider.setCustomParameters({ prompt: "select_account" });
+
+    googleBtn.addEventListener("click", async () => {
+      googleMessage.textContent = "Connecting to Google...";
+      googleMessage.style.color = "inherit";
+      googleBtn.disabled = true;
+
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+        const result = await signInWithPopup(auth, googleProvider);
+        const token = await result.user.getIdTokenResult(true);
+
+        if (["super_admin", "admin"].includes(token.claims.role)) {
+          window.location.replace("admin/dashboard.html");
+          return;
+        }
+
+        googleMessage.textContent = "Signed in with Google! Redirecting...";
+        googleMessage.style.color = "#188038";
+
+        setTimeout(() => {
+          window.location.href = "dashboard.html";
+        }, 800);
+      } catch (error) {
+        googleBtn.disabled = false;
+        if (error.code === "auth/popup-closed-by-user") {
+          googleMessage.textContent = "Google sign-in was cancelled.";
+        } else if (error.code === "auth/unauthorized-domain") {
+          googleMessage.textContent = "Add this domain to Firebase Console > Authentication > Authorized domains.";
+        } else {
+          googleMessage.textContent = error.message || "Google sign-in failed. Please try again.";
+        }
+        googleMessage.style.color = "#d93025";
+      }
+    });
+
+    // 3. FORGOT PASSWORD HANDLER
     const forgotForm = document.getElementById("forgot-form");
     const forgotEmail = document.getElementById("forgot-email");
     const forgotMessage = document.getElementById("forgot-message");
@@ -241,6 +251,5 @@
       }
     }, true);
   </script>
- 
 </body>
 </html>

@@ -72,6 +72,24 @@
                         <button class="primary-button" type="submit">
                             Continue to User Information <span>→</span>
                         </button>
+
+                        <div class="auth-divider"><span>OR</span></div>
+                        <div id="google-signin-button">
+                            <button
+                                id="google-signup-btn"
+                                type="button"
+                                style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 11px 16px; border: 1px solid #dadce0; border-radius: 10px; background: #ffffff; color: #1f1f1f; font: inherit; font-weight: 600; cursor: pointer;"
+                            >
+                                <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                                    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+                                    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+                                    <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+                                    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+                                </svg>
+                                <span>Continue with Google</span>
+                            </button>
+                        </div>
+                        <p class="form-message" id="google-message" role="status"></p>
                     </form>
 
                     <section id="verification-view" class="signup-verification" hidden>
@@ -208,61 +226,17 @@
             </footer>
         </section>
 
-        <section class="auth-brand-panel" aria-label="AralKap student dashboard preview">
-            <div class="auth-dashboard-preview">
-                <div class="preview-toolbar">
-                    <span class="preview-app-mark">A</span>
-                    <strong>AralKap</strong>
-                    <span class="preview-toolbar-label">Student dashboard</span>
-                    <span class="preview-avatar" aria-hidden="true">S</span>
-                </div>
-                <div class="preview-content">
-                    <div class="preview-greeting">
-                        <span class="preview-kicker">YOUR STUDENT LIFE</span>
-                        <h2>A little more organized.</h2>
-                        <p>Everything you need for this week, in one place.</p>
-                    </div>
-                    <div class="preview-summary">
-                        <article>
-                            <span>Baon balance</span>
-                            <strong>₱2,450</strong>
-                            <small><i></i> Looking good this week</small>
-                        </article>
-                        <article>
-                            <span>Tasks completed</span>
-                            <strong>8 <small>/ 10</small></strong>
-                            <small>You're nearly there</small>
-                        </article>
-                    </div>
-                    <div class="preview-tasks">
-                        <div class="preview-card-heading">
-                            <strong>This week's tasks</strong>
-                            <span>View all&nbsp; →</span>
-                        </div>
-                        <div class="preview-task-row">
-                            <span class="preview-check">✓</span>
-                            <span>Review lecture notes</span>
-                            <small>Today</small>
-                        </div>
-                        <div class="preview-task-row">
-                            <span class="preview-check"></span>
-                            <span>Finish project outline</span>
-                            <small>Tomorrow</small>
-                        </div>
-                        <div class="preview-task-row">
-                            <span class="preview-check"></span>
-                            <span>Prepare for quiz</span>
-                            <small>Friday</small>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="auth-benefits" aria-label="AralKap benefits">
-                <p><span>✓</span> Keep classes, tasks, and deadlines in one clear list.</p>
-                <p><span>✓</span> Track your baon and everyday spending.</p>
-                <p><span>✓</span> Get study support whenever you need it.</p>
+                      <section class="auth-brand-panel" aria-label="AralKap student dashboard preview">
+            <div class="auth-dashboard-preview" style="padding: 0; overflow: hidden;">
+                <img
+                    src="Icons/dashboardpreview.png"
+                    alt="AralKap student dashboard preview"
+                    style="width: 100%; height: auto; display: block;"
+                >
             </div>
         </section>
+
+
 
     </main>
 
@@ -271,7 +245,18 @@
     <script type="module">
         import { auth, db } from "./firebase-config.js";
         import { getStudentInformationStatus, normalizeYearLevel } from "./modules/student/student-information.js";
-        import { browserLocalPersistence, createUserWithEmailAndPassword, deleteUser, onAuthStateChanged, reload, sendEmailVerification, setPersistence } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+        import {
+            browserLocalPersistence,
+            createUserWithEmailAndPassword,
+            deleteUser,
+            getAdditionalUserInfo,
+            GoogleAuthProvider,
+            onAuthStateChanged,
+            reload,
+            sendEmailVerification,
+            setPersistence,
+            signInWithPopup
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
         import { doc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
 
         const signupForm = document.getElementById("signup-form");
@@ -285,10 +270,13 @@
         const passwordInput = document.getElementById("signup-password");
         const termsAgreementInput = document.getElementById("signup-terms-agreement");
         const messageBox = document.getElementById("signup-message");
+        const googleSignupBtn = document.getElementById("google-signup-btn");
+        const googleMessage = document.getElementById("google-message");
         const userInfoMessage = document.getElementById("user-info-message");
         const verificationMessage = document.getElementById("verification-message");
         const verificationEmail = document.getElementById("verification-email");
         const studentInfoMessage = document.getElementById("student-info-message");
+        const studentSubmitButton = studentAccountForm.querySelector('button[type="submit"]');
         const checkVerificationButton = document.getElementById("check-verification-button");
         const resendVerificationButton = document.getElementById("resend-verification-button");
         const backToSignupButton = document.getElementById("back-to-signup-button");
@@ -307,6 +295,7 @@
 
         let newUser = null;
         let pendingSignup = null;
+        let pendingGoogleOnboarding = null;
         let pendingUserInformation = null;
         let accountReady = false;
         let activeCollegeIndex = -1;
@@ -436,6 +425,7 @@
             studentAccountForm.hidden = true;
             verificationView.hidden = true;
             messageBox.textContent = "";
+            googleMessage.textContent = "";
         }
 
         function showUserInformation() {
@@ -454,6 +444,9 @@
             userInfoForm.hidden = true;
             studentAccountForm.hidden = false;
             verificationView.hidden = true;
+            studentSubmitButton.innerHTML = pendingSignup
+                ? "Create account &amp; verify email <span>→</span>"
+                : "Complete account setup <span>→</span>";
         }
 
         function showAccountReady() {
@@ -487,8 +480,8 @@
             return error.message || "Signup could not be completed. Please try again.";
         }
 
-        function populateSignupForms(profile) {
-            userFullNameInput.value = profile.fullName || "";
+        function populateSignupForms(profile, fallbackName = "") {
+            userFullNameInput.value = profile.fullName || fallbackName || "";
             userAgeInput.value = profile.age === undefined || profile.age === null ? "" : profile.age;
             userGenderInput.value = profile.gender || "";
             collegeInput.value = profile.college || "";
@@ -504,9 +497,9 @@
             document.getElementById("student-year-level").value = profile.yearLevel || "";
         }
 
-        async function showSignupCompletionStep(user) {
+        async function showSignupCompletionStep(user, { isInitialGoogleOnboarding = false } = {}) {
             const status = await getStudentInformationStatus(user);
-            populateSignupForms(status.profile);
+            populateSignupForms(status.profile, user.displayName || "");
 
             if (status.complete) {
                 showAccountReady();
@@ -516,8 +509,11 @@
             if (status.missingUserInformation.length > 0) {
                 pendingUserInformation = null;
                 showUserInformation();
-                userInfoMessage.textContent = `Please complete: ${status.missingUserInformation.join(", ")}.`;
-                userInfoMessage.style.color = "#d93025";
+                if (!isInitialGoogleOnboarding) {
+                    userInfoMessage.textContent = `Please complete: ${status.missingUserInformation.join(", ")}.`;
+                    userInfoMessage.style.color = "#d93025";
+                }
+                userFullNameInput.focus();
                 return;
             }
 
@@ -527,9 +523,73 @@
                 gender: status.profile.gender
             };
             showStudentInformation();
-            studentInfoMessage.textContent = `Please complete: ${status.missingStudentAccount.join(", ")}.`;
-            studentInfoMessage.style.color = "#d93025";
+            if (!isInitialGoogleOnboarding) {
+                studentInfoMessage.textContent = `Please complete: ${status.missingStudentAccount.join(", ")}.`;
+                studentInfoMessage.style.color = "#d93025";
+            }
+            collegeInput.focus();
         }
+
+        // GOOGLE SIGN-UP HANDLER
+        const googleProvider = new GoogleAuthProvider();
+        googleProvider.setCustomParameters({ prompt: "select_account" });
+
+        googleSignupBtn.addEventListener("click", async () => {
+            messageBox.textContent = "";
+            googleMessage.textContent = "";
+
+            if (!termsAgreementInput.checked) {
+                googleMessage.textContent = "You must agree to the Terms and Conditions and Privacy and Information notice to sign up.";
+                googleMessage.style.color = "#d93025";
+                termsAgreementInput.focus();
+                return;
+            }
+
+            googleMessage.textContent = "Connecting to Google...";
+            googleMessage.style.color = "inherit";
+            googleSignupBtn.disabled = true;
+
+            try {
+                await setPersistence(auth, browserLocalPersistence);
+                const result = await signInWithPopup(auth, googleProvider);
+                const additionalInfo = getAdditionalUserInfo(result);
+                const token = await result.user.getIdTokenResult(true);
+
+                if (["super_admin", "admin"].includes(token.claims.role)) {
+                    window.location.replace("admin/dashboard.html");
+                    return;
+                }
+
+                newUser = result.user;
+                pendingSignup = null;
+                pendingGoogleOnboarding = {
+                    isNewUser: Boolean(additionalInfo?.isNewUser),
+                    termsAcceptedAt: new Date()
+                };
+
+                const status = await getStudentInformationStatus(result.user);
+                if (status.complete) {
+                    googleMessage.textContent = "Welcome back! Redirecting to dashboard...";
+                    googleMessage.style.color = "#188038";
+                    setTimeout(() => {
+                        window.location.href = "dashboard.html";
+                    }, 800);
+                    return;
+                }
+
+                await showSignupCompletionStep(result.user, { isInitialGoogleOnboarding: true });
+            } catch (error) {
+                googleSignupBtn.disabled = false;
+                if (error.code === "auth/popup-closed-by-user") {
+                    googleMessage.textContent = "Google sign-up was cancelled.";
+                } else if (error.code === "auth/unauthorized-domain") {
+                    googleMessage.textContent = "Add this domain to Firebase Console > Authentication > Authorized domains.";
+                } else {
+                    googleMessage.textContent = error.message || "Google sign-up failed. Please try again.";
+                }
+                googleMessage.style.color = "#d93025";
+            }
+        });
 
         if (new URLSearchParams(window.location.search).get("signup") === "verify") {
             onAuthStateChanged(auth, async (user) => {
@@ -564,6 +624,7 @@
             e.preventDefault();
             e.stopImmediatePropagation();
             messageBox.textContent = "";
+            googleMessage.textContent = "";
 
             if (!termsAgreementInput.checked) {
                 messageBox.textContent = "You must agree to the Terms and Conditions and Privacy and Information notice to sign up.";
@@ -577,6 +638,7 @@
                 password: passwordInput.value,
                 termsAcceptedAt: new Date()
             };
+            pendingGoogleOnboarding = null;
             userInfoMessage.textContent = "";
             studentInfoMessage.textContent = "";
             showUserInformation();
@@ -713,6 +775,18 @@
                         allowanceBalance: 0,
                         createdAt: new Date()
                     });
+                } else if (pendingGoogleOnboarding) {
+                    Object.assign(profileData, {
+                        termsAccepted: true,
+                        privacyNoticeAcknowledged: true,
+                        termsAcceptedAt: pendingGoogleOnboarding.termsAcceptedAt
+                    });
+                    if (pendingGoogleOnboarding.isNewUser) {
+                        Object.assign(profileData, {
+                            allowanceBalance: 0,
+                            createdAt: new Date()
+                        });
+                    }
                 }
 
                 try {
@@ -749,6 +823,7 @@
                     return;
                 }
 
+                pendingGoogleOnboarding = null;
                 showAccountReady();
             } catch (error) {
                 console.error("[AralKap signup] Registration failed.", {
