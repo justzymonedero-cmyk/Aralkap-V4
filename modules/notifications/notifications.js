@@ -433,19 +433,24 @@ function createPopup() {
 }
 
 function updateBadges(unreadCount, unavailable = false) {
+  const count = Number(unreadCount) || 0;
+  const hasUnread = !unavailable && count > 0;
+
   document.querySelectorAll("[data-notification-count]").forEach((badge) => {
-    badge.hidden = !unavailable && !unreadCount;
-    badge.classList.toggle("is-error", unavailable);
-    badge.textContent = unavailable ? "!" : unreadCount > 99 ? "99+" : String(unreadCount || 0);
+    badge.hidden = !hasUnread;
+    badge.classList.remove("is-error");
+    badge.textContent = hasUnread ? (count > 99 ? "99+" : String(count)) : "";
+
     const link = badge.closest("a");
     if (link) {
       link.setAttribute(
         "aria-label",
-        unavailable ? "Notifications unavailable" : `Notifications, ${unreadCount || 0} unread`,
+        hasUnread ? `Notifications, ${count} unread` : "Notifications",
       );
     }
   });
 }
+
 
 function setStatus(message, type) {
   if (!statusElement) return;
