@@ -7959,4 +7959,12 @@ body.app-page:not(.dashboard-page) .main-content.feature-page .help-intro {
   color: #fff;
 }
 
+.money-icon{
+  height: 60px;
+  width: 75px;
+}
 
+.cute-icon{
+  height: 50px;
+  width: 55px;
+}
