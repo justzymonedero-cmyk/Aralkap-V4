@@ -7,44 +7,83 @@
   <title>Help &amp; About | AralKap</title>
   <link rel="stylesheet" href="../css/design.css">
   <link rel="stylesheet" href="../css/dashboard.css">
-  <link rel="stylesheet" href="../css/about-feedback.css">
 </head>
 <body class="app-page">
   <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
-  <aside class="sidebar" id="app-sidebar" aria-label="Student navigation">
-    <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar"
-      aria-expanded="false" aria-controls="app-sidebar"></button>
-    <div class="brand">
-      <a href="../dashboard.html" class="landing-brand">
-        <img src="../Icons/blue.svg" class="blue-icon" alt="">
-        <img src="../Icons/white.svg" class="white-icon" alt="">
-        <h2>AralKap</h2>
-      </a>
-      <p>Your Student Companion</p>
-    </div>
-    <nav class="sidebar-nav" aria-label="Main navigation">
-      <a href="../dashboard.html" class="nav-link"><span class="dashboard-nav-glyph">&#9632;</span><span class="nav-text">Dashboard</span></a>
-      <a href="tasks.html#task-list-section" class="nav-link"><span class="dashboard-nav-glyph">&#10003;</span><span class="nav-text">Tasks</span></a>
-      <a href="baon-tracker.html" class="nav-link"><span class="dashboard-nav-glyph">&#8369;</span><span class="nav-text">Baon Tracker</span></a>
-      <a href="Acassistant.html" class="nav-link"><span class="dashboard-nav-glyph">&#10022;</span><span class="nav-text">Acassistant</span></a>
-      <a href="reviewer.html" class="nav-link"><span class="dashboard-nav-glyph">&#9641;</span><span class="nav-text">Reviewer</span></a>
-      <a href="notifications.html" class="nav-link"><span class="dashboard-nav-glyph">&#128276;</span><span class="nav-text">Notifications</span></a>
-    </nav>
-    <div class="sidebar-footer">
-      <a class="sidebar-profile-link" href="profile.html">
-        <img data-user-avatar data-fallback-avatar="../Icons/user.png" src="../Icons/user.png" alt="">
-        <span class="nav-text">My Profile</span>
-      </a>
-      <a href="settings.html" class="nav-link"><span class="dashboard-nav-glyph">&#9881;</span><span class="nav-text">Settings</span></a>
-      <a href="/Pages/about.html" class="nav-link"><span class="dashboard-nav-glyph">?</span><span class="nav-text">Help / About</span></a>
-      <button class="nav-link logout-button" type="button" data-account-signout>
-        <span class="dashboard-nav-glyph">&#8618;</span><span class="nav-text">Logout</span>
-      </button>
-    </div>
-  </aside>
+ <aside class="sidebar dashboard-sidebar" id="app-sidebar" aria-label="Dashboard sidebar">
+        <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"></button>
+        <a class="dashboard-brand" href="dashboard.html" aria-label="AralKap dashboard">
+            <img src="../Icons/blue.svg" class="blue-icon" alt="">
+            <img src="../Icons/white.svg" class="white-icon" alt="">
+            <span>AralKap<small>STUDENT COMPANION</small></span>
+        </a>
+
+        <nav class="sidebar-nav dashboard-sidebar-nav" aria-label="Main navigation">
+            <a href="../dashboard.html" class="nav-link" aria-current="page">
+                <img src="../Icons/dashboard-lightmode.webp" class="nav-icon icon-lightmode" alt="Dashboard">
+                <img src="../Icons/dashboard-darkmode.webp" class="nav-icon icon-darkmode" alt="Dashboard">
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="tasks.html#task-list-section" class="nav-link ">
+                <img src="../Icons/todo-lightmode.webp" class="nav-icon icon-lightmode" alt="Tasks">
+                <img src="../Icons/todo.webp" class="nav-icon icon-darkmode" alt="Tasks">
+                <span class="nav-text">My Tasks</span>
+            </a>
+
+            <a href="baon-tracker.html" class="nav-link">
+                <img src="../Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon Tracker">
+                <img src="../Icons/baon-darkmode.webp" class="nav-icon icon-darkmode" alt="Baon Tracker">
+                <span class="nav-text">Baon Tracker</span>
+            </a>
+
+            <a href="Acassistant.html" class="nav-link">
+                <img src="../Icons/aralkapAI-lightmode.webp" class="nav-icon icon-lightmode" alt="Acassistant">
+                <img src="../Icons/aralkapAI-darkmode.webp" class="nav-icon icon-darkmode" alt="Acassistant">
+                <span class="nav-text">Acassistant</span>
+            </a>
+
+            <a href="reviewer.html" class="nav-link">
+                <img src="../Icons/reviewer_blue.webp" class="nav-icon icon-lightmode" alt="Reviewer">
+                <img src="../Icons/reviewer_white.webp" class="nav-icon icon-darkmode" alt="Reviewer">
+                <span class="nav-text">Reviewer</span>
+            </a>
+
+            <a href="notifications.html" class="nav-link">
+                <img src="../Icons/notif-blue.webp" class="nav-icon icon-lightmode" alt="Notifications">
+                <img src="../Icons/notif-white.webp" class="nav-icon icon-darkmode" alt="Notifications">
+                <span class="nav-text">Notifications</span>
+                <span class="notification-count" data-notification-count aria-live="polite" hidden></span>
+            </a>
+        </nav>
+
+        <div class="dashboard-sidebar-footer sidebar-footer">
+            <a class="sidebar-profile-link" href="profile.html">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="../Icons/user.png" alt="">
+                <span class="nav-text">My Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link">
+                <img src="../Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
+                <img src="../Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
+                <span class="nav-text">Settings</span>
+            </a>
+            <a href="about.html" class="nav-link active">
+                <img src="../Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
+                <img src="../Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
+                <span class="nav-text">Help / About</span>
+            </a>
+            <button type="button" class="nav-link logout-button" data-account-signout>
+                <span class="nav-icon logout-icon">
+                    <img src="../Icons/door-blue.webp" class="icon-lightmode" alt=""><img src="../Icons/door-white.webp" class="icon-darkmode" alt="">
+                </span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
+    </aside>
 
   <main class="main-content feature-page">
     <label for="sidebar-toggle" class="mobile-sidebar-overlay" aria-hidden="true"></label>
+    <div class="help-layout">
     <header class="dashboard-header">
       <div class="header-leading">
         <button type="button" class="dashboard-mobile-menu" aria-label="Open navigation"
@@ -57,42 +96,51 @@
       </div>
     </header>
 
-    <section class="content-card feature-intro">
+    <section class="content-card feature-intro help-intro">
       <span class="feature-eyebrow">ABOUT ARALKAP</span>
       <h2>Your student life, in one organized place.</h2>
       <p>AralKap is a student productivity and learning companion that brings study planning, allowance tracking, and learning tools together to help college students stay organized.</p>
     </section>
 
-    <section class="content-card" aria-labelledby="student-tools-heading">
-      <h2 id="student-tools-heading">Student tools</h2>
-      <ul>
-        <li><a href="../dashboard.html">Dashboard</a> provides an overview of your student workspace.</li>
-        <li><a href="tasks.html">Tasks</a> helps you record assignments, deadlines, and priorities.</li>
-        <li><a href="baon-tracker.html">Baon Tracker</a> helps you review allowance and expenses.</li>
-        <li><a href="Acassistant.html">Acassistant</a> provides the app's AI assistance feature.</li>
-        <li><a href="reviewer.html">Reviewer</a> helps create and manage study materials.</li>
-        <li><a href="notifications.html">Notifications</a> shows published announcements.</li>
-      </ul>
-    </section>
+    <section class="help-guide" aria-labelledby="help-guide-heading">
+      <div class="help-guide-heading">
+        <span class="feature-eyebrow">QUICK GUIDE</span>
+        <h2 id="help-guide-heading">Learn more about AralKap</h2>
+        <p>Choose a topic to see how each part of your student space works.</p>
+      </div>
 
-    <section class="content-card" aria-labelledby="using-aralkap-heading">
-      <h2 id="using-aralkap-heading">How to use AralKap</h2>
-      <p>Use the sidebar to open a module. Add or review your tasks, transactions, questions, and learning materials there, then return to the Dashboard for an overview. Use Settings to manage the preferences currently available in the app.</p>
-    </section>
+      <div class="help-accordion-list">
+        <details class="help-accordion">
+          <summary>What tools are available in AralKap?</summary>
+          <ul>
+            <li><a href="../dashboard.html">Dashboard</a> provides an overview of your student workspace.</li>
+            <li><a href="tasks.html">Tasks</a> helps you record assignments, deadlines, and priorities.</li>
+            <li><a href="baon-tracker.html">Baon Tracker</a> helps you review allowance and expenses.</li>
+            <li><a href="Acassistant.html">Acassistant</a> provides the app's AI assistance feature.</li>
+            <li><a href="reviewer.html">Reviewer</a> helps create and manage study materials.</li>
+            <li><a href="notifications.html">Notifications</a> shows published announcements.</li>
+          </ul>
+        </details>
 
-    <section class="content-card" aria-labelledby="privacy-heading">
-      <h2 id="privacy-heading">Privacy and data</h2>
-      <p>Firebase Authentication identifies your account. Student data is associated with your authenticated UID, and Firestore Security Rules control access to that data. Acassistant prompts are sent to its configured AI service; avoid including sensitive personal information in prompts.</p>
-      <p>For the public overview of AralKap, visit <a href="../aboutus.html">About AralKap</a>.</p>
-    </section>
+        <details class="help-accordion">
+          <summary>How do I use AralKap?</summary>
+          <p>Use the sidebar to open a module. Add or review your tasks, transactions, questions, and learning materials there, then return to the Dashboard for an overview. Use Settings to manage the preferences currently available in the app.</p>
+        </details>
 
-    <section class="content-card" aria-labelledby="feedback-heading">
-      <h2 id="feedback-heading">Have a concern or suggestion?</h2>
-      <p>Help us improve AralKap! Report bugs, share suggestions, or tell us about your experience.</p>
-      <button class="feature-primary-button" id="open-feedback" type="button" data-open-feedback>
-        Send Feedback
-      </button>
+        <details class="help-accordion">
+          <summary>How is my information handled?</summary>
+          <p>Firebase Authentication identifies your account. Student data is associated with your authenticated UID, and Firestore Security Rules control access to that data. Acassistant prompts are sent to its configured AI service; avoid including sensitive personal information in prompts.</p>
+          <p>For the public overview of AralKap, visit <a href="../aboutus.html">About AralKap</a>.</p>
+        </details>
+
+        <details class="help-accordion">
+          <summary>How can I send feedback?</summary>
+          <p>Help us improve AralKap! Report bugs, share suggestions, or tell us about your experience.</p>
+          <button class="feature-primary-button about-feedback-open" id="open-feedback" type="button" data-open-feedback>Send Feedback</button>
+        </details>
+      </div>
     </section>
+    </div>
   </main>
 
   <dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-title"
