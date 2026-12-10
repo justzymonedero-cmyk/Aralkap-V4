@@ -1,501 +1,632 @@
-import { auth, db } from "../../firebase-config.js";
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
-import {
-  Timestamp,
-  collection,
-  doc,
-  onSnapshot,
-  query,
-  serverTimestamp,
-  setDoc,
-  where,
-} from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+// One shared notification pattern keeps action feedback clear and consistent.
+window.showAppNotification = function (title, message, type = "info") {
+  let region = document.querySelector("[data-notification-region]");
+  if (!region) {
+    region = document.createElement("div");
+    region.className = "app-notification-region";
+    region.dataset.notificationRegion = "";
+    region.setAttribute("aria-label", "Notifications");
+    document.body.append(region);
+  }
+  const notice = document.createElement("section");
+  notice.className = `app-notification app-notification--${type}`;
+  notice.setAttribute("role", type === "error" ? "alert" : "status");
+  const heading = document.createElement("strong");
+  heading.textContent = title;
+  const detail = document.createElement("span");
+  detail.textContent = message;
+  notice.append(heading, detail);
+  region.append(notice);
+  window.setTimeout(() => notice.remove(), 6000);
+};
 
-const isNotificationsPage = window.location.pathname.endsWith("/Pages/notifications.html");
-const notificationsList = document.getElementById("notifications-list");
-const statusElement = document.getElementById("notifications-status");
-const markAllButton = document.getElementById("mark-all-read");
-let currentUser = null;
-let announcements = [];
-let states = new Map();
-let announcementsReady = false;
-let statesReady = false;
-let announcementsError = null;
-let statesError = null;
-let activeAnnouncementListener = null;
-let stateListener = null;
-let refreshTimer = null;
-let expiryTimer = null;
-let popupDialog = null;
-let popupAnnouncement = null;
-let popupQueue = [];
-let queuedPopupIds = new Set();
-const expandedNotificationIds = new Set();
-let popupOpen = false;
-let selectedNotificationHandled = false;
+const isAppPage = document.body.classList.contains("app-page");
+const themeChoices = isAppPage
+  ? document.querySelectorAll("[data-theme-choice]")
+  : [];
+const supportedThemes = new Set(["light", "dark"]);
+const storedThemePreference = localStorage.getItem("aralkap-theme");
+const themePreference = supportedThemes.has(storedThemePreference)
+  ? storedThemePreference
+  : "light";
+if (storedThemePreference === "system") {
+  localStorage.setItem("aralkap-theme", themePreference);
+}
+let themeChangedOnThisPage = false;
+let currentAppUser = null;
+let pendingThemePreference = null;
+let persistAccountTheme = null;
 
-if (isNotificationsPage) {
-  markAllButton?.addEventListener("click", markAllAsRead);
-  const signOutButton = document.querySelector("[data-account-signout]");
-  signOutButton?.addEventListener("click", async () => {
-    signOutButton.disabled = true;
-    try {
-      await signOut(auth);
-      window.location.replace("../login.html");
-    } catch (error) {
-      console.error("Could not sign out from notifications:", error);
-      setStatus("Sign out failed. Please try again.", "error");
-      signOutButton.disabled = false;
-    }
+function applyTheme(preference) {
+  if (!isAppPage) return;
+  document.body.setAttribute("data-theme", preference);
+  document.body.setAttribute("data-theme-preference", preference);
+}
+
+function updateThemeChoices(preference) {
+  themeChoices.forEach((choice) => {
+    choice.checked = choice.value === preference;
   });
 }
 
-onAuthStateChanged(auth, async (user) => {
-  if (!user) {
-    if (isNotificationsPage) window.location.replace("../login.html");
-    return;
-  }
+if (isAppPage) {
+  applyTheme(themePreference);
+}
 
-  currentUser = user;
-  try {
-    const token = await user.getIdTokenResult(true);
-    if (!isStudentRole(token.claims.role)) {
-      if (isNotificationsPage) {
-        setStatus("Notifications are available to student accounts.", "error");
-        notificationsList.replaceChildren();
-      }
-      updateBadges(null, true);
-      return;
+themeChoices.forEach((choice) => {
+  choice.checked = choice.value === themePreference;
+  choice.addEventListener("change", () => {
+    if (!choice.checked || !supportedThemes.has(choice.value)) return;
+
+    themeChangedOnThisPage = true;
+    localStorage.setItem("aralkap-theme", choice.value);
+    applyTheme(choice.value);
+    if (persistAccountTheme) {
+      persistAccountTheme(choice.value);
+    } else {
+      pendingThemePreference = choice.value;
     }
-    subscribeToNotificationData();
-  } catch (error) {
-    console.error("Could not initialize student notifications:", error);
-    setStatus("Notifications could not be loaded. Check your connection and try again.", "error");
-    updateBadges(null, true);
-  }
+  });
 });
 
-function isStudentRole(role) {
-  return role === undefined || role === "" || role === "student";
-}
-
-window.addEventListener("beforeunload", () => {
-  activeAnnouncementListener?.();
-  stateListener?.();
-  window.clearInterval(refreshTimer);
-  window.clearTimeout(expiryTimer);
+window.addEventListener("storage", (event) => {
+  if (event.key !== "aralkap-theme" || !supportedThemes.has(event.newValue)) {
+    return;
+  }
+  applyTheme(event.newValue);
+  updateThemeChoices(event.newValue);
 });
 
-function subscribeToNotificationData() {
-  activeAnnouncementListener?.();
-  stateListener?.();
-  window.clearInterval(refreshTimer);
-  announcementsReady = false;
-  statesReady = false;
-  announcementsError = null;
-  statesError = null;
-  states = new Map();
-
-  stateListener = onSnapshot(
-    collection(db, "users", currentUser.uid, "notifications"),
-    (snapshot) => {
-      states = new Map(snapshot.docs.map((item) => [item.id, item.data()]));
-      statesError = null;
-      statesReady = true;
-      render();
-    },
-    (error) => {
-      states = new Map();
-      statesError = error;
-      statesReady = true;
-      console.error("Could not load notification read states:", error);
-      render();
-    },
-  );
-
-  refreshAnnouncements();
-  refreshTimer = window.setInterval(refreshAnnouncements, 30000);
-}
-
-function refreshAnnouncements() {
-  activeAnnouncementListener?.();
-  announcementsReady = false;
-  const now = Timestamp.now();
-  // Keep the query narrow; the client also checks the publication window before display.
-  const activeQuery = query(
-    collection(db, "announcements"),
-    where("status", "==", "published"),
-    where("publishAt", "<=", now),
-    where("expiresAt", ">", now),
-  );
-  activeAnnouncementListener = onSnapshot(
-    activeQuery,
-    (snapshot) => {
-      announcementsError = null;
-      announcements = snapshot.docs
-        .map((item) => ({ id: item.id, ...item.data() }))
-        .filter(isWithinPublicationWindow)
-        .sort((left, right) => timestampMillis(right.publishAt) - timestampMillis(left.publishAt));
-      announcementsReady = true;
-      render();
-    },
-    (error) => {
-      announcementsError = error;
-      announcementsReady = true;
-      console.error("Could not load published announcements:", error);
-      render();
-    },
-  );
-}
-
-function render() {
-  if (announcementsError) {
-    setStatus("Notifications could not be loaded. Check your connection and try again.", "error");
-    updateBadges(null, true);
-    if (isNotificationsPage) {
-      notificationsList.replaceChildren();
-      markAllButton.disabled = true;
-    }
-    return;
-  }
-  if (!announcementsReady || !statesReady) {
-    if (isNotificationsPage) setStatus("Loading notifications…", "loading");
-    return;
-  }
-
-  const stateUnavailable = Boolean(statesError);
-  const activeItems = announcements.filter(isWithinPublicationWindow);
-  const unread = stateUnavailable
-    ? []
-    : activeItems.filter((item) => !states.get(item.id)?.readAt);
-  if (stateUnavailable) {
-    popupQueue = [];
-    queuedPopupIds.clear();
-    if (popupDialog?.open) popupDialog.close();
-  } else if (popupAnnouncement) {
-    const popupState = states.get(popupAnnouncement.id) || {};
-    if (
-      !isWithinPublicationWindow(popupAnnouncement) ||
-      popupState.readAt ||
-      popupState.dismissedAt
-    ) {
-      if (popupDialog.open) popupDialog.close();
-    }
-  }
-  updateBadges(stateUnavailable ? null : unread.length, stateUnavailable);
-  clearTimeout(expiryTimer);
-  const nextExpiry = activeItems
-    .map((item) => timestampMillis(item.expiresAt))
-    .filter((value) => value > Date.now())
-    .sort((left, right) => left - right)[0];
-  if (nextExpiry) {
-    expiryTimer = window.setTimeout(render, Math.min(nextExpiry - Date.now() + 50, 2147483647));
-  }
-
-  if (isNotificationsPage) renderNotificationList(activeItems, stateUnavailable);
-  if (!stateUnavailable) queueUnreadAnnouncements(activeItems);
-}
-
-function renderNotificationList(items, stateUnavailable = false) {
-  notificationsList.replaceChildren();
-  markAllButton.disabled = stateUnavailable || !items.some((item) => !states.get(item.id)?.readAt);
-  if (!items.length) {
-    notificationsList.append(createElement("p", "notification-empty", "There are no published announcements right now."));
-    setStatus(
-      stateUnavailable
-        ? "Read/dismiss status is unavailable. Announcement state actions are disabled."
-        : "",
-      stateUnavailable ? "error" : "",
-    );
-    return;
-  }
-
-  const selectedId = new URLSearchParams(window.location.search).get("announcement");
-  items.forEach((item) => {
-    const state = states.get(item.id) || {};
-    const isRead = stateUnavailable ? null : Boolean(state.readAt);
-    const cardState = stateUnavailable ? " state-unavailable" : isRead ? " is-read" : " is-unread";
-    const card = createElement("article", `notification-item${cardState}`);
-    card.dataset.announcementId = item.id;
-    const heading = createElement("div", "notification-item-heading");
-    const title = createElement("button", "notification-title", item.title || "Announcement");
-    title.type = "button";
-    const details = createElement("div", "notification-details");
-    details.hidden = !expandedNotificationIds.has(item.id);
-    details.append(createElement("p", "", item.message || ""));
-    title.setAttribute("aria-expanded", String(!details.hidden));
-    title.addEventListener("click", async () => {
-      const willOpen = details.hidden;
-      details.hidden = !willOpen;
-      if (willOpen) expandedNotificationIds.add(item.id);
-      else expandedNotificationIds.delete(item.id);
-      title.setAttribute("aria-expanded", String(willOpen));
-      if (willOpen && !stateUnavailable && !states.get(item.id)?.readAt) {
-        try {
-          await writeNotificationState(item.id, "read");
-        } catch (error) {
-          console.error("Could not mark notification as read:", error);
-          setStatus("Could not update this notification. Please try again.", "error");
+const userAvatarImages = document.querySelectorAll("[data-user-avatar]");
+const sharedScriptUrl = document.currentScript?.src;
+if ((isAppPage || userAvatarImages.length) && sharedScriptUrl) {
+  Promise.all([
+    import(new URL("./firebase-config.js", sharedScriptUrl).href),
+    import("https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js"),
+    import("https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js"),
+    import(new URL("./modules/profile/profile-avatars.js", sharedScriptUrl).href),
+  ])
+    .then((modules) => {
+      const [
+        { auth, db },
+        { onAuthStateChanged },
+        { doc, getDoc, setDoc },
+        { getProfileAvatarUrl },
+      ] = modules;
+      let themeWriteQueue = Promise.resolve();
+      persistAccountTheme = (preference) => {
+        if (!currentAppUser) {
+          pendingThemePreference = preference;
+          return;
         }
-      }
-    });
-    const category = createElement("span", `notification-category notification-category--${categoryClass(item.type)}`, item.type || "Update");
-    heading.append(title, category);
+        const user = currentAppUser;
+        const savePreference = async () => {
+          if (localStorage.getItem("aralkap-theme") !== preference) return;
+          try {
+            await setDoc(
+              doc(db, "users", user.uid),
+              { appearance: { theme: preference } },
+              { merge: true },
+            );
+          } catch (error) {
+            console.error("Unable to save the account theme preference:", error);
+            window.showAppNotification?.(
+              "Theme preference not saved",
+              "Your theme was applied on this device but could not be saved to your account.",
+              "error",
+            );
+          }
+        };
+        themeWriteQueue = themeWriteQueue.then(savePreference, savePreference);
+      };
 
-    const preview = createElement("p", "notification-preview", previewText(item.message));
-    const meta = createElement("div", "notification-meta");
-    const date = formatDate(item.publishAt);
-    meta.append(
-      createElement("time", "", date),
-      createElement("span", "notification-read-status", stateUnavailable
-        ? "Read status unavailable"
-        : isRead ? "Read" : "Unread"),
-    );
+      onAuthStateChanged(auth, async (user) => {
+        if (!user) return;
 
-    const actions = createElement("div", "notification-item-actions");
-    if (stateUnavailable) {
-      const unavailable = createElement("button", "button-secondary", "Read actions unavailable");
-      unavailable.type = "button";
-      unavailable.disabled = true;
-      actions.append(unavailable);
-    } else if (!isRead) {
-      const readButton = createElement("button", "button-secondary", "Mark as read");
-      readButton.type = "button";
-      readButton.addEventListener("click", async () => {
-        readButton.disabled = true;
+        currentAppUser = user;
+        let accountData = {};
+        let accountDataLoaded = false;
         try {
-          await writeNotificationState(item.id, "read");
+          const profileSnapshot = await getDoc(doc(db, "users", user.uid));
+          accountData = profileSnapshot.exists() ? profileSnapshot.data() : {};
+          accountDataLoaded = true;
         } catch (error) {
-          console.error("Could not mark notification as read:", error);
-          setStatus("Could not update this notification. Please try again.", "error");
-          readButton.disabled = false;
+          console.error("Unable to load account preferences:", error);
+          if (isAppPage) {
+            window.showAppNotification?.(
+              "Account preferences unavailable",
+              "Your saved theme could not be loaded. The device preference is still active.",
+              "error",
+            );
+          }
+          if (!isAppPage && userAvatarImages.length) {
+            window.showAppNotification?.(
+              "Profile photo unavailable",
+              "Your account photo could not be loaded.",
+              "error",
+            );
+          }
         }
-      });
-      actions.append(readButton);
-    }
 
-    card.append(heading, preview, meta, details, actions);
-    notificationsList.append(card);
+        if (isAppPage) {
+          const accountTheme = accountData.appearance?.theme;
+          if (pendingThemePreference) {
+            const preference = pendingThemePreference;
+            pendingThemePreference = null;
+            persistAccountTheme(preference);
+          } else if (!themeChangedOnThisPage && supportedThemes.has(accountTheme)) {
+            localStorage.setItem("aralkap-theme", accountTheme);
+            applyTheme(accountTheme);
+            updateThemeChoices(accountTheme);
+          } else if (
+            accountDataLoaded &&
+            !themeChangedOnThisPage &&
+            accountTheme === "system"
+          ) {
+            persistAccountTheme(themePreference);
+          } else if (
+            accountDataLoaded &&
+            !themeChangedOnThisPage &&
+            !supportedThemes.has(accountTheme) &&
+            supportedThemes.has(storedThemePreference)
+          ) {
+            persistAccountTheme(storedThemePreference);
+          }
+        }
 
-    if (selectedId === item.id && !selectedNotificationHandled) {
-      selectedNotificationHandled = true;
-      expandedNotificationIds.add(item.id);
-      details.hidden = false;
-      title.setAttribute("aria-expanded", "true");
-      window.requestAnimationFrame(() => {
-        card.scrollIntoView({ behavior: "smooth", block: "center" });
-        title.focus();
-      });
-      if (!stateUnavailable && !isRead) {
-        writeNotificationState(item.id, "read").catch((error) => {
-          console.error("Could not mark opened notification as read:", error);
-          setStatus("Could not update this notification. Please try again.", "error");
+        const avatarURL = getProfileAvatarUrl(accountData.avatarId);
+        userAvatarImages.forEach((image) => {
+          image.onerror = () => {
+            image.onerror = null;
+            image.src = image.dataset.fallbackAvatar;
+          };
+          image.src = avatarURL || image.dataset.fallbackAvatar;
         });
+      });
+    })
+    .catch((error) => {
+      console.error("Unable to initialize account preferences:", error);
+      if (isAppPage) {
+        window.showAppNotification?.(
+          "Account preferences unavailable",
+          "Your account theme could not be synchronized. The device preference is still active.",
+          "error",
+        );
       }
-    }
-  });
-  setStatus(
-    stateUnavailable
-      ? `${items.length} published announcement${items.length === 1 ? "" : "s"} shown. Read/dismiss status is unavailable; actions are disabled.`
-      : `${items.length} published announcement${items.length === 1 ? "" : "s"}.`,
-    stateUnavailable ? "error" : "success",
-  );
-}
-
-async function markAllAsRead() {
-  if (statesError || !statesReady) {
-    setStatus("Read-state access is unavailable. Notifications were not changed.", "error");
-    markAllButton.disabled = true;
-    return;
-  }
-  const unreadIds = announcements
-    .filter(isWithinPublicationWindow)
-    .filter((item) => !states.get(item.id)?.readAt)
-    .map((item) => item.id);
-  if (!unreadIds.length) return;
-
-  markAllButton.disabled = true;
-  setStatus("Marking notifications as read…", "loading");
-  try {
-    for (let index = 0; index < unreadIds.length; index += 10) {
-      await Promise.all(unreadIds.slice(index, index + 10).map((id) => writeNotificationState(id, "read")));
-    }
-    setStatus("All notifications marked as read.", "success");
-  } catch (error) {
-    console.error("Could not mark all notifications as read:", error);
-    setStatus("Some notifications could not be updated. Please try again.", "error");
-    markAllButton.disabled = false;
-  }
-}
-
-async function writeNotificationState(announcementId, action) {
-  if (statesError || !statesReady) {
-    throw new Error("Read-state access is unavailable.");
-  }
-  const previous = states.get(announcementId) || {};
-  const field = action === "read" ? "readAt" : "dismissedAt";
-  if (previous[field]) return;
-
-  await setDoc(
-    doc(db, "users", currentUser.uid, "notifications", announcementId),
-    {
-      announcementId,
-      readAt: action === "read" ? serverTimestamp() : previous.readAt || null,
-      dismissedAt: action === "dismiss" ? serverTimestamp() : previous.dismissedAt || null,
-    },
-    { merge: true },
-  );
-  states.set(announcementId, {
-    ...previous,
-    announcementId,
-    [field]: Timestamp.now(),
-  });
-  render();
-}
-
-function queueUnreadAnnouncements(items) {
-  if (isNotificationsPage || !popupDialog) return;
-  items.forEach((item) => {
-    const state = states.get(item.id) || {};
-    if (!state.readAt && !state.dismissedAt && !queuedPopupIds.has(item.id)) {
-      queuedPopupIds.add(item.id);
-      popupQueue.push(item);
-    }
-  });
-  showNextPopup();
-}
-
-function showNextPopup() {
-  if (popupOpen || !popupQueue.length || isNotificationsPage) return;
-  while (popupQueue.length) {
-    const next = popupQueue.shift();
-    const state = states.get(next.id) || {};
-    if (!isWithinPublicationWindow(next) || state.readAt || state.dismissedAt) continue;
-    openPopup(next);
-    return;
-  }
-}
-
-function openPopup(item) {
-  popupAnnouncement = item;
-  popupOpen = true;
-  popupDialog.replaceChildren();
-
-  const panel = createElement("section", "announcement-popup-card");
-  const category = createElement("span", `notification-category notification-category--${categoryClass(item.type)}`, item.type || "Update");
-  const title = createElement("h2", "", item.title || "Announcement");
-  title.id = "announcement-popup-title";
-  const date = createElement("time", "announcement-popup-date", formatDate(item.publishAt));
-  const message = createElement("p", "announcement-popup-message", item.message || "");
-  const feedback = createElement("p", "announcement-popup-feedback");
-  feedback.setAttribute("role", "alert");
-  feedback.hidden = true;
-
-  const actions = createElement("div", "announcement-popup-actions");
-  const makeAction = (label, action, className = "button-secondary") => {
-    const button = createElement("button", className, label);
-    button.type = "button";
-    button.addEventListener("click", async () => {
-      button.disabled = true;
-      try {
-        await action();
-      } catch (error) {
-        console.error(`Could not ${label.toLowerCase()} announcement:`, error);
-        feedback.textContent = "This notification could not be updated. Please try again.";
-        feedback.hidden = false;
-        button.disabled = false;
+      if (!isAppPage && userAvatarImages.length) {
+        window.showAppNotification?.(
+          "Profile photo unavailable",
+          "Your account photo could not be loaded.",
+          "error",
+        );
       }
     });
-    actions.append(button);
+}
+
+const sidebarToggle = document.getElementById("sidebar-toggle");
+
+const studentSidebar = document.getElementById("app-sidebar");
+const currentStudentPath = normalizeNavigationPath(window.location.pathname);
+studentSidebar?.querySelectorAll(".sidebar-nav a, .sidebar-footer a").forEach((link) => {
+  const linkPath = normalizeNavigationPath(new URL(link.href, window.location.href).pathname);
+  const isCurrentPage = linkPath === currentStudentPath;
+  link.classList.toggle("active", isCurrentPage);
+  if (isCurrentPage) {
+    link.setAttribute("aria-current", "page");
+  } else {
+    link.removeAttribute("aria-current");
+  }
+});
+
+function normalizeNavigationPath(pathname) {
+  const normalized = pathname.replace(/\/+$/, "").toLowerCase();
+  return normalized || "/";
+}
+
+if (sidebarToggle) {
+  const mobileView = window.matchMedia("(max-width: 700px)");
+  const sidebar = document.getElementById("app-sidebar");
+  const sidebarButtons = document.querySelectorAll(
+    ".sidebar-collapse-button, .dashboard-mobile-menu",
+  );
+  const mobileMenuButton = document.querySelector(".dashboard-mobile-menu");
+
+  function updateSidebarButtons() {
+    sidebarButtons.forEach((button) => {
+      button.setAttribute("aria-expanded", String(sidebarToggle.checked));
+      button.setAttribute(
+        "aria-label",
+        mobileView.matches
+          ? (sidebarToggle.checked ? "Close navigation" : "Open navigation")
+          : (sidebarToggle.checked ? "Expand sidebar" : "Collapse sidebar"),
+      );
+    });
+  }
+
+  function syncSidebar() {
+    sidebarToggle.checked = mobileView.matches
+      ? false
+      : localStorage.getItem("sidebarCollapsed") === "true";
+    document.documentElement.classList.add("sidebar-ready");
+    updateSidebarButtons();
+  }
+
+  syncSidebar();
+
+  sidebarToggle.addEventListener("change", () => {
+    if (!mobileView.matches) {
+      localStorage.setItem("sidebarCollapsed", String(sidebarToggle.checked));
+    } else if (!sidebarToggle.checked) {
+      mobileMenuButton?.focus();
+    }
+    updateSidebarButtons();
+  });
+
+  sidebarButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const isOpening = !sidebarToggle.checked;
+      sidebarToggle.checked = isOpening;
+      sidebarToggle.dispatchEvent(new Event("change", { bubbles: true }));
+
+      if (mobileView.matches) {
+        if (isOpening) {
+          sidebar?.querySelector(".sidebar-nav a")?.focus();
+        } else {
+          mobileMenuButton?.focus();
+        }
+      }
+    });
+  });
+
+  sidebar?.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      if (mobileView.matches && sidebarToggle.checked) {
+        sidebarToggle.checked = false;
+        sidebarToggle.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileView.matches && sidebarToggle.checked) {
+      sidebarToggle.checked = false;
+      sidebarToggle.dispatchEvent(new Event("change", { bubbles: true }));
+      mobileMenuButton?.focus();
+    }
+  });
+
+  mobileView.addEventListener("change", syncSidebar);
+}
+
+function initializeAuthenticationViews() {
+  const authPage = document.querySelector(".auth-page");
+  if (!authPage) return;
+
+  const views = authPage.querySelectorAll(".auth-view");
+
+  function showView(viewId) {
+    views.forEach((view) => {
+      view.hidden = view.id !== viewId;
+    });
+
+    authPage.querySelectorAll(".form-message").forEach((message) => {
+      message.textContent = "";
+    });
+  }
+
+  authPage.querySelectorAll("[data-show]").forEach((button) => {
+    button.addEventListener("click", () => {
+      showView(button.dataset.show);
+    });
+  });
+
+  authPage.querySelectorAll("[data-toggle-password]").forEach((button) => {
+    button.addEventListener("click", () => {
+      const input = authPage.querySelector(`#${button.dataset.togglePassword}`);
+      if (!input) return;
+
+      const shouldShowPassword = input.type === "password";
+      input.type = shouldShowPassword ? "text" : "password";
+
+      const icon = button.querySelector("img");
+      if (icon) {
+        icon.src = shouldShowPassword ? "Icons/hide.png" : "Icons/show.png";
+      }
+
+      button.setAttribute(
+        "aria-label",
+        shouldShowPassword ? "Hide password" : "Show password",
+      );
+    });
+  });
+}
+
+initializeAuthenticationViews();
+
+function initializeLandingNavigation() {
+  const menuToggle = document.getElementById("landing-menu-toggle");
+  const navLinks = document.getElementById("landing-nav-links");
+
+  if (!menuToggle || !navLinks) return;
+
+  menuToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("show");
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
+  });
+
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("show");
+      menuToggle.setAttribute("aria-expanded", "false");
+    });
+  });
+}
+
+function initializeFeatureCarousel() {
+  const track = document.getElementById("landing-carousel-track");
+  const slides = document.querySelectorAll(".landing-feature-slide");
+  const dots = document.querySelectorAll(".carousel-dot");
+  const previousButton = document.getElementById("carousel-prev");
+  const nextButton = document.getElementById("carousel-next");
+
+  if (!track || slides.length === 0) return;
+
+  let activeIndex = 0;
+
+  function showSlide(index) {
+    activeIndex = (index + slides.length) % slides.length;
+    const previousIndex = (activeIndex - 1 + slides.length) % slides.length;
+    const nextIndex = (activeIndex + 1) % slides.length;
+
+    slides.forEach((slide, slideIndex) => {
+      slide.classList.remove("is-active", "is-prev", "is-next");
+
+      if (slideIndex === activeIndex) {
+        slide.classList.add("is-active");
+      } else if (slideIndex === previousIndex) {
+        slide.classList.add("is-prev");
+      } else if (slideIndex === nextIndex) {
+        slide.classList.add("is-next");
+      }
+    });
+
+    dots.forEach((dot, dotIndex) => {
+      dot.classList.toggle("active", dotIndex === activeIndex);
+    });
+  }
+
+  previousButton?.addEventListener("click", () => {
+    showSlide(activeIndex - 1);
+  });
+
+  nextButton?.addEventListener("click", () => {
+    showSlide(activeIndex + 1);
+  });
+
+  dots.forEach((dot) => {
+    dot.addEventListener("click", () => {
+      showSlide(Number(dot.dataset.slide));
+    });
+  });
+
+  showSlide(0);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initializeLandingNavigation();
+  initializeFeatureCarousel();
+});
+
+function initializeScrollReveal() {
+  const revealElements = document.querySelectorAll(
+    ".landing-section-heading, .landing-carousel-window, .landing-cta, " +
+      ".landing-footer, .about-story, .about-cta, .about-purpose, " +
+      ".about-offers, .landing-hero, .about-hero, .about-team",
+  );
+
+  revealElements.forEach((element) => {
+    element.classList.add("scroll-reveal");
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    revealElements.forEach((element) => element.classList.add("visible"));
+    return;
+  }
+
+  const revealObserver = new IntersectionObserver(
+    (entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.35 },
+  );
+
+  revealElements.forEach((element) => revealObserver.observe(element));
+}
+
+function initializeLandingMotion() {
+  if (!document.body.classList.contains("ak-landing-page")) return;
+
+  const elements = document.querySelectorAll(
+    ".ak-value-item, .ak-section-heading, .ak-feature-card, " +
+      ".ak-how-heading, .ak-step, .ak-final-card",
+  );
+
+  elements.forEach((element) => element.classList.add("ak-reveal"));
+
+  if (!("IntersectionObserver" in window)) {
+    elements.forEach((element) => element.classList.add("is-visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver(
+    (entries, currentObserver) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        currentObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.18, rootMargin: "0px 0px -40px" },
+  );
+
+  elements.forEach((element) => observer.observe(element));
+}
+
+initializeScrollReveal();
+initializeLandingMotion();
+
+function initializeFloatingMenus() {
+  const menus = [
+    {
+      button: document.getElementById("nav-menu-button"),
+      panel: document.getElementById("app-nav-menu"),
+    },
+  ].filter(({ button, panel }) => button && panel);
+
+  function closeAllMenus() {
+    menus.forEach(({ button, panel }) => {
+      panel.hidden = true;
+      button.setAttribute("aria-expanded", "false");
+    });
+  }
+
+  menus.forEach(({ button, panel }) => {
+    button.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const shouldOpen = panel.hidden;
+      closeAllMenus();
+
+      if (shouldOpen) {
+        panel.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+      }
+    });
+
+    panel.addEventListener("click", (event) => {
+      if (event.target.closest("a, [data-close-menu]")) {
+        closeAllMenus();
+      }
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    const clickedInsideMenu = menus.some(
+      ({ button, panel }) =>
+        button.parentElement.contains(event.target) ||
+        panel.contains(event.target),
+    );
+
+    if (!clickedInsideMenu) closeAllMenus();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") closeAllMenus();
+  });
+}
+
+document.addEventListener("DOMContentLoaded", initializeFloatingMenus);
+
+document.addEventListener('DOMContentLoaded', () => {
+  const hero = document.querySelector('.landing-hero');
+  if (!hero) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  const heroContent = document.querySelector('.landing-hero-content');
+  if (heroContent) {
+    const heroAnim = heroContent.animate(
+      [
+        { opacity: 0, transform: 'translateY(24px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ],
+      {
+        duration: 900,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'both'
+      }
+    );
+    heroAnim.onfinish = () => heroAnim.cancel();
+  }
+
+  document.querySelectorAll('.hero-float-widget').forEach((widget, i) => {
+    const baseTransform = getComputedStyle(widget).transform;
+    const startTransform =
+      baseTransform && baseTransform !== 'none'
+        ? `${baseTransform} translateY(20px)`
+        : 'translateY(20px)';
+
+    const anim = widget.animate(
+      [
+        { opacity: 0, transform: startTransform },
+        { opacity: 1, transform: baseTransform === 'none' ? 'translateY(0)' : baseTransform }
+      ],
+      {
+        duration: 950,
+        delay: 150 + i * 90,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'both'
+      }
+    );
+
+    anim.onfinish = () => anim.cancel();
+  });
+
+  const scrollTargets = Array.from(
+    document.querySelectorAll(
+      '.solutions-header, .pillar-card, .dashboard-showcase-wrapper, .bento-header, .bento-card, .landing-cta'
+    )
+  );
+
+  const revealElement = (el) => {
+    if (el.dataset.revealed === 'true') return;
+    el.dataset.revealed = 'true';
+
+    const anim = el.animate(
+      [
+        { opacity: 0, transform: 'translateY(28px) scale(0.98)' },
+        { opacity: 1, transform: 'translateY(0) scale(1)' }
+      ],
+      {
+        duration: 750,
+        easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+        fill: 'forwards'
+      }
+    );
+
+    anim.onfinish = () => {
+      el.style.opacity = '';
+      el.style.animation = '';
+      anim.cancel();
+    };
   };
 
-  makeAction("Mark as Read", async () => {
-    await writeNotificationState(item.id, "read");
-    if (popupDialog.open) popupDialog.close();
-  }, "button-primary");
-
-  panel.append(category, title, date, message, feedback, actions);
-  popupDialog.append(panel);
-  popupDialog.setAttribute("aria-labelledby", title.id);
-  if (!popupDialog.open) popupDialog.showModal();
-}
-
-function createPopup() {
-  popupDialog = document.createElement("dialog");
-  popupDialog.className = "announcement-popup";
-  popupDialog.addEventListener("cancel", (event) => event.preventDefault());
-  popupDialog.addEventListener("close", () => {
-    popupOpen = false;
-    popupAnnouncement = null;
-    window.setTimeout(showNextPopup, 180);
+  scrollTargets.forEach((el) => {
+    el.style.animation = 'none';
+    el.style.opacity = '0';
   });
-  document.body.append(popupDialog);
-}
 
-function updateBadges(unreadCount, unavailable = false) {
-  const count = Number(unreadCount) || 0;
-  const hasUnread = !unavailable && count > 0;
+  if (!('IntersectionObserver' in window)) {
+    scrollTargets.forEach(revealElement);
+    return;
+  }
 
-  document.querySelectorAll("[data-notification-count]").forEach((badge) => {
-    badge.hidden = !hasUnread;
-    badge.classList.remove("is-error");
-    badge.textContent = hasUnread ? (count > 99 ? "99+" : String(count)) : "";
-
-    const link = badge.closest("a");
-    if (link) {
-      link.setAttribute(
-        "aria-label",
-        hasUnread ? `Notifications, ${count} unread` : "Notifications",
-      );
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        revealElement(entry.target);
+        obs.unobserve(entry.target);
+      });
+    },
+    {
+      threshold: 0.08
     }
-  });
-}
+  );
 
+  scrollTargets.forEach((el) => observer.observe(el));
+});
 
-function setStatus(message, type) {
-  if (!statusElement) return;
-  statusElement.textContent = message;
-  statusElement.className = `notifications-status${type ? ` is-${type}` : ""}`;
-  statusElement.hidden = !message;
-}
-
-function isWithinPublicationWindow(item) {
-  const now = Date.now();
-  const publishAt = timestampMillis(item.publishAt);
-  const expiresAt = timestampMillis(item.expiresAt);
-  return item.status === "published" && publishAt <= now && expiresAt > now;
-}
-
-function timestampMillis(value) {
-  if (value?.toMillis) return value.toMillis();
-  if (value?.toDate) return value.toDate().getTime();
-  if (value instanceof Date) return value.getTime();
-  return Number.NaN;
-}
-
-function formatDate(value) {
-  const millis = timestampMillis(value);
-  if (!Number.isFinite(millis)) return "Publication date unavailable";
-  return new Intl.DateTimeFormat(undefined, {
-    dateStyle: "medium",
-    timeStyle: "short",
-  }).format(new Date(millis));
-}
-
-function previewText(message) {
-  const text = String(message || "").trim();
-  return text.length > 180 ? `${text.slice(0, 177)}…` : text;
-}
-
-function categoryClass(category) {
-  return String(category || "update").toLowerCase().replace(/[^a-z0-9-]/g, "");
-}
-
-function createElement(tag, className = "", text = "") {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text) element.textContent = text;
-  return element;
-}
-
-createPopup();
