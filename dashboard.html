@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f7fb">
+    <title>AralKap | Dashboard</title>
+    <link rel="stylesheet" href="css/design.css">
+    <link rel="stylesheet" href="css/design-dashboard.css">
+</head>
+<body class="dashboard-page app-page">
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+
+    <aside class="sidebar dashboard-sidebar" id="app-sidebar" aria-label="Dashboard sidebar">
+        <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"></button>
+        <a class="dashboard-brand" href="dashboard.html" aria-label="AralKap dashboard">
+            <img src="Icons/blue.svg" class="blue-icon" alt="">
+            <img src="Icons/white.svg" class="white-icon" alt="">
+            <span>AralKap<small>STUDENT COMPANION</small></span>
+        </a>
+
+        <nav class="sidebar-nav dashboard-sidebar-nav" aria-label="Main navigation">
+            <a href="dashboard.html" class="nav-link active" aria-current="page">
+                <img src="Icons/dashboard-lightmode.webp" class="nav-icon icon-lightmode" alt="Dashboard">
+                <img src="Icons/dashboard-darkmode.webp" class="nav-icon icon-darkmode" alt="Dashboard">
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="Pages/tasks.html#task-list-section" class="nav-link">
+                <img src="Icons/todo-lightmode.webp" class="nav-icon icon-lightmode" alt="Tasks">
+                <img src="Icons/todo.webp" class="nav-icon icon-darkmode" alt="Tasks">
+                <span class="nav-text">My Tasks</span>
+            </a>
+
+            <a href="Pages/baon-tracker.html" class="nav-link">
+                <img src="Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon Tracker">
+                <img src="Icons/baon-darkmode.webp" class="nav-icon icon-darkmode" alt="Baon Tracker">
+                <span class="nav-text">Baon Tracker</span>
+            </a>
+
+            <a href="Pages/Acassistant.html" class="nav-link">
+                <img src="Icons/aralkapAI-lightmode.webp" class="nav-icon icon-lightmode" alt="Acassistant">
+                <img src="Icons/aralkapAI-darkmode.webp" class="nav-icon icon-darkmode" alt="Acassistant">
+                <span class="nav-text">Acassistant</span>
+            </a>
+
+            <a href="Pages/reviewer.html" class="nav-link">
+                <img src="Icons/reviewer_blue.webp" class="nav-icon icon-lightmode" alt="Reviewer">
+                <img src="Icons/reviewer_white.webp" class="nav-icon icon-darkmode" alt="Reviewer">
+                <span class="nav-text">Reviewer</span>
+            </a>
+
+            <a href="Pages/notifications.html" class="nav-link">
+                <img src="Icons/notif-blue.webp" class="nav-icon icon-lightmode" alt="Notifications">
+                <img src="Icons/notif-white.webp" class="nav-icon icon-darkmode" alt="Notifications">
+                <span class="nav-text">Notifications</span>
+                <span class="notification-count" data-notification-count aria-live="polite" hidden></span>
+            </a>
+        </nav>
+
+        <div class="dashboard-sidebar-footer sidebar-footer">
+            <a class="sidebar-profile-link" href="Pages/profile.html">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="Icons/profile_icon_default.webp" alt="">
+                <span class="nav-text">My Profile</span>
+            </a>
+            
+            <a href="Pages/settings.html" class="nav-link">
+                <img src="Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
+                <img src="Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
+                <span class="nav-text">Settings</span>
+            </a>
+
+            <a href="Pages/about.html" class="nav-link">
+                <img src="Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
+                <img src="Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
+                <span class="nav-text">Help / About</span>
+            </a>
+
+            <button type="button" class="nav-link logout-button" data-account-signout>
+                <span class="nav-icon logout-icon">
+                    <img src="Icons/door-blue.webp" class="icon-lightmode" alt=""><img src="Icons/door-white.webp" class="icon-darkmode" alt="">
+                </span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <main class="main-content dashboard-main">
+        <label for="sidebar-toggle" class="mobile-sidebar-overlay" aria-hidden="true"></label>
+
+        <header class="dashboard-header">
+            <div class="header-leading">
+                <button type="button" class="dashboard-mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">☰</button>
+                <div class="header-title">
+                    <p class="dashboard-eyebrow">YOUR STUDENT SPACE</p>
+                    <h1 id="dashboard-welcome-heading">Welcome back, Student</h1>
+                                </div>
+            </div>
+            <div class="header-actions">
+                <div class="dashboard-streak-chip" aria-label="Current study streak">
+                    <span aria-hidden="true">✦</span>
+                    <strong id="dashboard-streak-count">0</strong>
+                    <span>day streak</span>
+                </div>
+                <div class="profile-button" aria-hidden="true">
+                    <img data-user-avatar data-fallback-avatar="Icons/user.png" src="Icons/user.png" alt="">
+                </div>
+            </div>
+        </header>
+
+        <div class="dashboard-three-column dashboard-main-grid">
+            <section class="dashboard-section dashboard-module-card dashboard-todo-section" id="dashboard-todo" aria-labelledby="dashboard-todo-title">
+                <div class="dashboard-section-heading">
+                    <div>
+                        <h2 id="dashboard-todo-title">To-do</h2> 
+                    </div>
+                    <a class="dashboard-button dashboard-button-primary" href="Pages/tasks.html?create=todo">+ Add today’s to-do</a>
+                </div>
+                <div class="dashboard-todo-progress">
+                    <div class="dashboard-progress-copy"><strong id="dashboard-todo-progress-label">Loading today’s progress…</strong><span id="dashboard-todo-progress-count"></span></div>
+                    <div class="dashboard-progress-track" role="progressbar" aria-label="Today's tasks completed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span id="dashboard-todo-progress-bar"></span>
+                    </div>
+                </div>
+                <div id="dashboard-todo-list" class="dashboard-todo-list" aria-live="polite">
+                    <p class="dashboard-loading">Loading today’s to-do list…</p>
+                </div>
+                <p id="dashboard-todo-status" class="dashboard-status" role="status" hidden></p>
+            </section>
+            <section class="dashboard-section dashboard-module-card dashboard-pera-card" id="dashboard-pera" aria-labelledby="dashboard-pera-title">
+                <div class="dashboard-section-heading dashboard-section-heading-compact">
+                    <div>
+                        <h2 id="dashboard-pera-title">Baon Tracker</h2>
+                    </div>
+                </div>
+                <div class="dashboard-money-hero">
+                    <span>Remaining baon</span>
+                    <strong id="dashboard-money-remaining">Loading…</strong>
+                    <small id="dashboard-money-period">Current active allowance minus this month’s expenses</small>
+                </div>
+                <div class="dashboard-money-stats">
+                    <div><span>Allowance received this month</span><strong id="dashboard-money-allowance">—</strong></div>
+                    <div><span>Expenses this month</span><strong id="dashboard-money-expenses">—</strong></div>
+                    <div><span>Savings recorded</span><strong id="dashboard-money-savings">—</strong></div>
+                </div>
+                <div class="dashboard-budget">
+                    <div class="dashboard-progress-copy"><strong>Monthly allowance used</strong><span id="dashboard-budget-label">—</span></div>
+                    <div class="dashboard-progress-track" role="progressbar" aria-label="Monthly allowance used" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span id="dashboard-budget-bar"></span>
+                    </div>
+                </div>
+                <p id="dashboard-pera-status" class="dashboard-status" role="status" hidden></p>
+            </section>
+            <section class="dashboard-section dashboard-module-card dashboard-assistant-section" id="dashboard-acassistant" aria-labelledby="dashboard-assistant-title">
+                <div class="dashboard-assistant-brand">
+                    <div class="dashboard-assistant-icon"><img src="Icons/aralkapAI-lightmode.webp" alt=""></div>
+                    <div>                        <h2 id="dashboard-assistant-title">Acassistant</h2>
+                        <p>Hi! What are you working through today? I can help you study, code, and prepare.</p>
+                    </div>
+                    <a class="dashboard-button dashboard-button-secondary dashboard-assistant-open" href="Pages/Acassistant.html">Open Acassistant <span aria-hidden="true">↗</span></a>
+                </div>
+                <form id="dashboard-assistant-form" class="dashboard-assistant-form">
+                    <label class="sr-only" for="dashboard-assistant-input">Message Acassistant</label>
+                    <input id="dashboard-assistant-input" type="text" maxlength="500" placeholder="Ask a study question…" autocomplete="off" required>
+                    <button class="dashboard-button dashboard-button-primary" type="submit">Send <span aria-hidden="true">→</span></button>
+                </form>
+                <div class="dashboard-prompt-list" aria-label="Suggested prompts">
+                    <button type="button" data-assistant-prompt="Explain a difficult topic in simple steps.">Explain a difficult topic</button>
+                    <button type="button" data-assistant-prompt="Help me solve a programming problem step by step.">Help me with programming</button>
+                    <button type="button" data-assistant-prompt="Summarize my lesson into the most important ideas.">Summarize my lesson</button>
+                    <button type="button" data-assistant-prompt="Help me prepare a focused study plan for an examination.">Prepare for an examination</button>
+                </div>
+            </section>
+        </div>
+
+        <div class="dashboard-learning-grid">
+            <section class="dashboard-section dashboard-module-card" id="dashboard-reviewers" aria-labelledby="dashboard-reviewers-title">
+                <div class="dashboard-section-heading dashboard-section-heading-compact">
+                    <div>
+                        <h2 id="dashboard-reviewers-title">Reviewer</h2>
+                    </div>
+                    <a class="dashboard-icon-link" href="Pages/reviewer.html" aria-label="Generate a reviewer">+</a>
+                </div>
+                <div id="dashboard-reviewer-list" class="dashboard-reviewer-list" aria-live="polite">
+                    <p class="dashboard-loading">Loading your reviewers…</p>
+                </div>
+                <a class="dashboard-text-link" href="Pages/reviewer.html">Generate a new reviewer <span aria-hidden="true">→</span></a>
+            </section>
+        </div>
+    </main>
+
+    <script src="javascript.js"></script>
+    <script type="module" src="modules/dashboard/user-streak.js"></script>
+    <script type="module" src="modules/dashboard/dashboard.js"></script>
+    <script type="module" src="modules/notifications/notifications.js"></script>
+</body>
+</html>

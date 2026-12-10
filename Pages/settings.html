@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | AralKap</title>
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="app-page">
+    <div class="dashboard-container">
+        <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+        <aside class="sidebar dashboard-sidebar" id="app-sidebar" aria-label="Dashboard sidebar">
+        <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"></button>
+        <a class="dashboard-brand" href="dashboard.html" aria-label="AralKap dashboard">
+            <img src="../Icons/blue.svg" class="blue-icon" alt="">
+            <img src="../Icons/white.svg" class="white-icon" alt="">
+            <span>AralKap<small>STUDENT COMPANION</small></span>
+        </a>
+
+        <nav class="sidebar-nav dashboard-sidebar-nav" aria-label="Main navigation">
+            <a href="../dashboard.html" class="nav-link" aria-current="page">
+                <img src="../Icons/dashboard-lightmode.webp" class="nav-icon icon-lightmode" alt="Dashboard">
+                <img src="../Icons/dashboard-darkmode.webp" class="nav-icon icon-darkmode" alt="Dashboard">
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="tasks.html#task-list-section" class="nav-link ">
+                <img src="../Icons/todo-lightmode.webp" class="nav-icon icon-lightmode" alt="Tasks">
+                <img src="../Icons/todo.webp" class="nav-icon icon-darkmode" alt="Tasks">
+                <span class="nav-text">My Tasks</span>
+            </a>
+
+            <a href="baon-tracker.html" class="nav-link">
+                <img src="../Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon Tracker">
+                <img src="../Icons/baon-darkmode.webp" class="nav-icon icon-darkmode" alt="Baon Tracker">
+                <span class="nav-text">Baon Tracker</span>
+            </a>
+
+            <a href="Acassistant.html" class="nav-link">
+                <img src="../Icons/aralkapAI-lightmode.webp" class="nav-icon icon-lightmode" alt="Acassistant">
+                <img src="../Icons/aralkapAI-darkmode.webp" class="nav-icon icon-darkmode" alt="Acassistant">
+                <span class="nav-text">Acassistant</span>
+            </a>
+
+            <a href="reviewer.html" class="nav-link">
+                <img src="../Icons/reviewer_blue.webp" class="nav-icon icon-lightmode" alt="Reviewer">
+                <img src="../Icons/reviewer_white.webp" class="nav-icon icon-darkmode" alt="Reviewer">
+                <span class="nav-text">Reviewer</span>
+            </a>
+
+            <a href="notifications.html" class="nav-link">
+                <img src="../Icons/notif-blue.webp" class="nav-icon icon-lightmode" alt="Notifications">
+                <img src="../Icons/notif-white.webp" class="nav-icon icon-darkmode" alt="Notifications">
+                <span class="nav-text">Notifications</span>
+                <span class="notification-count" data-notification-count aria-live="polite" hidden></span>
+            </a>
+        </nav>
+
+        <div class="dashboard-sidebar-footer sidebar-footer">
+            <a class="sidebar-profile-link" href="profile.html">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="../Icons/profile_icon_default.webp" alt="">
+                <span class="nav-text">My Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link active">
+                <img src="../Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
+                <img src="../Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
+                <span class="nav-text">Settings</span>
+            </a>
+            <a href="about.html" class="nav-link">
+                <img src="../Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
+                <img src="../Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
+                <span class="nav-text">Help / About</span>
+            </a>
+            <button type="button" class="nav-link logout-button" data-account-signout>
+                <span class="nav-icon logout-icon">
+                    <img src="../Icons/door-blue.webp" class="icon-lightmode" alt="">
+                    <img src="../Icons/door-white.webp" class="icon-darkmode" alt="">
+                </span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+        <main class="main-content settings-page">
+            <label for="sidebar-toggle" class="mobile-sidebar-overlay" aria-hidden="true"></label>
+            <header class="dashboard-header">
+                <div class="header-leading">
+                    <button type="button" class="dashboard-mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">&#9776;</button>
+                    <div class="menu-anchor">
+                        <button class="menu-trigger" id="nav-menu-button" type="button"
+                            aria-label="Open navigation" aria-haspopup="true"
+                            aria-expanded="false" aria-controls="app-nav-menu">
+                            <span></span><span></span><span></span>
+                        </button>
+                        <nav class="floating-menu nav-popover" id="app-nav-menu"
+                            aria-label="Main navigation" hidden>
+                            <a class="floating-menu-link" href="../dashboard.html"><span>⌂</span>Dashboard</a>
+                            <a class="floating-menu-link" href="tasks.html"><span>✓</span>My Tasks</a>
+                            <a class="floating-menu-link" href="notifications.html"><span>&#128276;</span>Notifications<span class="notification-count" data-notification-count aria-live="polite" hidden></span></a>
+                            <a class="floating-menu-link" href="reviewer.html"><span>✦</span>Reviewers</a>
+                            <a class="floating-menu-link" href="baon-tracker.html"><span>₱</span>Baon Tracker</a>
+                            <a class="floating-menu-link" href="Acassistant.html"><span>✦</span>Acassistant</a>
+                        </nav>
+                    </div>
+                    <div class="header-title">
+                        <h1>Settings</h1>
+                        <p>Personalize AralKap and manage your account.</p>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="profile-button" aria-hidden="true">
+                        <img data-user-avatar data-fallback-avatar="../Icons/user.png" src="../Icons/user.png" alt="">
+                    </div>
+                </div>
+            </header>
+
+            <div class="settings-content">
+                <section class="ap-card settings-card" aria-labelledby="appearance-heading">
+                    <div class="settings-section-heading">
+                        <span class="settings-section-icon" aria-hidden="true">◐</span>
+                        <div>
+                            <h2 id="appearance-heading">Appearance</h2>
+                            <p>Choose the theme used across AralKap.</p>
+                        </div>
+                    </div>
+                    <fieldset class="theme-options">
+                        <legend class="visually-hidden">Color theme</legend>
+                        <label class="theme-option">
+                            <input type="radio" name="theme" value="light" data-theme-choice>
+                            <span class="theme-option-copy"><strong>Light mode</strong><small>Bright and clear</small></span>
+                        </label>
+                        <label class="theme-option">
+                            <input type="radio" name="theme" value="dark" data-theme-choice>
+                            <span class="theme-option-copy"><strong>Dark mode</strong><small>Comfortable in low light</small></span>
+                        </label>
+                    </fieldset>
+                </section>
+
+                <section class="ap-card settings-card" aria-labelledby="security-heading">
+                    <div class="settings-section-heading">
+                        <span class="settings-section-icon" aria-hidden="true">⌑</span>
+                        <div>
+                            <h2 id="security-heading">Account &amp; security</h2>
+                            <p>Manage your sign-in credentials and verification.</p>
+                        </div>
+                    </div>
+                    <div class="settings-verification">
+                        <div>
+                            <strong>Email verification</strong>
+                            <p id="email-verification-status">Checking your account…</p>
+                        </div>
+                        <span class="verification-badge" id="email-verification-badge">Checking</span>
+                    </div>
+                    <div class="settings-password-area">
+                        <h3>Change password</h3>
+                        <p>For your protection, confirm your current password before choosing a new one.</p>
+                        <p class="settings-status" id="password-status" role="status" aria-live="polite"></p>
+                        <form id="change-password-form" class="settings-form">
+                            <label>Current password
+                                <input name="currentPassword" type="password" autocomplete="current-password" required>
+                            </label>
+                            <label>New password
+                                <input name="newPassword" type="password" autocomplete="new-password" minlength="6" required>
+                            </label>
+                            <label>Confirm new password
+                                <input name="confirmPassword" type="password" autocomplete="new-password" minlength="6" required>
+                            </label>
+                            <div class="settings-form-actions">
+                                <button class="ap-primary-button" type="submit">Update password</button>
+                            </div>
+                        </form>
+                    </div>
+                    <div class="settings-account-actions">
+                        <div>
+                            <strong>Password reset email</strong>
+                            <p>Send a secure password reset link to your sign-in email.</p>
+                        </div>
+                        <button class="ap-secondary-button" id="send-password-reset" type="button">Send reset email</button>
+                    </div>
+                    <div class="settings-account-actions">
+                        <div>
+                            <strong>Sign out</strong>
+                            <p>Sign out of AralKap on this device.</p>
+                        </div>
+                        <button class="ap-secondary-button" id="settings-signout" type="button">Sign out</button>
+                    </div>
+                </section>
+                <p class="settings-support-note">Only preferences supported by current AralKap modules are shown here. Reminder and email notification delivery, Pomodoro defaults, profile visibility, data export, and account deletion are not currently available.</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="../javascript.js"></script>
+    <script type="module" src="../modules/dashboard/user-streak.js"></script>
+    <script type="module" src="../modules/notifications/notifications.js"></script>
+    <script type="module">
+        import { auth, db } from "../firebase-config.js";
+        import { hasCompleteStudentInformation } from "../modules/student/student-information.js";
+        import {
+            EmailAuthProvider,
+            onAuthStateChanged,
+            reload,
+            reauthenticateWithCredential,
+            sendPasswordResetEmail,
+            signOut,
+            updatePassword,
+        } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+        import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        const studyForm = document.getElementById("study-preferences-form");
+        const studyStatus = document.getElementById("study-preferences-status");
+        const passwordForm = document.getElementById("change-password-form");
+        const passwordStatus = document.getElementById("password-status");
+        const resetButton = document.getElementById("send-password-reset");
+        let currentUser = null;
+
+        function setStatus(element, message, isError = false) {
+            element.textContent = message;
+            element.classList.toggle("is-error", isError);
+        }
+
+        function notify(title, message, type = "info") {
+            window.showAppNotification?.(title, message, type);
+        }
+
+        function getStudyFormValues() {
+            return Object.fromEntries(new FormData(studyForm).entries());
+        }
+
+        async function loadSettings(user) {
+            const profileSnapshot = await getDoc(doc(db, "users", user.uid));
+            const preferences = profileSnapshot.exists()
+                ? profileSnapshot.data().studyPreferences || {}
+                : {};
+            studyForm.elements.defaultCalendarView.value =
+                ["day", "week", "month"].includes(preferences.defaultCalendarView)
+                    ? preferences.defaultCalendarView
+                    : "week";
+            studyForm.elements.firstDayOfWeek.value =
+                ["sunday", "monday"].includes(preferences.firstDayOfWeek)
+                    ? preferences.firstDayOfWeek
+                    : "monday";
+            studyForm.elements.timeFormat.value =
+                ["12h", "24h"].includes(preferences.timeFormat)
+                    ? preferences.timeFormat
+                    : "24h";
+            document.getElementById("email-verification-status").textContent =
+                user.emailVerified ? user.email || "Your email is verified." : "Your email is not verified.";
+            const verificationBadge = document.getElementById("email-verification-badge");
+            verificationBadge.textContent = user.emailVerified ? "Verified" : "Not verified";
+            verificationBadge.classList.toggle("is-unverified", !user.emailVerified);
+        }
+
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = "../login.html";
+                return;
+            }
+            try {
+                await reload(user);
+                if (!user.emailVerified || !(await hasCompleteStudentInformation(user))) {
+                    window.location.href = "../signup.html?signup=verify";
+                    return;
+                }
+                currentUser = user;
+                await loadSettings(user);
+            } catch (error) {
+                console.error("Unable to load account settings:", error);
+                notify("Settings unavailable", "Your settings could not be loaded. Please try again.", "error");
+            }
+        });
+
+        studyForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!currentUser || !studyForm.reportValidity()) return;
+            const submitButton = studyForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = "Saving…";
+            setStatus(studyStatus, "");
+            try {
+                await setDoc(
+                    doc(db, "users", currentUser.uid),
+                    { studyPreferences: getStudyFormValues() },
+                    { merge: true },
+                );
+                setStatus(studyStatus, "Your preferences have been saved.");
+            } catch (error) {
+                console.error("Unable to save study preferences:", error);
+                setStatus(studyStatus, "Preferences could not be saved. Please try again.", true);
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Save preferences";
+            }
+        });
+
+        passwordForm.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            if (!currentUser || !passwordForm.reportValidity()) return;
+            const formValues = new FormData(passwordForm);
+            const currentPassword = formValues.get("currentPassword");
+            const newPassword = formValues.get("newPassword");
+            const confirmPassword = formValues.get("confirmPassword");
+            if (newPassword !== confirmPassword) {
+                setStatus(passwordStatus, "The new passwords do not match.", true);
+                return;
+            }
+            if (!currentUser.email) {
+                setStatus(passwordStatus, "This account does not have a password sign-in email.", true);
+                return;
+            }
+
+            const submitButton = passwordForm.querySelector('button[type="submit"]');
+            submitButton.disabled = true;
+            submitButton.textContent = "Updating…";
+            setStatus(passwordStatus, "");
+            try {
+                const credential = EmailAuthProvider.credential(currentUser.email, currentPassword);
+                await reauthenticateWithCredential(currentUser, credential);
+                await updatePassword(currentUser, newPassword);
+                passwordForm.reset();
+                setStatus(passwordStatus, "Your password has been updated.");
+            } catch (error) {
+                console.error("Unable to change the account password:", error);
+                const message = error.code === "auth/wrong-password" || error.code === "auth/invalid-credential"
+                    ? "The current password is incorrect."
+                    : error.code === "auth/requires-recent-login"
+                        ? "Please sign in again before changing your password."
+                        : "The password could not be updated. Please check your details and try again.";
+                setStatus(passwordStatus, message, true);
+            } finally {
+                submitButton.disabled = false;
+                submitButton.textContent = "Update password";
+            }
+        });
+
+        resetButton.addEventListener("click", async () => {
+            if (!currentUser?.email) {
+                notify("Reset email unavailable", "This account does not have a sign-in email.", "error");
+                return;
+            }
+            resetButton.disabled = true;
+            resetButton.textContent = "Sending…";
+            try {
+                await sendPasswordResetEmail(auth, currentUser.email);
+                notify("Reset email sent", `A password reset link was sent to ${currentUser.email}.`, "success");
+            } catch (error) {
+                console.error("Unable to send a password reset email:", error);
+                notify("Could not send reset email", "Please try again in a moment.", "error");
+            } finally {
+                resetButton.disabled = false;
+                resetButton.textContent = "Send reset email";
+            }
+        });
+
+        const signOutButtons = [
+            document.getElementById("settings-signout"),
+            document.querySelector("[data-account-signout]"),
+            document.querySelector(".logout-button"),
+        ].filter(Boolean);
+        signOutButtons.forEach((button) => {
+            button.addEventListener("click", async () => {
+                try {
+                    await signOut(auth);
+                    window.location.href = "../login.html";
+                } catch (error) {
+                    console.error("Unable to sign out:", error);
+                    notify("Sign out failed", "Please try again.", "error");
+                }
+            });
+        });
+    </script>
+</body>
+</html>

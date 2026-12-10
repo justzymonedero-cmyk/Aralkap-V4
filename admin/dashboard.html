@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Dashboard | AralKap Admin</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">A</span><span>AralKap<small>ADMIN PORTAL</small></span></a>
+      <nav aria-label="Admin navigation">
+        <a class="nav-link active" href="dashboard.html" aria-current="page"><span>▦</span>Dashboard</a>
+        <a class="nav-link" href="students.html" data-super-admin-only hidden><span>♙</span>Students</a>
+        <a class="nav-link" href="announcements.html"><span>▤</span>Announcements</a>
+        <a class="nav-link" href="feedback.html"><span>✉</span>Feedback Management</a>
+        <a class="nav-link" href="administrator.html"><span>♙</span>My profile</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="role-label" id="role-label">Checking access…</span><button class="signout-button" id="signout-button" type="button">Logout</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar"><button class="menu-button" id="menu-button" aria-label="Toggle navigation">☰</button><div><p class="eyebrow">OVERVIEW</p><h1>Dashboard</h1></div><button class="button-link" id="refresh-dashboard" type="button" disabled>Refresh dashboard</button><div class="user-chip"><span class="avatar" id="user-avatar">A</span><span id="user-email">Loading account…</span></div></header>
+      <section class="page-content" aria-live="polite">
+        <div class="notice" id="access-notice" hidden></div>
+        <div class="stat-grid">
+          <article class="stat-card student-count-card">
+            <div class="stat-heading"><span>Registered Students</span><span class="stat-icon blue">♙</span></div>
+            <strong class="stat-value" id="student-count">—</strong>
+            <small id="student-count-explanation">Counts complete student profiles in Firestore, not Firebase Authentication accounts.</small>
+          </article>
+          <article class="stat-card"><div class="stat-heading"><span>Published announcements</span><span class="stat-icon violet">▤</span></div><strong class="stat-value" id="announcement-count">—</strong><small>Currently published</small></article>
+          <article class="stat-card"><div class="stat-heading"><span>Maintenance mode</span><span class="stat-icon amber">⚙</span></div><strong class="stat-value status-value" id="maintenance-status">—</strong><small id="maintenance-detail">Checking settings</small></article>
+        </div>
+        <section class="panel administrator-profile-panel" aria-labelledby="profile-heading">
+          <div class="panel-heading"><div><h2 id="profile-heading">Administrator profile</h2><p>Your profile is read from your own existing users/{uid} document.</p></div></div>
+          <div class="administrator-profile-content">
+            <div class="administrator-profile-photo">
+              <img id="profile-picture" alt="" hidden>
+              <span id="profile-placeholder" class="admin-profile-placeholder">A</span>
+            </div>
+            <dl class="administrator-profile-details">
+              <div><dt>Full name</dt><dd id="profile-name">Loading…</dd></div>
+              <div><dt>Email</dt><dd id="profile-email">Loading…</dd></div>
+              <div><dt>Department</dt><dd id="profile-department">—</dd></div>
+              <div><dt>Position</dt><dd id="profile-position">—</dd></div>
+              <div><dt>Verified role</dt><dd id="profile-role">Checking…</dd></div>
+            </dl>
+          </div>
+          <p class="security-note" id="profile-note" role="status" aria-live="polite" hidden></p>
+        </section>
+        <section class="panel" aria-labelledby="recent-heading"><div class="panel-heading"><div><h2 id="recent-heading">Recent announcements</h2><p>Latest items saved in the announcements collection.</p></div><a class="button-link" href="announcements.html">Manage announcements</a></div>
+          <div class="table-wrap"><table><thead><tr><th>Announcement</th><th>Type</th><th>Status</th><th>Date</th></tr></thead><tbody id="announcement-rows"><tr><td colspan="4" class="empty-cell">Loading announcements…</td></tr></tbody></table></div>
+        </section>
+        <p class="security-note">Dashboard access checks Firebase sign-in and administrator custom claims. Data access is still governed by Firestore Security Rules.</p>
+      </section>
+    </main>
+  </div>
+  <script src="js/sidebar-navigation.js"></script>
+  <script type="module" src="assets/js/dashboard.js"></script>
+</body>
+</html>

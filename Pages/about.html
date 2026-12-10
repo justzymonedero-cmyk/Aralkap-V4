@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f7fb">
+  <title>Help &amp; About | AralKap</title>
+  <link rel="stylesheet" href="../css/design.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="app-page">
+  <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+ <aside class="sidebar dashboard-sidebar" id="app-sidebar" aria-label="Dashboard sidebar">
+        <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"></button>
+        <a class="dashboard-brand" href="dashboard.html" aria-label="AralKap dashboard">
+            <img src="../Icons/blue.svg" class="blue-icon" alt="">
+            <img src="../Icons/white.svg" class="white-icon" alt="">
+            <span>AralKap<small>STUDENT COMPANION</small></span>
+        </a>
+
+        <nav class="sidebar-nav dashboard-sidebar-nav" aria-label="Main navigation">
+            <a href="../dashboard.html" class="nav-link" aria-current="page">
+                <img src="../Icons/dashboard-lightmode.webp" class="nav-icon icon-lightmode" alt="Dashboard">
+                <img src="../Icons/dashboard-darkmode.webp" class="nav-icon icon-darkmode" alt="Dashboard">
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="tasks.html#task-list-section" class="nav-link ">
+                <img src="../Icons/todo-lightmode.webp" class="nav-icon icon-lightmode" alt="Tasks">
+                <img src="../Icons/todo.webp" class="nav-icon icon-darkmode" alt="Tasks">
+                <span class="nav-text">My Tasks</span>
+            </a>
+
+            <a href="baon-tracker.html" class="nav-link">
+                <img src="../Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon Tracker">
+                <img src="../Icons/baon-darkmode.webp" class="nav-icon icon-darkmode" alt="Baon Tracker">
+                <span class="nav-text">Baon Tracker</span>
+            </a>
+
+            <a href="Acassistant.html" class="nav-link">
+                <img src="../Icons/aralkapAI-lightmode.webp" class="nav-icon icon-lightmode" alt="Acassistant">
+                <img src="../Icons/aralkapAI-darkmode.webp" class="nav-icon icon-darkmode" alt="Acassistant">
+                <span class="nav-text">Acassistant</span>
+            </a>
+
+            <a href="reviewer.html" class="nav-link">
+                <img src="../Icons/reviewer_blue.webp" class="nav-icon icon-lightmode" alt="Reviewer">
+                <img src="../Icons/reviewer_white.webp" class="nav-icon icon-darkmode" alt="Reviewer">
+                <span class="nav-text">Reviewer</span>
+            </a>
+
+            <a href="notifications.html" class="nav-link">
+                <img src="../Icons/notif-blue.webp" class="nav-icon icon-lightmode" alt="Notifications">
+                <img src="../Icons/notif-white.webp" class="nav-icon icon-darkmode" alt="Notifications">
+                <span class="nav-text">Notifications</span>
+                <span class="notification-count" data-notification-count aria-live="polite" hidden></span>
+            </a>
+        </nav>
+
+        <div class="dashboard-sidebar-footer sidebar-footer">
+            <a class="sidebar-profile-link" href="profile.html">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="../Icons/profile_icon_default.webp" alt="">
+                <span class="nav-text">My Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link">
+                <img src="../Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
+                <img src="../Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
+                <span class="nav-text">Settings</span>
+            </a>
+            <a href="about.html" class="nav-link active">
+                <img src="../Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
+                <img src="../Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
+                <span class="nav-text">Help / About</span>
+            </a>
+            <button type="button" class="nav-link logout-button" data-account-signout>
+                <span class="nav-icon logout-icon">
+                    <img src="../Icons/door-blue.webp" class="icon-lightmode" alt=""><img src="../Icons/door-white.webp" class="icon-darkmode" alt="">
+                </span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+  <main class="main-content feature-page">
+    <label for="sidebar-toggle" class="mobile-sidebar-overlay" aria-hidden="true"></label>
+    <div class="help-layout">
+    <header class="dashboard-header">
+      <div class="header-leading">
+        <button type="button" class="dashboard-mobile-menu" aria-label="Open navigation"
+          aria-expanded="false" aria-controls="app-sidebar">&#9776;</button>
+        <div class="header-title">
+          <p class="dashboard-eyebrow">STUDENT GUIDE</p>
+          <h1>Help &amp; About</h1>
+          <p>Learn what AralKap offers and where to find the tools you need.</p>
+        </div>
+      </div>
+    </header>
+
+    <section class="content-card feature-intro help-intro">
+      <span class="feature-eyebrow">ABOUT ARALKAP</span>
+      <h2>Your student life, in one organized place.</h2>
+      <p>AralKap is a student productivity and learning companion that brings study planning, allowance tracking, and learning tools together to help college students stay organized.</p>
+    </section>
+
+    <section class="help-guide" aria-labelledby="help-guide-heading">
+      <div class="help-guide-heading">
+        <span class="feature-eyebrow">QUICK GUIDE</span>
+        <h2 id="help-guide-heading">Learn more about AralKap</h2>
+        <p>Choose a topic to see how each part of your student space works.</p>
+      </div>
+
+      <div class="help-accordion-list">
+        <details class="help-accordion">
+          <summary>What tools are available in AralKap?</summary>
+          <ul>
+            <li><a href="../dashboard.html">Dashboard</a> provides an overview of your student workspace.</li>
+            <li><a href="tasks.html">Tasks</a> helps you record assignments, deadlines, and priorities.</li>
+            <li><a href="baon-tracker.html">Baon Tracker</a> helps you review allowance and expenses.</li>
+            <li><a href="Acassistant.html">Acassistant</a> provides the app's AI assistance feature.</li>
+            <li><a href="reviewer.html">Reviewer</a> helps create and manage study materials.</li>
+            <li><a href="notifications.html">Notifications</a> shows published announcements.</li>
+          </ul>
+        </details>
+
+        <details class="help-accordion">
+          <summary>How do I use AralKap?</summary>
+          <p>Use the sidebar to open a module. Add or review your tasks, transactions, questions, and learning materials there, then return to the Dashboard for an overview. Use Settings to manage the preferences currently available in the app.</p>
+        </details>
+
+        <details class="help-accordion">
+          <summary>How is my information handled?</summary>
+          <p>Firebase Authentication identifies your account. Student data is associated with your authenticated UID, and Firestore Security Rules control access to that data. Acassistant prompts are sent to its configured AI service; avoid including sensitive personal information in prompts.</p>
+          <p>For the public overview of AralKap, visit <a href="../aboutus.html">About AralKap</a>.</p>
+        </details>
+
+        <details class="help-accordion">
+          <summary>How can I send feedback?</summary>
+          <p>Help us improve AralKap! Report bugs, share suggestions, or tell us about your experience.</p>
+          <button class="feature-primary-button about-feedback-open" id="open-feedback" type="button" data-open-feedback>Send Feedback</button>
+        </details>
+      </div>
+    </section>
+    </div>
+  </main>
+
+  <dialog class="feedback-dialog" id="feedback-dialog" aria-labelledby="feedback-title"
+    aria-describedby="feedback-description">
+    <div class="feedback-dialog-header">
+      <div>
+        <span class="about-section-label">STUDENT FEEDBACK</span>
+        <h2 id="feedback-title">Send Feedback</h2>
+      </div>
+      <button class="feedback-close" id="feedback-close" type="button" aria-label="Close feedback form">&#215;</button>
+    </div>
+    <p id="feedback-description">Your feedback helps the AralKap team understand what is working and what needs attention.</p>
+    <p class="feedback-auth-message" id="feedback-auth-message" role="status">Checking your sign-in…</p>
+    <a class="feedback-login-link" id="feedback-login-link" href="../login.html" hidden>Sign in to send feedback</a>
+    <form id="feedback-form" method="dialog">
+      <label class="feedback-field" for="feedback-category">Category
+        <select id="feedback-category" name="category" required>
+          <option value="">Choose a category</option>
+          <option value="Bug Report">Bug Report</option>
+          <option value="Feature Request">Feature Request</option>
+          <option value="General Feedback">General Feedback</option>
+        </select>
+      </label>
+      <label class="feedback-field" for="feedback-message">Message
+        <textarea id="feedback-message" name="message" rows="5" maxlength="2000" required
+          placeholder="Tell us what happened or what you would like to see."></textarea>
+      </label>
+      <fieldset class="feedback-field feedback-rating-field">
+        <legend>Rating (optional)</legend>
+        <div class="feedback-rating-options" aria-label="Rate your experience">
+          <label><input type="radio" name="rating" value="1" aria-label="1 star"><span aria-hidden="true">&#9733;</span></label>
+          <label><input type="radio" name="rating" value="2" aria-label="2 stars"><span aria-hidden="true">&#9733;</span></label>
+          <label><input type="radio" name="rating" value="3" aria-label="3 stars"><span aria-hidden="true">&#9733;</span></label>
+          <label><input type="radio" name="rating" value="4" aria-label="4 stars"><span aria-hidden="true">&#9733;</span></label>
+          <label><input type="radio" name="rating" value="5" aria-label="5 stars"><span aria-hidden="true">&#9733;</span></label>
+        </div>
+      </fieldset>
+      <p class="feedback-result" id="feedback-result" role="status" aria-live="polite"></p>
+      <div class="feedback-form-actions">
+        <button class="feedback-button-secondary" id="feedback-cancel" type="button">Cancel</button>
+        <button class="feedback-button-primary" id="feedback-submit" type="submit" disabled>Submit Feedback</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="../javascript.js"></script>
+  <script type="module" src="../modules/notifications/notifications.js"></script>
+  <script type="module" src="../modules/feedback/feedback-form.js"></script>
+  <script type="module">
+    import { auth } from "../firebase-config.js";
+    import { onAuthStateChanged, reload, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import { hasCompleteStudentInformation } from "../modules/student/student-information.js";
+
+    document.querySelector("[data-account-signout]")?.addEventListener("click", async (event) => {
+      const button = event.currentTarget;
+      button.disabled = true;
+      try {
+        await signOut(auth);
+        window.location.replace("../login.html");
+      } catch (error) {
+        console.error("Unable to sign out:", error);
+        window.showAppNotification?.("Sign out failed", "Please try again.", "error");
+        button.disabled = false;
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        window.location.replace("../login.html");
+        return;
+      }
+
+      try {
+        const token = await user.getIdTokenResult(true);
+        if (["admin", "super_admin"].includes(token.claims.role)) {
+          window.location.replace("../admin/dashboard.html");
+          return;
+        }
+        await reload(user);
+        if (!user.emailVerified || !(await hasCompleteStudentInformation(user))) {
+          window.location.replace("../signup.html?signup=verify");
+        }
+      } catch (error) {
+        console.error("Unable to verify student access:", error);
+        window.showAppNotification?.("Help page unavailable", "Your student access could not be verified.", "error");
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administrator Profile | AralKap Admin</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">A</span><span>AralKap<small>ADMIN PORTAL</small></span></a>
+      <nav aria-label="Admin navigation">
+        <a class="nav-link" href="dashboard.html"><span>▦</span>Dashboard</a>
+        <a class="nav-link" href="students.html" data-super-admin-only hidden><span>♙</span>Students</a>
+        <a class="nav-link" href="announcements.html"><span>▤</span>Announcements</a>
+        <a class="nav-link" href="feedback.html"><span>✉</span>Feedback Management</a>
+        <a class="nav-link active" href="administrator.html" aria-current="page"><span>♙</span>My profile</a>
+      </nav>
+      <div class="sidebar-bottom"><span class="role-label" id="administrator-role-label">Verifying access…</span><button class="signout-button" id="signout-button" type="button">Logout</button></div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" aria-label="Toggle navigation" type="button">☰</button>
+        <div><p class="eyebrow">ACCOUNT</p><h1>Administrator profile</h1></div>
+        <div class="user-chip" id="signed-in-email"></div>
+      </header>
+      <section class="page-content">
+        <div class="notice" id="feedback" role="status" aria-live="polite" hidden></div>
+        <section class="panel administrator-profile-panel" aria-labelledby="profile-heading">
+          <div class="panel-heading"><div><h2 id="profile-heading">Your profile</h2><p>Profile details are read only from your existing users/{uid} document.</p></div></div>
+          <div class="administrator-profile-content">
+            <div class="administrator-profile-photo">
+              <img id="profile-picture" alt="" hidden>
+              <span id="profile-placeholder" class="admin-profile-placeholder">A</span>
+            </div>
+            <dl class="administrator-profile-details">
+              <div><dt>Full name</dt><dd id="profile-name">Loading…</dd></div>
+              <div><dt>Email</dt><dd id="profile-email">Loading…</dd></div>
+              <div><dt>Department</dt><dd id="profile-department">—</dd></div>
+              <div><dt>Position</dt><dd id="profile-position">—</dd></div>
+              <div><dt>Verified role</dt><dd id="profile-role">Checking…</dd></div>
+            </dl>
+          </div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><div><h2>Administrator access management</h2><p>Account listing and role changes are not available from this client.</p></div></div>
+          <p class="backend-limitation">Listing all administrators, reviewing access requests, and changing roles require a trusted backend using the Firebase Admin SDK. The current Spark setup does not provide a deployed backend for these operations. No role changes were attempted.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="js/sidebar-navigation.js"></script>
+  <script type="module" src="js/administrator.js"></script>
+</body>
+</html>

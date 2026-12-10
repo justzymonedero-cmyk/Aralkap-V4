@@ -1,0 +1,12 @@
+{
+  "name": "aralkap-functions",
+  "private": true,
+  "engines": { "node": "20" },
+  "main": "index.js",
+  "scripts": { "check": "node --check index.js && node --test" },
+  "dependencies": {
+    "firebase-admin": "^13.0.0",
+    "firebase-functions": "^6.0.0",
+    "nodemailer": "^6.10.0"
+  }
+}

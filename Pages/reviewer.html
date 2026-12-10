@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reviewers | AralKap</title>
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="app-page dark-glass-page">
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+    <aside class="sidebar dashboard-sidebar" id="app-sidebar" aria-label="Dashboard sidebar">
+        <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"></button>
+        <a class="dashboard-brand" href="dashboard.html" aria-label="AralKap dashboard">
+            <img src="../Icons/blue.svg" class="blue-icon" alt="">
+            <img src="../Icons/white.svg" class="white-icon" alt="">
+            <span>AralKap<small>STUDENT COMPANION</small></span>
+        </a>
+
+        <nav class="sidebar-nav dashboard-sidebar-nav" aria-label="Main navigation">
+            <a href="../dashboard.html" class="nav-link" aria-current="page">
+                <img src="../Icons/dashboard-lightmode.webp" class="nav-icon icon-lightmode" alt="Dashboard">
+                <img src="../Icons/dashboard-darkmode.webp" class="nav-icon icon-darkmode" alt="Dashboard">
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="tasks.html#task-list-section" class="nav-link ">
+                <img src="../Icons/todo-lightmode.webp" class="nav-icon icon-lightmode" alt="Tasks">
+                <img src="../Icons/todo.webp" class="nav-icon icon-darkmode" alt="Tasks">
+                <span class="nav-text">My Tasks</span>
+            </a>
+
+            <a href="baon-tracker.html" class="nav-link">
+                <img src="../Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon Tracker">
+                <img src="../Icons/baon-darkmode.webp" class="nav-icon icon-darkmode" alt="Baon Tracker">
+                <span class="nav-text">Baon Tracker</span>
+            </a>
+
+            <a href="Acassistant.html" class="nav-link">
+                <img src="../Icons/aralkapAI-lightmode.webp" class="nav-icon icon-lightmode" alt="Acassistant">
+                <img src="../Icons/aralkapAI-darkmode.webp" class="nav-icon icon-darkmode" alt="Acassistant">
+                <span class="nav-text">Acassistant</span>
+            </a>
+
+            <a href="reviewer.html" class="nav-link active">
+                <img src="../Icons/reviewer_blue.webp" class="nav-icon icon-lightmode" alt="Reviewer">
+                <img src="../Icons/reviewer_white.webp" class="nav-icon icon-darkmode" alt="Reviewer">
+                <span class="nav-text">Reviewer</span>
+            </a>
+
+            <a href="notifications.html" class="nav-link">
+                <img src="../Icons/notif-blue.webp" class="nav-icon icon-lightmode" alt="Notifications">
+                <img src="../Icons/notif-white.webp" class="nav-icon icon-darkmode" alt="Notifications">
+                <span class="nav-text">Notifications</span>
+                <span class="notification-count" data-notification-count aria-live="polite" hidden></span>
+            </a>
+        </nav>
+
+        <div class="dashboard-sidebar-footer sidebar-footer">
+            <a class="sidebar-profile-link" href="Pages/profile.html">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="../Icons/profile_icon_default.webp" alt="">
+                <span class="nav-text">My Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link">
+                <img src="../Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
+                <img src="../Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
+                <span class="nav-text">Settings</span>
+            </a>
+            <a href="about.html" class="nav-link">
+                <img src="../Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
+                <img src="../Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
+                <span class="nav-text">Help / About</span>
+            </a>
+            <button type="button" class="nav-link logout-button" data-account-signout>
+                <span class="nav-icon logout-icon">
+                    <img src="../Icons/door-blue.webp" class="icon-lightmode" alt=""><img src="../Icons/door-white.webp" class="icon-darkmode" alt="">
+                </span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
+    </aside>
+    <main class="main-content feature-page">
+        <label for="sidebar-toggle" class="mobile-sidebar-overlay" aria-hidden="true"></label>
+        <header class="dashboard-header">
+            <div class="header-leading">
+                <button type="button" class="dashboard-mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">&#9776;</button>
+                <div class="menu-anchor">
+                    <button class="menu-trigger" id="nav-menu-button" type="button" aria-label="Open navigation" aria-haspopup="true" aria-expanded="false" aria-controls="app-nav-menu"><span></span><span></span><span></span></button>
+                    <nav class="floating-menu nav-popover" id="app-nav-menu" aria-label="Main navigation" hidden>
+                        <a class="floating-menu-link" href="../dashboard.html">Dashboard</a>
+                        <a class="floating-menu-link" href="tasks.html">My Tasks</a>
+                        <a class="floating-menu-link" href="notifications.html"><span>&#128276;</span>Notifications<span class="notification-count" data-notification-count aria-live="polite" hidden></span></a>
+                        <a class="floating-menu-link" href="reviewer.html">Reviewers</a>
+                        <a class="floating-menu-link" href="baon-tracker.html">Baon Tracker</a>
+                        <a class="floating-menu-link" href="Acassistant.html">Acassistant</a>
+                    </nav>
+                </div>
+                <div class="header-title"><h1>Reviewers</h1><p>Turn your class materials into clear, focused review notes.</p></div>
+            </div>
+            <div class="header-actions">
+                <div class="profile-button" aria-hidden="true">
+                    <img data-user-avatar data-fallback-avatar="../Icons/user.png" src="../Icons/user.png" alt="">
+                </div>
+            </div>
+        </header>
+
+        <section class="content-card feature-intro">
+            <span class="feature-eyebrow">YOUR NOTES, MADE ACTIVE</span>
+            <h2>Build a study guide from your class materials.</h2>
+            <p>Review the extracted source text and turn your lesson into a detailed study guide. Your materials are sent to the AI service; remove private details before generating.</p>
+        </section>
+
+        <section class="content-card feature-form-card">
+            <form id="reviewer-form" class="feature-form">
+                <div class="feature-form-row reviewer-options">
+                    <label>Reviewer title<input id="reviewer-title" maxlength="100" placeholder="e.g. Cell Biology — Midterm"></label>
+                    <label>Subject<input id="reviewer-subject" maxlength="80" placeholder="e.g. Biology"></label>
+                </div>
+                <label>Study mode <span class="field-hint">Comprehensive reviewer — detailed lesson guide</span></label>
+                <label>Choose a file <span class="field-hint">PDF, DOCX, PPTX, TXT, Markdown, or CSV · up to 10 MB. Scanned image-only PDFs are not supported.</span><input id="study-file" type="file" accept=".pdf,.docx,.pptx,.txt,.md,.csv,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.presentationml.presentation,text/plain,text/markdown,text/csv"></label>
+                <label>Study text <span class="field-hint">Review or edit the extracted text before generating. Keep within 16,000 characters.</span><textarea id="study-text" rows="9" maxlength="16000" placeholder="Upload a file or paste your lesson notes here."></textarea></label>
+                <div class="feature-actions">
+                    <button class="feature-primary-button" id="generate-reviewer" type="submit">Generate reviewer</button>
+                    <span id="reviewer-status" class="feature-message" role="status"></span>
+                </div>
+            </form>
+        </section>
+
+        <section class="feature-list-section">
+            <div class="section-heading"><h2>Your saved reviewers</h2><span id="reviewer-count" class="muted-label">0 reviewers</span></div>
+            <div id="saved-reviewers" class="saved-reviewer-list"><p class="feature-empty">Loading saved reviewers…</p></div>
+        </section>
+
+        <section id="study-output" class="study-output" hidden aria-live="polite"></section>
+    </main>
+    <script src="../javascript.js"></script>
+    <script type="module" src="../modules/dashboard/user-streak.js"></script>
+    <script type="module" src="../modules/reviewer/reviewer.js"></script>
+    <script type="module" src="../modules/notifications/notifications.js"></script>
+</body>
+</html>

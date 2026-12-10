@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Announcements | AralKap Admin</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">A</span><span>AralKap<small>ADMIN PORTAL</small></span></a>
+      <nav aria-label="Admin navigation">
+        <a class="nav-link" href="dashboard.html"><span>▦</span>Dashboard</a>
+        <a class="nav-link" href="students.html" data-super-admin-only hidden><span>♙</span>Students</a>
+        <a class="nav-link active" href="announcements.html" aria-current="page"><span>▤</span>Announcements</a>
+        <a class="nav-link" href="feedback.html"><span>✉</span>Feedback Management</a>
+        <a class="nav-link" href="administrator.html"><span>♙</span>My profile</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="role-label" id="role-label">Checking access…</span>
+        <button class="signout-button" id="signout-button" type="button">Logout</button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" aria-label="Toggle navigation" type="button">☰</button>
+        <div><p class="eyebrow">CONTENT MANAGEMENT</p><h1>Announcements</h1></div>
+        <div class="user-chip" id="user-email"></div>
+      </header>
+      <section class="page-content">
+        <div class="notice" id="feedback" role="status" aria-live="polite" hidden></div>
+        <section class="panel" aria-labelledby="editor-heading">
+          <div class="panel-heading">
+            <div><h2 id="editor-heading">Create announcement</h2><p>Draft an update or publish it for students.</p></div>
+          </div>
+          <form class="announcement-form" id="announcement-form">
+            <label class="form-field" for="announcement-title">Title
+              <input id="announcement-title" name="title" type="text" maxlength="120" required>
+            </label>
+            <label class="form-field" for="announcement-type">Type
+              <select id="announcement-type" name="type" required>
+                <option value="Update">Update</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Important">Important</option>
+              </select>
+            </label>
+            <label class="form-field form-field-wide" for="announcement-message">Message
+              <textarea id="announcement-message" name="message" rows="5" maxlength="10000" required></textarea>
+            </label>
+            <label class="form-field" for="publish-at">Publish from
+              <input id="publish-at" name="publishAt" type="datetime-local" required>
+            </label>
+            <label class="form-field" for="expires-at">Expires at
+              <input id="expires-at" name="expiresAt" type="datetime-local" required>
+            </label>
+            <div class="form-actions form-field-wide">
+              <button class="button-primary" id="save-draft" type="submit" value="draft" disabled>Save draft</button>
+              <button class="button-primary" id="publish-announcement" type="submit" value="published" disabled>Publish</button>
+              <button class="button-secondary" id="cancel-edit" type="button" hidden>Cancel edit</button>
+            </div>
+          </form>
+        </section>
+        <section class="panel" aria-labelledby="list-heading">
+          <div class="panel-heading">
+            <div><h2 id="list-heading">Saved announcements</h2><p>Manage drafts and published announcements.</p></div>
+            <button class="button-link" id="refresh-announcements" type="button" disabled>Refresh list</button>
+          </div>
+          <div class="announcement-list-controls">
+            <label for="announcement-search">Search announcements</label>
+            <input id="announcement-search" type="search" autocomplete="off" placeholder="Search title, message, or type" disabled>
+            <label for="announcement-status-filter">Status</label>
+            <select id="announcement-status-filter" disabled>
+              <option value="all">All statuses</option>
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Announcement</th><th>Type</th><th>Status</th><th>Created</th><th>Publish window</th><th>Actions</th></tr></thead>
+              <tbody id="announcement-rows"><tr><td class="empty-cell" colspan="6">Loading announcements…</td></tr></tbody>
+            </table>
+          </div>
+        </section>
+        <p class="security-note">Firestore rules enforce administrator permissions. Students see published announcements only when publishAt ≤ server time and expiresAt &gt; server time. Counts and queries may briefly differ or fail at publication boundaries; no grace window is used.</p>
+      </section>
+    </main>
+  </div>
+  <script src="js/sidebar-navigation.js"></script>
+  <script type="module" src="js/announcements.js"></script>
+</body>
+</html>

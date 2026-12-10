@@ -1,0 +1,626 @@
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+// - users/{uid}: one private profile per Firebase Auth UID. Contains student
+//   identity, contact, terms, allowance, appearance and study-preference fields.
+//   Administrator profile fields are written only by trusted Admin SDK code.
+// - users/{uid}/tasks/{taskId}: title, description, category, priority, due date
+//   and optional schedule times, completion state, color and createdAt.
+// - users/{uid}/transactions/{transactionId}: private allowance/expense entries,
+//   amount, date, category, cycle, status and cancellation timestamp.
+// - users/{uid}/reviewers/{reviewerId}: generated study content, bounded lists,
+//   progress and createdAt. Nested array item schemas are client-generated.
+// - users/{uid}/assistantSessions/{sessionId}: title, messages, createdAt and
+//   updatedAt; private conversation history.
+// - users/{uid}/activity/streak: client-maintained streak counters, badge IDs,
+//   Manila calendar date and updatedAt.
+// - users/{uid}/notifications/{announcementId}: student-owned readAt and
+//   dismissedAt state for one announcement.
+// - announcements/{announcementId}: Admin-authored title, message, type,
+//   status, publication window, author UID and timestamps.
+// - feedback/{feedbackId}: student UID, name, email, category, message,
+//   optional rating, page, status, server timestamp and optional administrator
+//   response.
+// - adminRequests/{applicantUid}, adminAudit/{auditId}, settings/maintenance:
+//   Cloud Functions/Admin SDK managed; direct client access is denied except
+//   authorized Admin reads of the maintenance document.
+//
+// The app derives its schedule/calendar from task dueDate/dueTime/endTime; no
+// separate schedules collection was found. Date fields stored as YYYY-MM-DD
+// strings are checked for format, not calendar validity.
+// ===============================================================
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Roles come only from verified Firebase Authentication custom claims.
+    // A missing role is treated as student-level access only, never as Admin.
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function role() {
+      return isAuthenticated() ? request.auth.token.get('role', '') : '';
+    }
+
+    function isStudent() {
+      return isAuthenticated() && role() in ['', 'student'];
+    }
+
+    function isAdmin() {
+      return isAuthenticated() && role() in ['admin', 'super_admin'];
+    }
+
+    function isSuperAdmin() {
+      return isAuthenticated() && role() == 'super_admin';
+    }
+
+    function isOwner(uid) {
+      return isAuthenticated() && request.auth.uid == uid;
+    }
+
+    function uidUnchanged(uid) {
+      return isOwner(uid)
+        && (!('uid' in request.resource.data) || request.resource.data.uid == uid);
+    }
+
+    function uidNotModified(uid) {
+      return isOwner(uid)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['uid']);
+    }
+
+    function ownsExistingStudentProfile(uid) {
+      return isOwner(uid) && isStudent()
+        && exists(/databases/$(database)/documents/users/$(uid));
+    }
+
+    function hasOnlyFields(data, fields) {
+      return data.keys().hasOnly(fields);
+    }
+
+    function validText(value, minLength, maxLength) {
+      return value is string
+        && value.size() >= minLength
+        && value.size() <= maxLength;
+    }
+
+    function validOptionalText(data, field, maxLength) {
+      return !(field in data) || data[field] == null
+        || (data[field] is string && data[field].size() <= maxLength);
+    }
+
+    function validEmail(value) {
+      return value is string
+        && value.size() <= 254
+        && value.matches('^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}$');
+    }
+
+    function validOptionalNumber(data, field, minValue, maxValue) {
+      return !(field in data) || (data[field] is number
+        && data[field] >= minValue && data[field] <= maxValue);
+    }
+
+    function validOptionalTimestamp(data, field) {
+      return !(field in data) || data[field] is timestamp;
+    }
+
+    function isRecent(value, minutes) {
+      return value is timestamp
+        && value <= request.time
+        && value >= request.time - duration.value(minutes, 'm');
+    }
+
+    function validDateString(value) {
+      return value is string && value.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function validUserProfile(data, uid) {
+      return hasOnlyFields(data, [
+          'uid', 'email', 'fullName', 'name', 'age', 'studentAge', 'gender', 'sex',
+          'college', 'school', 'university', 'collegeName', 'course', 'program',
+          'courseName', 'courseStrand', 'strand', 'yearLevel', 'collegeLevel', 'year',
+          'studentInformationComplete', 'termsAccepted', 'privacyNoticeAcknowledged',
+          'termsAcceptedAt', 'createdAt', 'allowanceBalance', 'totalAllowance',
+          'spentAllowance', 'avatarId', 'photoURL', 'photoPath', 'profilePicture',
+          'phoneNumber', 'department', 'position', 'studyPreferences', 'appearance'
+        ])
+        && (!('uid' in data) || data.uid == uid)
+        && (!('email' in data) || validEmail(data.email))
+        && validOptionalText(data, 'fullName', 120)
+        && validOptionalText(data, 'name', 120)
+        && validOptionalNumber(data, 'age', 1, 120)
+        && validOptionalNumber(data, 'studentAge', 1, 120)
+        && validOptionalText(data, 'gender', 80)
+        && validOptionalText(data, 'sex', 80)
+        && validOptionalText(data, 'college', 200)
+        && validOptionalText(data, 'school', 200)
+        && validOptionalText(data, 'university', 200)
+        && validOptionalText(data, 'collegeName', 200)
+        && validOptionalText(data, 'course', 200)
+        && validOptionalText(data, 'program', 200)
+        && validOptionalText(data, 'courseName', 200)
+        && validOptionalText(data, 'courseStrand', 200)
+        && validOptionalText(data, 'strand', 200)
+        && validOptionalText(data, 'yearLevel', 40)
+        && validOptionalText(data, 'collegeLevel', 40)
+        && validOptionalText(data, 'year', 40)
+        && (!('studentInformationComplete' in data) || data.studentInformationComplete is bool)
+        && (!('termsAccepted' in data) || data.termsAccepted is bool)
+        && (!('privacyNoticeAcknowledged' in data) || data.privacyNoticeAcknowledged is bool)
+        && validOptionalTimestamp(data, 'termsAcceptedAt')
+        && validOptionalTimestamp(data, 'createdAt')
+        && validOptionalNumber(data, 'allowanceBalance', 0, 1000000000)
+        && validOptionalNumber(data, 'totalAllowance', 0, 1000000000)
+        && validOptionalNumber(data, 'spentAllowance', 0, 1000000000)
+        && validOptionalText(data, 'avatarId', 80)
+        && validOptionalText(data, 'photoURL', 2048)
+        && validOptionalText(data, 'photoPath', 512)
+        && validOptionalText(data, 'profilePicture', 2048)
+        && validOptionalText(data, 'phoneNumber', 32)
+        && validOptionalText(data, 'department', 120)
+        && validOptionalText(data, 'position', 120)
+        && (!('studyPreferences' in data) || (
+          data.studyPreferences is map
+          && hasOnlyFields(data.studyPreferences, [
+            'defaultCalendarView', 'firstDayOfWeek', 'timeFormat'
+          ])
+          && (!(('defaultCalendarView' in data.studyPreferences))
+            || data.studyPreferences.defaultCalendarView in ['day', 'week', 'month'])
+          && (!(('firstDayOfWeek' in data.studyPreferences))
+            || data.studyPreferences.firstDayOfWeek in ['sunday', 'monday'])
+          && (!(('timeFormat' in data.studyPreferences))
+            || data.studyPreferences.timeFormat in ['12h', '24h'])
+        ))
+        && (!('appearance' in data) || (
+          data.appearance is map
+          && hasOnlyFields(data.appearance, ['theme'])
+          && (!('theme' in data.appearance)
+            || data.appearance.theme in ['light', 'dark'])
+        ));
+    }
+
+    function validTask(data) {
+      return hasOnlyFields(data, [
+          'title', 'description', 'category', 'priority', 'dueDate', 'dueTime',
+          'endTime', 'color', 'status', 'completed', 'createdAt'
+        ])
+        && data.keys().hasAll([
+          'title', 'description', 'category', 'priority', 'dueDate', 'dueTime',
+          'endTime', 'color', 'status', 'completed', 'createdAt'
+        ])
+        && validText(data.title, 1, 120)
+        && data.description is string && data.description.size() <= 3000
+        && data.category in ['Assignment', 'Examination', 'Project', 'Other']
+        && data.priority in ['Low', 'Medium', 'High']
+        && validDateString(data.dueDate)
+        && data.dueTime is string && data.dueTime.size() <= 5
+        && (data.dueTime == '' || data.dueTime.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$'))
+        && data.endTime is string && data.endTime.size() <= 5
+        && (data.endTime == '' || data.endTime.matches('^([01][0-9]|2[0-3]):[0-5][0-9]$'))
+        && data.color is string && data.color.matches('^#[A-Fa-f0-9]{6}$')
+        && data.status in ['To Do', 'Completed']
+        && data.completed is bool
+        && data.completed == (data.status == 'Completed')
+        && data.createdAt is timestamp;
+    }
+
+    function validTransaction(data) {
+      return hasOnlyFields(data, [
+          'name', 'type', 'category', 'amount', 'date', 'note', 'cycle',
+          'cycleEndDate', 'status', 'periodTag', 'createdAt', 'cancelledAt'
+        ])
+        && data.keys().hasAll([
+          'name', 'type', 'category', 'amount', 'date', 'note', 'cycle',
+          'cycleEndDate', 'status', 'periodTag', 'createdAt'
+        ])
+        && validText(data.name, 1, 160)
+        && data.type in ['Allowance', 'Expenses', 'Savings']
+        && data.category in [
+          'Allowance', 'Food', 'Transportation', 'School', 'Others', 'Savings'
+        ]
+        && data.amount is number && data.amount > 0 && data.amount <= 1000000000
+        && validDateString(data.date)
+        && data.note is string && data.note.size() <= 1000
+        && (data.cycle == null || data.cycle in ['Weekly', 'Monthly'])
+        && (data.cycleEndDate == null || validDateString(data.cycleEndDate))
+        && data.status in ['active', 'cancelled']
+        && data.periodTag is string && data.periodTag.size() <= 40
+        && data.createdAt is timestamp
+        && validOptionalTimestamp(data, 'cancelledAt')
+        && ((data.status == 'active'
+            && (!('cancelledAt' in data) || data.cancelledAt == null))
+          || (data.status == 'cancelled' && data.cancelledAt is timestamp));
+    }
+
+    function validBoundedList(data, field, maxItems) {
+      return data[field] is list && data[field].size() <= maxItems;
+    }
+
+    function validReviewer(data) {
+      return hasOnlyFields(data, [
+          'title', 'subjectName', 'topicTitle', 'description', 'sourceName',
+          'sourceFormat', 'settings', 'summary', 'overview', 'learningObjectives',
+          'keyPoints', 'terms', 'sections', 'examples', 'comparisons',
+          'importantPoints', 'commonMistakes', 'quickSummary', 'practiceQuestions',
+          'flashcards', 'supplementaryNotes', 'estimatedStudyMinutes', 'progress',
+          'createdAt'
+        ])
+        && data.keys().hasAll([
+          'title', 'subjectName', 'topicTitle', 'description', 'sourceName',
+          'sourceFormat', 'settings', 'summary', 'overview', 'learningObjectives',
+          'keyPoints', 'terms', 'sections', 'examples', 'comparisons',
+          'importantPoints', 'commonMistakes', 'quickSummary', 'practiceQuestions',
+          'flashcards', 'supplementaryNotes', 'estimatedStudyMinutes', 'progress',
+          'createdAt'
+        ])
+        && validText(data.title, 1, 160)
+        && validOptionalText(data, 'subjectName', 160)
+        && validText(data.topicTitle, 1, 200)
+        && validOptionalText(data, 'description', 3000)
+        && validText(data.sourceName, 1, 255)
+        && validText(data.sourceFormat, 1, 20)
+        && data.settings is map
+        && hasOnlyFields(data.settings, ['mode'])
+        && data.settings.mode == 'comprehensive'
+        && data.summary is string && data.summary.size() <= 20000
+        && data.overview is string && data.overview.size() <= 20000
+        && validBoundedList(data, 'learningObjectives', 100)
+        && validBoundedList(data, 'keyPoints', 100)
+        && validBoundedList(data, 'terms', 100)
+        && validBoundedList(data, 'sections', 100)
+        && validBoundedList(data, 'examples', 100)
+        && validBoundedList(data, 'comparisons', 100)
+        && validBoundedList(data, 'importantPoints', 100)
+        && validBoundedList(data, 'commonMistakes', 100)
+        && validBoundedList(data, 'quickSummary', 100)
+        && validBoundedList(data, 'practiceQuestions', 100)
+        && validBoundedList(data, 'flashcards', 100)
+        && validBoundedList(data, 'supplementaryNotes', 100)
+        && data.estimatedStudyMinutes is number
+        && data.estimatedStudyMinutes >= 1 && data.estimatedStudyMinutes <= 10000
+        && data.progress is map
+        && hasOnlyFields(data.progress, [
+          'understood', 'bookmarked', 'flashcardsReviewed', 'lastStudiedAt'
+        ])
+        && data.progress.keys().hasAll(['understood', 'bookmarked', 'flashcardsReviewed'])
+        && validBoundedList(data.progress, 'understood', 100)
+        && validBoundedList(data.progress, 'bookmarked', 100)
+        && validBoundedList(data.progress, 'flashcardsReviewed', 100)
+        && validOptionalTimestamp(data.progress, 'lastStudiedAt')
+        && data.createdAt is timestamp;
+    }
+
+    function validAssistantSession(data) {
+      return hasOnlyFields(data, ['title', 'messages', 'createdAt', 'updatedAt'])
+        && data.keys().hasAll(['title', 'messages', 'createdAt', 'updatedAt'])
+        && validText(data.title, 1, 120)
+        && data.messages is list && data.messages.size() <= 100
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function validActivity(data) {
+      return hasOnlyFields(data, [
+          'currentStreak', 'longestStreak', 'totalActiveDays',
+          'earnedBadges', 'lastActiveDate', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'currentStreak', 'longestStreak', 'totalActiveDays',
+          'earnedBadges', 'lastActiveDate', 'updatedAt'
+        ])
+        && data.currentStreak is number
+        && data.currentStreak >= 1 && data.currentStreak <= 1000000
+        && data.longestStreak is number
+        && data.longestStreak >= data.currentStreak && data.longestStreak <= 1000000
+        && data.totalActiveDays is number
+        && data.totalActiveDays >= data.currentStreak && data.totalActiveDays <= 10000000
+        && data.earnedBadges is list && data.earnedBadges.size() <= 3
+        && data.earnedBadges.hasOnly(['streak-3', 'streak-7', 'streak-30'])
+        && validDateString(data.lastActiveDate)
+        && data.updatedAt is timestamp;
+    }
+
+    function validAnnouncement(data) {
+      return hasOnlyFields(data, [
+          'title', 'message', 'type', 'status', 'publishAt', 'expiresAt',
+          'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasAll([
+          'title', 'message', 'type', 'status', 'publishAt', 'expiresAt',
+          'authorUid', 'createdAt', 'updatedAt'
+        ])
+        && validText(data.title, 1, 120)
+        && validText(data.message, 1, 10000)
+        && data.type in ['Update', 'Maintenance', 'Important']
+        && data.status in ['draft', 'published']
+        && data.publishAt is timestamp
+        && data.expiresAt is timestamp
+        && data.expiresAt > data.publishAt
+        && validText(data.authorUid, 1, 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function validFeedback(data) {
+      return hasOnlyFields(data, [
+          'uid', 'studentName', 'studentEmail', 'category', 'message',
+          'rating', 'page', 'status', 'createdAt', 'adminResponse'
+        ])
+        && data.keys().hasAll([
+          'uid', 'category', 'message', 'page', 'status', 'createdAt'
+        ])
+        && validText(data.uid, 1, 128)
+        && (!('studentName' in data) || validText(data.studentName, 1, 120))
+        && (!('studentEmail' in data) || validEmail(data.studentEmail))
+        && data.category in ['Bug Report', 'Feature Request', 'General Feedback']
+        && validText(data.message, 1, 2000)
+        && (!('rating' in data) || data.rating == null
+          || (data.rating is int && data.rating >= 1 && data.rating <= 5))
+        && validText(data.page, 1, 250)
+        && data.status in ['new', 'reviewed', 'resolved']
+        && data.createdAt is timestamp
+        && validOptionalText(data, 'adminResponse', 2000);
+    }
+
+    function validFeedbackProfileName(value) {
+      return value is string
+        && value.size() >= 1
+        && value.size() <= 120
+        && value.matches('.*\\S.*');
+    }
+
+    function feedbackIdentityMatchesProfile(data, uid) {
+      let profile = get(/databases/$(database)/documents/users/$(uid)).data;
+      let fullName = profile.get('fullName', '');
+      let profileName = validFeedbackProfileName(fullName)
+        ? fullName
+        : profile.get('name', '');
+      return data.keys().hasAll(['studentName', 'studentEmail'])
+        && validFeedbackProfileName(profileName)
+        && data.studentName == profileName
+        && validEmail(data.studentEmail)
+        && data.studentEmail == request.auth.token.get('email', '');
+    }
+
+    function validNotificationState(data, announcementId) {
+      return hasOnlyFields(data, ['announcementId', 'readAt', 'dismissedAt'])
+        && data.keys().hasAll(['announcementId', 'readAt', 'dismissedAt'])
+        && data.announcementId == announcementId
+        && (data.readAt == null || data.readAt is timestamp)
+        && (data.dismissedAt == null || data.dismissedAt is timestamp);
+    }
+
+    match /users/{uid} {
+      // users documents contain email and personal profile data.
+      allow read: if isOwner(uid);
+
+      allow create: if isOwner(uid)
+        && isStudent()
+        && uidUnchanged(uid)
+        && validUserProfile(request.resource.data, uid)
+        && request.resource.data.keys().hasAll([
+          'email', 'fullName', 'age', 'gender', 'college', 'course', 'yearLevel',
+          'studentInformationComplete', 'termsAccepted',
+          'privacyNoticeAcknowledged', 'termsAcceptedAt', 'allowanceBalance', 'createdAt'
+        ])
+        && request.resource.data.email == request.auth.token.get('email', '')
+        && request.resource.data.studentInformationComplete == true
+        && request.resource.data.termsAccepted == true
+        && request.resource.data.privacyNoticeAcknowledged == true
+        && request.resource.data.allowanceBalance == 0
+        && !request.resource.data.keys().hasAny([
+          'profilePicture', 'phoneNumber', 'department', 'position'
+        ])
+        && isRecent(request.resource.data.createdAt, 5)
+        && isRecent(request.resource.data.termsAcceptedAt, 30);
+
+      allow update: if isOwner(uid)
+        && isStudent()
+        && uidNotModified(uid)
+        && validUserProfile(request.resource.data, uid)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'fullName', 'name', 'age', 'studentAge', 'gender', 'sex', 'college',
+          'school', 'university', 'collegeName', 'course', 'program', 'courseName',
+          'courseStrand', 'strand', 'yearLevel', 'collegeLevel', 'year',
+          'studentInformationComplete', 'avatarId', 'photoURL', 'photoPath',
+          'studyPreferences', 'appearance', 'allowanceBalance', 'totalAllowance',
+          'spentAllowance'
+        ])
+        && (!('email' in resource.data)
+          || request.resource.data.email == resource.data.email)
+        && (!('studentInformationComplete' in resource.data)
+          || resource.data.studentInformationComplete != true
+          || request.resource.data.studentInformationComplete == true)
+        && !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+          'createdAt', 'termsAccepted', 'termsAcceptedAt', 'privacyNoticeAcknowledged'
+        ]);
+
+      allow delete: if false;
+
+      match /tasks/{taskId} {
+        allow read: if ownsExistingStudentProfile(uid);
+        allow create: if ownsExistingStudentProfile(uid)
+          && validTask(request.resource.data)
+          && isRecent(request.resource.data.createdAt, 5);
+        allow update: if ownsExistingStudentProfile(uid)
+          && validTask(request.resource.data)
+          && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['createdAt']);
+        allow delete: if ownsExistingStudentProfile(uid);
+      }
+
+      match /transactions/{transactionId} {
+        allow read: if ownsExistingStudentProfile(uid);
+        allow create: if ownsExistingStudentProfile(uid)
+          && validTransaction(request.resource.data)
+          && request.resource.data.type in ['Allowance', 'Expenses']
+          && request.resource.data.status == 'active'
+          && (!('cancelledAt' in request.resource.data)
+            || request.resource.data.cancelledAt == null)
+          && isRecent(request.resource.data.createdAt, 5);
+        allow update: if ownsExistingStudentProfile(uid)
+          && validTransaction(request.resource.data)
+          && !request.resource.data.diff(resource.data).affectedKeys()
+            .hasAny(['name', 'type', 'category', 'amount', 'date', 'note',
+              'cycle', 'cycleEndDate', 'periodTag', 'createdAt'])
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['status', 'cancelledAt'])
+          && (
+            (resource.data.status == 'active'
+              && request.resource.data.status == 'cancelled'
+              && isRecent(request.resource.data.cancelledAt, 5))
+            || (resource.data.status == 'cancelled'
+              && request.resource.data.status == 'active'
+              && request.resource.data.cancelledAt == null)
+          );
+        allow delete: if ownsExistingStudentProfile(uid);
+      }
+
+      match /reviewers/{reviewerId} {
+        allow read: if ownsExistingStudentProfile(uid);
+        allow create: if ownsExistingStudentProfile(uid)
+          && validReviewer(request.resource.data)
+          && request.resource.data.createdAt == request.time;
+        allow update: if ownsExistingStudentProfile(uid)
+          && validReviewer(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['progress'])
+          && request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if ownsExistingStudentProfile(uid);
+      }
+
+      match /assistantSessions/{sessionId} {
+        allow read: if ownsExistingStudentProfile(uid);
+        allow create: if ownsExistingStudentProfile(uid)
+          && validAssistantSession(request.resource.data)
+          && isRecent(request.resource.data.createdAt, 5)
+          && isRecent(request.resource.data.updatedAt, 5);
+        allow update: if ownsExistingStudentProfile(uid)
+          && validAssistantSession(request.resource.data)
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['messages', 'updatedAt'])
+          && request.resource.data.createdAt == resource.data.createdAt
+          && isRecent(request.resource.data.updatedAt, 5);
+        allow delete: if ownsExistingStudentProfile(uid);
+      }
+
+      match /activity/{activityId} {
+        allow read: if activityId == 'streak' && ownsExistingStudentProfile(uid);
+        allow create: if activityId == 'streak' && ownsExistingStudentProfile(uid)
+          && validActivity(request.resource.data)
+          && request.resource.data.updatedAt == request.time;
+        allow update: if activityId == 'streak' && ownsExistingStudentProfile(uid)
+          && validActivity(request.resource.data)
+          && request.resource.data.updatedAt == request.time;
+        allow delete: if false;
+      }
+
+      match /notifications/{announcementId} {
+        function activeAnnouncement() {
+          let announcement = get(
+            /databases/$(database)/documents/announcements/$(announcementId)
+          );
+          return announcement.data.status == 'published'
+            && announcement.data.publishAt <= request.time
+            && announcement.data.expiresAt > request.time;
+        }
+
+        allow read: if ownsExistingStudentProfile(uid);
+        allow create: if ownsExistingStudentProfile(uid)
+          && activeAnnouncement()
+          && validNotificationState(request.resource.data, announcementId)
+          && (
+            (request.resource.data.readAt == request.time
+              && request.resource.data.dismissedAt == null)
+            || (request.resource.data.readAt == null
+              && request.resource.data.dismissedAt == request.time)
+          );
+        allow update: if ownsExistingStudentProfile(uid)
+          && activeAnnouncement()
+          && validNotificationState(request.resource.data, announcementId)
+          && resource.data.announcementId == announcementId
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['readAt', 'dismissedAt'])
+          && (
+            (resource.data.readAt == null
+              && request.resource.data.readAt == request.time
+              && request.resource.data.dismissedAt == resource.data.dismissedAt)
+            || (resource.data.dismissedAt == null
+              && request.resource.data.dismissedAt == request.time
+              && request.resource.data.readAt == resource.data.readAt)
+          );
+        allow delete: if false;
+      }
+    }
+
+    match /announcements/{announcementId} {
+      // Publication timing controls student visibility in the client, not access.
+      allow read: if isAdmin()
+        || (isStudent() && resource.data.status == 'published');
+
+      allow create: if isAdmin()
+        && validAnnouncement(request.resource.data)
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+
+      allow update: if isAdmin()
+        && validAnnouncement(request.resource.data)
+        && request.resource.data.authorUid == resource.data.authorUid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time
+        && (
+          isSuperAdmin()
+          || (resource.data.status != 'published'
+            && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['authorUid', 'createdAt']))
+          || (resource.data.status == 'published'
+            && request.resource.data.status == 'published'
+            && !request.resource.data.diff(resource.data).affectedKeys()
+              .hasAny(['status', 'authorUid', 'createdAt']))
+        );
+
+      allow delete: if isSuperAdmin();
+    }
+
+    match /feedback/{feedbackId} {
+      allow create: if ownsExistingStudentProfile(request.auth.uid)
+        && validFeedback(request.resource.data)
+        && feedbackIdentityMatchesProfile(request.resource.data, request.auth.uid)
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && !('adminResponse' in request.resource.data);
+
+      allow read: if isAdmin()
+        || (isStudent() && resource.data.uid == request.auth.uid);
+
+      allow update: if isAdmin()
+        && validFeedback(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys()
+          .hasOnly(['status', 'adminResponse'])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.createdAt == resource.data.createdAt;
+
+      allow delete: if false;
+    }
+
+    // These documents are accessed only through authenticated callable Functions
+    // using the Admin SDK, which bypasses Firestore client rules.
+    match /adminRequests/{applicantUid} {
+      allow read, write: if false;
+    }
+
+    match /adminAudit/{auditId} {
+      allow read, write: if false;
+    }
+
+    match /settings/maintenance {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    // Default deny for every collection and document not explicitly covered.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

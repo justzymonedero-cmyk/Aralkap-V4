@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | AralKap</title>
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body class="app-page">
+
+<div class="dashboard-container">
+
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar dashboard-sidebar" id="app-sidebar" aria-label="Dashboard sidebar">
+        <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"></button>
+        <a class="dashboard-brand" href="dashboard.html" aria-label="AralKap dashboard">
+            <img src="../Icons/blue.svg" class="blue-icon" alt="">
+            <img src="../Icons/white.svg" class="white-icon" alt="">
+            <span>AralKap<small>STUDENT COMPANION</small></span>
+        </a>
+
+        <nav class="sidebar-nav dashboard-sidebar-nav" aria-label="Main navigation">
+            <a href="../dashboard.html" class="nav-link" aria-current="page">
+                <img src="../Icons/dashboard-lightmode.webp" class="nav-icon icon-lightmode" alt="Dashboard">
+                <img src="../Icons/dashboard-darkmode.webp" class="nav-icon icon-darkmode" alt="Dashboard">
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="tasks.html#task-list-section" class="nav-link active">
+                <img src="../Icons/todo-lightmode.webp" class="nav-icon icon-lightmode" alt="Tasks">
+                <img src="../Icons/todo.webp" class="nav-icon icon-darkmode" alt="Tasks">
+                <span class="nav-text">My Tasks</span>
+            </a>
+
+            <a href="baon-tracker.html" class="nav-link">
+                <img src="../Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon Tracker">
+                <img src="../Icons/baon-darkmode.webp" class="nav-icon icon-darkmode" alt="Baon Tracker">
+                <span class="nav-text">Baon Tracker</span>
+            </a>
+
+            <a href="Acassistant.html" class="nav-link">
+                <img src="../Icons/aralkapAI-lightmode.webp" class="nav-icon icon-lightmode" alt="Acassistant">
+                <img src="../Icons/aralkapAI-darkmode.webp" class="nav-icon icon-darkmode" alt="Acassistant">
+                <span class="nav-text">Acassistant</span>
+            </a>
+
+            <a href="reviewer.html" class="nav-link">
+                <img src="../Icons/reviewer_blue.webp" class="nav-icon icon-lightmode" alt="Reviewer">
+                <img src="../Icons/reviewer_white.webp" class="nav-icon icon-darkmode" alt="Reviewer">
+                <span class="nav-text">Reviewer</span>
+            </a>
+
+            <a href="notifications.html" class="nav-link">
+                <img src="../Icons/notif-blue.webp" class="nav-icon icon-lightmode" alt="Notifications">
+                <img src="../Icons/notif-white.webp" class="nav-icon icon-darkmode" alt="Notifications">
+                <span class="nav-text">Notifications</span>
+                <span class="notification-count" data-notification-count aria-live="polite" hidden></span>
+            </a>
+        </nav>
+
+        <div class="dashboard-sidebar-footer sidebar-footer">
+            <a class="sidebar-profile-link" href="profile.html">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="../Icons/profile_icon_default.webp" alt="">
+                <span class="nav-text">My Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link">
+                <img src="../Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
+                <img src="../Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
+                <span class="nav-text">Settings</span>
+            </a>
+            <a href="about.html" class="nav-link">
+                <img src="../Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
+                <img src="../Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
+                <span class="nav-text">Help / About</span>
+            </a>
+            <button type="button" class="nav-link logout-button" data-account-signout>
+                <span class="nav-icon logout-icon">
+                    <img src="../Icons/door-blue.webp" class="nav-icon icon-lightmode" alt="Logout">
+                    <img src="../Icons/door-white.webp" class="nav-icon icon-darkmode" alt="Logout">
+                </span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content ap-main">
+
+        <label for="sidebar-toggle" class="mobile-sidebar-overlay" aria-hidden="true"></label>
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div class="header-leading">
+                <button type="button" class="dashboard-mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">&#9776;</button>
+                <div class="menu-anchor">
+                    <button class="menu-trigger" id="nav-menu-button" type="button"
+                        aria-label="Open navigation" aria-haspopup="true"
+                        aria-expanded="false" aria-controls="app-nav-menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <nav class="floating-menu nav-popover" id="app-nav-menu"
+                        aria-label="Main navigation" hidden>
+                        <a class="floating-menu-link" href="../dashboard.html"><span>⌂</span>Dashboard</a>
+                        <a class="floating-menu-link" href="tasks.html"><span>✓</span>My Tasks</a>
+                        <a class="floating-menu-link" href="notifications.html"><span>&#128276;</span>Notifications<span class="notification-count" data-notification-count aria-live="polite" hidden></span></a>
+                        <a class="floating-menu-link" href="reviewer.html"><span>✦</span>Reviewers</a>
+                        <a class="floating-menu-link" href="baon-tracker.html"><span>₱</span>Baon Tracker</a>
+                        <a class="floating-menu-link" href="Acassistant.html"><span>✦</span>Acassistant</a>
+                    </nav>
+                </div>
+                <div class="header-title">
+                    <h1>My profile</h1>
+                    <p>Manage your personal information and account</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+
+                <div class="profile-button" aria-hidden="true">
+                    <img data-user-avatar data-fallback-avatar="../Icons/user.png" src="../Icons/profile_icon_default.webp" alt="">
+                </div>
+            </div>
+
+        </header>
+
+        <section class="ap-profile-overview" aria-labelledby="profile-name">
+            <div class="ap-avatar-wrap">
+                <img class="ap-avatar" data-user-avatar data-fallback-avatar="../Icons/user.png"
+                    src="../Icons/profile_icon_default.webp" alt="Profile photo">
+            </div>
+            <div class="ap-profile-identity">
+                <span class="ap-eyebrow">STUDENT PROFILE</span>
+                <h2 id="profile-name" data-profile-field="fullName">Loading profile…</h2>
+                <p data-profile-field="academicProgram">Your academic information</p>
+                <span class="ap-account-status"><span></span>Email verified</span>
+            </div>
+            <div class="ap-profile-actions">
+                <button class="ap-edit-button" type="button">Edit profile</button>
+                <button class="ap-avatar-picker-toggle" id="choose-profile-avatar" type="button"
+                    aria-expanded="false" aria-controls="profile-avatar-picker">Choose avatar</button>
+            </div>
+            <section class="ap-avatar-picker" id="profile-avatar-picker" aria-labelledby="profile-avatar-heading" hidden>
+                <div class="ap-avatar-picker-heading">
+                    <div>
+                        <h3 id="profile-avatar-heading">Choose a profile avatar</h3>
+                        <p>Pick an avatar, or choose None to leave your profile picture empty.</p>
+                    </div>
+                    <button class="ap-secondary-button" id="close-profile-avatar-picker" type="button">Close</button>
+                </div>
+                <div class="ap-avatar-options" id="profile-avatar-options" role="group" aria-label="Available profile avatars"></div>
+            </section>
+        </section>
+
+        <div class="ap-content-grid">
+            <section class="ap-card" id="student-information-card">
+                <div class="ap-card-heading">
+                    <div>
+                        <h2>Personal information</h2>
+                        <p>Your personal details and contact information.</p>
+                    </div>
+                    <span class="ap-card-heading-icon" aria-hidden="true">◎</span>
+                </div>
+                <div class="ap-information-list">
+                    <div class="ap-information-item"><span>Full name</span><strong data-profile-field="fullName">—</strong></div>
+                    <div class="ap-information-item"><span>Email address</span><strong data-profile-field="email">—</strong></div>
+                    <div class="ap-information-item"><span>Gender</span><strong data-profile-field="gender">—</strong></div>
+                    <div class="ap-information-item"><span>Age</span><strong data-profile-field="age">—</strong></div>
+                </div>
+            </section>
+
+            <section class="ap-card">
+                <div class="ap-card-heading">
+                    <div>
+                        <h2>Student information</h2>
+                        <p>Your college and academic program.</p>
+                    </div>
+                    <span class="ap-card-heading-icon" aria-hidden="true">▤</span>
+                </div>
+                <div class="ap-information-list">
+                    <div class="ap-information-item"><span>College / university</span><strong data-profile-field="college">—</strong></div>
+                    <div class="ap-information-item"><span>Course</span><strong data-profile-field="course">—</strong></div>
+                    <div class="ap-information-item"><span>Year level</span><strong data-profile-field="yearLevel">—</strong></div>
+                </div>
+            </section>
+        </div>
+
+        <footer class="ap-footer">
+            <p>AralKap © 2026 · Your student companion.</p>
+        </footer>
+
+    </main>
+
+</div>
+
+<div class="ap-modal-backdrop" id="profile-edit-modal" hidden>
+    <section class="ap-edit-modal" role="dialog" aria-modal="true" aria-labelledby="profile-edit-title">
+        <header class="ap-modal-heading">
+            <div>
+                <span class="ap-eyebrow">YOUR ACCOUNT</span>
+                <h2 id="profile-edit-title">Edit profile</h2>
+            </div>
+            <button class="ap-modal-close" id="close-profile-modal" type="button" aria-label="Close dialog">×</button>
+        </header>
+        <p class="ap-form-status" id="profile-edit-status" role="status" aria-live="polite"></p>
+        <form id="profile-edit-form" class="ap-edit-form">
+            <label>Full name
+                <input type="text" id="edit-fullName" autocomplete="name" maxlength="120" required>
+            </label>
+            <div class="ap-form-row">
+                <label>Gender
+                    <select id="edit-gender" required>
+                        <option value="" disabled>Select gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Non-binary">Non-binary</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                </label>
+                <label>Age
+                    <input type="number" id="edit-age" min="1" max="120" required>
+                </label>
+            </div>
+            <label>College / university
+                <input type="text" id="edit-college" maxlength="160" required>
+            </label>
+            <label>Course
+                <input type="text" id="edit-course" maxlength="160" required>
+            </label>
+            <label>Year level
+                <select id="edit-yearLevel" required>
+                    <option value="" disabled>Select your year level</option>
+                    <option>1st Year</option>
+                    <option>2nd Year</option>
+                    <option>3rd Year</option>
+                    <option>4th Year</option>
+                </select>
+            </label>
+            <div class="ap-modal-actions">
+                <button class="ap-secondary-button" id="cancel-profile-modal" type="button">Cancel</button>
+                <button class="ap-primary-button" id="save-profile-changes" type="submit">Save changes</button>
+            </div>
+        </form>
+    </section>
+</div>
+
+<script src="../javascript.js"></script>
+<script type="module" src="../modules/dashboard/user-streak.js"></script>
+<script type="module" src="../modules/notifications/notifications.js"></script>
+
+<script type="module">
+    import { auth, db } from "../firebase-config.js";
+    import { hasCompleteStudentInformation } from "../modules/student/student-information.js";
+    import { getProfileAvatarUrl, profileAvatars } from "../modules/profile/profile-avatars.js";
+    import { onAuthStateChanged, reload, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import { doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    let currentUser = null;
+    let currentProfile = {};
+
+    const modal = document.getElementById("profile-edit-modal");
+    const editForm = document.getElementById("profile-edit-form");
+    const editStatus = document.getElementById("profile-edit-status");
+    const avatarPickerButton = document.getElementById("choose-profile-avatar");
+    const avatarPicker = document.getElementById("profile-avatar-picker");
+    const avatarOptions = document.getElementById("profile-avatar-options");
+    const closeAvatarPickerButton = document.getElementById("close-profile-avatar-picker");
+
+    function showNotice(title, message, type = "info") {
+        if (window.showAppNotification) {
+            window.showAppNotification(title, message, type);
+        }
+    }
+
+    function setFormStatus(message, isError = false) {
+        editStatus.textContent = message;
+        editStatus.classList.toggle("is-error", isError);
+    }
+
+    function renderAvatarOptions(selectedAvatarId = null) {
+        avatarOptions.replaceChildren();
+
+        const noneButton = document.createElement("button");
+        noneButton.type = "button";
+        noneButton.className = "ap-avatar-option";
+        noneButton.setAttribute("aria-label", "Use no profile avatar");
+        noneButton.setAttribute("aria-pressed", String(!selectedAvatarId));
+        const emptyAvatar = document.createElement("span");
+        emptyAvatar.className = "ap-avatar-none";
+        emptyAvatar.setAttribute("aria-hidden", "true");
+        const noneLabel = document.createElement("span");
+        noneLabel.textContent = "None";
+        noneButton.append(emptyAvatar, noneLabel);
+        noneButton.addEventListener("click", () => savePresetAvatar(null));
+        avatarOptions.append(noneButton);
+
+        profileAvatars.forEach((avatar) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "ap-avatar-option";
+            button.setAttribute("aria-label", `Choose ${avatar.label} avatar`);
+            button.setAttribute("aria-pressed", String(avatar.id === selectedAvatarId));
+
+            const image = document.createElement("img");
+            image.src = getProfileAvatarUrl(avatar.id);
+            image.alt = "";
+
+            const label = document.createElement("span");
+            label.textContent = avatar.label;
+            button.append(image, label);
+            button.addEventListener("click", () => savePresetAvatar(avatar.id));
+            avatarOptions.append(button);
+        });
+    }
+
+    function applyAvatar(avatarId = currentProfile.avatarId) {
+        const fallback = "../Icons/user.png";
+        const avatarURL = getProfileAvatarUrl(avatarId);
+        document.querySelectorAll("[data-user-avatar]").forEach((image) => {
+            image.onerror = () => {
+                image.onerror = null;
+                image.src = fallback;
+            };
+            image.src = avatarURL || fallback;
+        });
+        renderAvatarOptions(avatarURL ? avatarId : null);
+    }
+
+    async function loadProfile() {
+        const profileSnapshot = await getDoc(doc(db, "users", currentUser.uid));
+        currentProfile = profileSnapshot.exists() ? profileSnapshot.data() : {};
+        const displayName =
+            currentProfile.fullName || currentUser.email?.split("@")[0] || "Student";
+        const program = currentProfile.course || currentProfile.strand;
+        const academicDetails = [program, currentProfile.yearLevel]
+            .filter(Boolean)
+            .join(" · ");
+
+        document.querySelector('[data-profile-field="fullName"]').textContent = displayName;
+        document.querySelector('[data-profile-field="academicProgram"]').textContent =
+            academicDetails || currentProfile.college || "Student account";
+        document.querySelector('[data-profile-field="email"]').textContent =
+            currentUser.email || "Not provided";
+        document.querySelector('[data-profile-field="gender"]').textContent =
+            currentProfile.gender || "Not provided";
+        document.querySelector('[data-profile-field="age"]').textContent =
+            currentProfile.age ? String(currentProfile.age) : "Not provided";
+        ["fullName", "college", "course", "yearLevel"].forEach((field) => {
+            document.querySelectorAll(`[data-profile-field="${field}"]`).forEach((element) => {
+                if (field === "fullName" && element.id === "profile-name") {
+                    element.textContent = displayName;
+                } else if (element !== document.querySelector('[data-profile-field="academicProgram"]')) {
+                    element.textContent = currentProfile[field] || "Not provided";
+                }
+            });
+        });
+        applyAvatar(currentProfile.avatarId || null);
+    }
+
+    async function savePresetAvatar(avatarId) {
+        const selectedAvatar = profileAvatars.find((avatar) => avatar.id === avatarId);
+        if (!currentUser || (avatarId !== null && !selectedAvatar)) return;
+
+        avatarOptions.querySelectorAll("button").forEach((button) => {
+            button.disabled = true;
+        });
+        try {
+            await setDoc(
+                doc(db, "users", currentUser.uid),
+                { avatarId, photoURL: null, photoPath: null },
+                { merge: true },
+            );
+            currentProfile = { ...currentProfile, avatarId, photoURL: null, photoPath: null };
+            applyAvatar(avatarId);
+            avatarPicker.hidden = true;
+            avatarPickerButton.setAttribute("aria-expanded", "false");
+            showNotice(
+                "Profile picture updated",
+                selectedAvatar
+                    ? `Your ${selectedAvatar.label} is now selected.`
+                    : "Your profile picture is now empty.",
+                "success",
+            );
+        } catch (error) {
+            console.error("Unable to save the profile avatar:", error);
+            showNotice("Avatar not saved", "Your avatar could not be saved. Please try again.", "error");
+        } finally {
+            renderAvatarOptions(currentProfile.avatarId);
+        }
+    }
+
+    renderAvatarOptions();
+
+    avatarPickerButton.addEventListener("click", () => {
+        avatarPicker.hidden = !avatarPicker.hidden;
+        const isOpen = !avatarPicker.hidden;
+        avatarPickerButton.setAttribute("aria-expanded", String(isOpen));
+        if (isOpen) avatarOptions.querySelector("button")?.focus();
+    });
+    closeAvatarPickerButton.addEventListener("click", () => {
+        avatarPicker.hidden = true;
+        avatarPickerButton.setAttribute("aria-expanded", "false");
+        avatarPickerButton.focus();
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+            window.location.href = "../login.html";
+            return;
+        }
+        try {
+            await reload(user);
+            if (!user.emailVerified || !(await hasCompleteStudentInformation(user))) {
+                window.location.href = "../signup.html?signup=verify";
+                return;
+            }
+            currentUser = user;
+            await loadProfile();
+        } catch (error) {
+            console.error("Unable to load the student profile:", error);
+            showNotice("Profile unavailable", "Your profile could not be loaded. Please try again.", "error");
+        }
+    });
+
+    document.querySelectorAll("[data-account-signout], .logout-button").forEach((button) => {
+        button.addEventListener("click", async () => {
+        try {
+            await signOut(auth);
+            window.location.href = "../login.html";
+        } catch (error) {
+            console.error("Unable to sign out:", error);
+            showNotice("Sign out failed", "Please try again.", "error");
+        }
+        });
+    });
+
+    function openModal() {
+        document.getElementById("edit-fullName").value = currentProfile.fullName || "";
+        document.getElementById("edit-gender").value = currentProfile.gender || "";
+        document.getElementById("edit-age").value = currentProfile.age || "";
+        document.getElementById("edit-college").value = currentProfile.college || "";
+        document.getElementById("edit-course").value = currentProfile.course || "";
+        document.getElementById("edit-yearLevel").value = currentProfile.yearLevel || "";
+        setFormStatus("");
+        modal.hidden = false;
+        document.getElementById("edit-fullName").focus();
+    }
+
+    function closeModal() {
+        modal.hidden = true;
+        document.querySelector(".ap-edit-button").focus();
+    }
+
+    document.querySelector(".ap-edit-button").addEventListener("click", openModal);
+    document.getElementById("close-profile-modal").addEventListener("click", closeModal);
+    document.getElementById("cancel-profile-modal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (event) => {
+        if (event.target === modal) closeModal();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && !modal.hidden) closeModal();
+    });
+
+    editForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!currentUser || !editForm.reportValidity()) return;
+
+        const saveButton = document.getElementById("save-profile-changes");
+        const formControls = [...editForm.elements];
+        const updatedData = {
+            fullName: document.getElementById("edit-fullName").value.trim(),
+            gender: document.getElementById("edit-gender").value,
+            age: Number(document.getElementById("edit-age").value),
+            college: document.getElementById("edit-college").value.trim(),
+            course: document.getElementById("edit-course").value.trim(),
+            yearLevel: document.getElementById("edit-yearLevel").value,
+        };
+        if (!updatedData.fullName || !updatedData.college || !updatedData.course) {
+            setFormStatus("Name, college, and course cannot be blank.", true);
+            return;
+        }
+        formControls.forEach((control) => (control.disabled = true));
+        saveButton.textContent = "Saving…";
+        setFormStatus("");
+
+        try {
+            await setDoc(doc(db, "users", currentUser.uid), updatedData, { merge: true });
+            await loadProfile();
+            modal.hidden = true;
+            showNotice("Profile updated", "Your student information has been saved.", "success");
+        } catch (error) {
+            console.error("Unable to save the student profile:", error);
+            setFormStatus("Your changes could not be saved. Please try again.", true);
+        } finally {
+            formControls.forEach((control) => (control.disabled = false));
+            saveButton.textContent = "Save changes";
+        }
+    });
+
+</script>
+
+</body>
+</html>

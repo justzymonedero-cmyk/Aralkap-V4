@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Feedback Inbox | AralKap Admin</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/feedback.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">A</span><span>AralKap<small>ADMIN PORTAL</small></span></a>
+      <nav aria-label="Admin navigation">
+        <a class="nav-link" href="dashboard.html"><span>▦</span>Dashboard</a>
+        <a class="nav-link" href="students.html" data-super-admin-only hidden><span>♙</span>Students</a>
+        <a class="nav-link" href="announcements.html"><span>▤</span>Announcements</a>
+        <a class="nav-link active" href="feedback.html" aria-current="page"><span>✉</span>Feedback Management</a>
+        <a class="nav-link" href="administrator.html"><span>♙</span>My profile</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="role-label" id="role-label">Verifying access…</span>
+        <button class="signout-button" id="signout-button" type="button">Logout</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" type="button" aria-label="Toggle navigation">☰</button>
+        <div><p class="eyebrow">STUDENT SUPPORT</p><h1>Feedback Inbox</h1></div>
+        <div class="user-chip" id="user-email">Verifying account…</div>
+      </header>
+
+      <section class="page-content" aria-live="polite">
+        <div class="notice" id="feedback-notice" hidden></div>
+        <section class="panel" aria-labelledby="inbox-heading">
+          <div class="panel-heading">
+            <div>
+              <h2 id="inbox-heading">Student feedback</h2>
+              <p>Review reports and suggestions, newest submissions first.</p>
+            </div>
+            <button class="button-link" id="refresh-feedback" type="button" disabled>Refresh inbox</button>
+          </div>
+          <div class="feedback-filters">
+            <label class="visually-hidden" for="feedback-search">Search feedback messages</label>
+            <input id="feedback-search" type="search" placeholder="Search feedback messages…" disabled>
+            <div class="feedback-filter-group">
+              <label for="category-filter">Category</label>
+              <select id="category-filter" disabled>
+                <option value="all">All categories</option>
+                <option value="Bug Report">Bug Report</option>
+                <option value="Feature Request">Feature Request</option>
+                <option value="General Feedback">General Feedback</option>
+              </select>
+            </div>
+            <div class="feedback-filter-group">
+              <label for="status-filter">Status</label>
+              <select id="status-filter" disabled>
+                <option value="all">All statuses</option>
+                <option value="new">New</option>
+                <option value="reviewed">Reviewed</option>
+                <option value="resolved">Resolved</option>
+              </select>
+            </div>
+          </div>
+          <div class="table-wrap feedback-table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Student</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Message</th>
+                  <th scope="col">Submitted</th>
+                  <th scope="col">Status</th>
+                  <th scope="col"><span class="visually-hidden">Actions</span></th>
+                </tr>
+              </thead>
+              <tbody id="feedback-rows">
+                <tr><td class="empty-cell" colspan="6">Verifying administrator access…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="feedback-detail-dialog" id="feedback-detail-dialog" aria-labelledby="detail-heading">
+    <div class="feedback-detail-header">
+      <div><p class="eyebrow">SUBMISSION DETAILS</p><h2 id="detail-heading">Student feedback</h2></div>
+      <button class="feedback-detail-close" id="detail-close" type="button" aria-label="Close feedback details">×</button>
+    </div>
+    <dl class="feedback-detail-meta">
+      <div><dt>Student</dt><dd id="detail-name"></dd></div>
+      <div><dt>Email</dt><dd id="detail-email"></dd></div>
+      <div><dt>UID</dt><dd id="detail-uid"></dd></div>
+      <div><dt>Category</dt><dd id="detail-category"></dd></div>
+      <div><dt>Rating</dt><dd id="detail-rating"></dd></div>
+      <div><dt>Submitted</dt><dd id="detail-date"></dd></div>
+      <div><dt>Page</dt><dd id="detail-page"></dd></div>
+    </dl>
+    <section class="feedback-detail-message">
+      <h3>Message</h3>
+      <p id="detail-message"></p>
+    </section>
+    <form id="feedback-detail-form" method="dialog">
+      <label class="admin-feedback-field" for="detail-status">Status
+        <select id="detail-status" required>
+          <option value="new">New</option>
+          <option value="reviewed">Reviewed</option>
+          <option value="resolved">Resolved</option>
+        </select>
+      </label>
+      <label class="admin-feedback-field" for="detail-response">Admin response (optional)
+        <textarea id="detail-response" rows="4" maxlength="2000"
+          placeholder="Add a response for the review record."></textarea>
+      </label>
+      <p class="feedback-detail-result" id="detail-result" role="status" aria-live="polite"></p>
+      <div class="feedback-detail-actions">
+        <button class="button-secondary" id="detail-cancel" type="button">Close</button>
+        <button class="button-primary" id="detail-save" type="submit" disabled>Save review</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/sidebar-navigation.js"></script>
+  <script type="module" src="js/feedback.js"></script>
+</body>
+</html>

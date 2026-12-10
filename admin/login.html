@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Admin login | AralKap</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <main class="login-card">
+    <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>AralKap<small>ADMIN PORTAL</small></span></a>
+    <h1>Administrator sign in</h1>
+    <p>Use your existing AralKap account.</p>
+    <form id="login-form">
+      <label>Email<input name="email" type="email" required autocomplete="username"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="button-link" type="submit">Sign in</button>
+      <p id="login-error" role="alert" class="error-message"></p>
+    </form>
+    <p class="security-note"><a href="request-access.html">Request Admin Access</a></p>
+    <p class="security-note"><a href="../login.html">Student login</a></p>
+  </main>
+  <script type="module" src="js/admin-auth.js"></script>
+</body>
+</html>

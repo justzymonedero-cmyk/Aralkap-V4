@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AralKap | Sign Up</title>
+    <link rel="stylesheet" href="css/design.css">
+</head>
+<body class="auth-split-page">
+
+    <a class="auth-wordmark" href="index.html" aria-label="AralKap home">
+        <img class="auth-mark" src="Icons/blue.svg" alt=""><strong>AralKap</strong>
+    </a>
+
+    <main class="auth-page">
+
+        <section class="auth-form-panel">
+            <div class="auth-card">
+                <section id="signup-view" class="auth-view">
+                    <div id="signup-heading" class="form-heading">
+                        <h2>Let's get you set up</h2>
+                        <p>Already have an account? <a href="login.html">Log in here.</a></p>
+                    </div>
+
+                    <form id="signup-form" data-firebase-managed="true">
+                        <label for="signup-email">Email address</label>
+                        <input
+                            id="signup-email"
+                            name="email"
+                            type="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+
+                        <label for="signup-password">Password</label>
+                        <div class="password-field">
+                            <input
+                                id="signup-password"
+                                name="password"
+                                type="password"
+                                placeholder="Create a password"
+                                minlength="8"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button class="password-toggle" type="button"
+                                data-toggle-password="signup-password"
+                                aria-label="Show password">
+                                <img src="Icons/show.png" alt="">
+                            </button>
+
+                        </div>
+
+                        <small class="field-hint">
+                            Use at least 8 characters.
+                        </small>
+
+                        <div class="terms-agreement">
+                            <input id="signup-terms-agreement" name="termsAccepted" type="checkbox" required>
+                            <label for="signup-terms-agreement">
+                                I agree to the
+                                <a href="termscond/terms.html" target="_blank" rel="noopener">Terms and Conditions</a>
+                                and acknowledge the
+                                <a href="termscond/terms.html#privacy" target="_blank" rel="noopener">Privacy and Information</a>
+                                section.
+                            </label>
+                        </div>
+
+                        <p class="form-message" id="signup-message" role="status"></p>
+
+                        <button class="primary-button" type="submit">
+                            Continue to User Information <span>→</span>
+                        </button>
+                    </form>
+
+                    <section id="verification-view" class="signup-verification" hidden>
+                        <div class="form-heading">
+                            <span class="eyebrow">VERIFY YOUR EMAIL</span>
+                            <h2>Check your inbox</h2>
+                            <p>We sent a verification link to <strong id="verification-email"></strong>. Your Student Information is saved. Confirm your email to finish signing up and access AralKap.</p>
+                        </div>
+                        <p class="form-message" id="verification-message" role="status"></p>
+                        <button class="primary-button" id="check-verification-button" type="button">I've verified my email <span>→</span></button>
+                        <button class="text-button" id="resend-verification-button" type="button">Resend verification email</button>
+                    </section>
+
+                    <form id="user-info-form" hidden>
+                        <div class="form-heading">
+                            <span class="eyebrow">USER INFORMATION</span>
+                            <h2>Tell us about yourself</h2>
+                            <p>Enter your personal information to continue.</p>
+                        </div>
+                        <label for="user-full-name">Full name</label>
+                        <input id="user-full-name" name="fullName" type="text" autocomplete="name" required>
+                        <label for="user-age">Age</label>
+                        <input id="user-age" name="age" type="number" min="1" max="120" required>
+                        <label for="user-gender">Gender</label>
+                        <select id="user-gender" name="gender" required>
+                            <option value="" disabled selected>Select gender</option>
+                            <option>Female</option><option>Male</option><option>Non-binary</option><option>Prefer not to say</option>
+                        </select>
+                        <p class="form-message" id="user-info-message" role="status"></p>
+                        <button class="text-button" id="back-to-signup-button" type="button">Back</button>
+                        <button class="primary-button" type="submit">Continue to Student Account <span>→</span></button>
+                    </form>
+
+                    <form id="student-account-form" hidden>
+                        <div class="form-heading">
+                            <span class="eyebrow">STUDENT ACCOUNT</span>
+                            <h2>Student account information</h2>
+                            <p>Add your student details to complete your AralKap account.</p>
+                        </div>
+                        <label for="student-college">College</label>
+                        <div class="college-autocomplete">
+                            <input id="student-college" name="college" type="text" autocomplete="off" placeholder="Start typing your college" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="college-suggestions" required>
+                            <div id="college-suggestions" class="college-suggestions" role="listbox" hidden></div>
+                        </div>
+                        <datalist id="college-directory">
+                            <option value="Ateneo de Manila University">
+                            <option value="Ateneo de Davao University">
+                            <option value="Adamson University">
+                            <option value="Batangas State University">
+                            <option value="Bulacan State University">
+                            <option value="Cavite State University">
+                            <option value="Central Philippine University">
+                            <option value="Cebu Institute of Technology - University">
+                            <option value="De La Salle University">
+                            <option value="Far Eastern University">
+                            <option value="Laguna State Polytechnic University">
+                            <option value="Mapúa University">
+                            <option value="Mindanao State University - Iligan Institute of Technology">
+                            <option value="National University">
+                            <option value="Pamantasan ng Lungsod ng Maynila">
+                            <option value="Philippine Normal University">
+                            <option value="Polytechnic University of the Philippines">
+                            <option value="Rizal Technological University">
+                            <option value="Silliman University">
+                            <option value="Technological University of the Philippines">
+                            <option value="University of Cebu">
+                            <option value="University of Makati">
+                            <option value="University of Mindanao">
+                            <option value="University of San Carlos">
+                            <option value="University of San Jose-Recoletos">
+                            <option value="University of Santo Tomas">
+                            <option value="University of the Cordilleras">
+                            <option value="University of the East">
+                            <option value="University of the Philippines Diliman">
+                            <option value="University of the Philippines Manila">
+                            <option value="University of the Philippines Los Baños">
+                            <option value="West Visayas State University">
+                            <option value="Xavier University - Ateneo de Cagayan">
+                        </datalist>
+                        <small class="field-hint">Suggestions appear as you type. You can also enter a college that is not listed.</small>
+                        <label for="student-course">Course</label>
+                        <select id="student-course" name="course" required>
+                            <option value="" disabled selected>Select your course</option>
+                            <option>BA Communication</option>
+                            <option>BA English</option>
+                            <option>BA Political Science</option>
+                            <option>BS Accountancy</option>
+                            <option>BS Agriculture</option>
+                            <option>BS Architecture</option>
+                            <option>BS Biology</option>
+                            <option>BS Business Administration</option>
+                            <option>BS Chemical Engineering</option>
+                            <option>BS Civil Engineering</option>
+                            <option>BS Criminology</option>
+                            <option>BS Education</option>
+                            <option>BS Electrical Engineering</option>
+                            <option>BS Entrepreneurship</option>
+                            <option>BS Hospitality Management</option>
+                            <option>BS Information Systems</option>
+                            <option>BS Information Technology</option>
+                            <option>BS Marine Biology</option>
+                            <option>BS Mechanical Engineering</option>
+                            <option>BS Medical Technology</option>
+                            <option>BS Nursing</option>
+                            <option>BS Pharmacy</option>
+                            <option>BS Psychology</option>
+                            <option>BS Social Work</option>
+                            <option>BS Tourism Management</option>
+                            <option value="other">Other (specify)</option>
+                        </select>
+                        <div id="other-course-field" hidden>
+                            <label for="student-course-other">Course name</label>
+                            <input id="student-course-other" name="courseOther" type="text" placeholder="Enter your course">
+                        </div>
+                        <label for="student-year-level">Year level</label>
+                        <select id="student-year-level" name="yearLevel" required>
+                            <option value="" disabled selected>Select your year level</option>
+                            <option>1st Year</option>
+                            <option>2nd Year</option>
+                            <option>3rd Year</option>
+                            <option>4th Year</option>
+                        </select>
+                        <p class="form-message" id="student-info-message" role="status"></p>
+                        <button class="text-button" id="back-to-user-info-button" type="button">Back</button>
+                        <button class="primary-button" type="submit">Create account &amp; verify email <span>→</span></button>
+                    </form>
+
+                </section>
+
+            </div>
+            <footer class="auth-footer">
+                <a href="aboutus.html">About AralKap</a>
+                <a href="termscond/terms.html">Terms &amp; Privacy</a>
+            </footer>
+        </section>
+
+        <section class="auth-brand-panel" aria-label="AralKap student dashboard preview">
+            <div class="auth-dashboard-preview">
+                <div class="preview-toolbar">
+                    <span class="preview-app-mark">A</span>
+                    <strong>AralKap</strong>
+                    <span class="preview-toolbar-label">Student dashboard</span>
+                    <span class="preview-avatar" aria-hidden="true">S</span>
+                </div>
+                <div class="preview-content">
+                    <div class="preview-greeting">
+                        <span class="preview-kicker">YOUR STUDENT LIFE</span>
+                        <h2>A little more organized.</h2>
+                        <p>Everything you need for this week, in one place.</p>
+                    </div>
+                    <div class="preview-summary">
+                        <article>
+                            <span>Baon balance</span>
+                            <strong>₱2,450</strong>
+                            <small><i></i> Looking good this week</small>
+                        </article>
+                        <article>
+                            <span>Tasks completed</span>
+                            <strong>8 <small>/ 10</small></strong>
+                            <small>You're nearly there</small>
+                        </article>
+                    </div>
+                    <div class="preview-tasks">
+                        <div class="preview-card-heading">
+                            <strong>This week's tasks</strong>
+                            <span>View all&nbsp; →</span>
+                        </div>
+                        <div class="preview-task-row">
+                            <span class="preview-check">✓</span>
+                            <span>Review lecture notes</span>
+                            <small>Today</small>
+                        </div>
+                        <div class="preview-task-row">
+                            <span class="preview-check"></span>
+                            <span>Finish project outline</span>
+                            <small>Tomorrow</small>
+                        </div>
+                        <div class="preview-task-row">
+                            <span class="preview-check"></span>
+                            <span>Prepare for quiz</span>
+                            <small>Friday</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="auth-benefits" aria-label="AralKap benefits">
+                <p><span>✓</span> Keep classes, tasks, and deadlines in one clear list.</p>
+                <p><span>✓</span> Track your baon and everyday spending.</p>
+                <p><span>✓</span> Get study support whenever you need it.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="javascript.js"></script>
+
+    <script type="module">
+        import { auth, db } from "./firebase-config.js";
+        import { getStudentInformationStatus, normalizeYearLevel } from "./modules/student/student-information.js";
+        import { browserLocalPersistence, createUserWithEmailAndPassword, deleteUser, onAuthStateChanged, reload, sendEmailVerification, setPersistence } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+        import { doc, setDoc } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+        const signupForm = document.getElementById("signup-form");
+        const userInfoForm = document.getElementById("user-info-form");
+        const studentAccountForm = document.getElementById("student-account-form");
+        const verificationView = document.getElementById("verification-view");
+        const signupHeading = document.getElementById("signup-heading");
+        const verificationHeading = verificationView.querySelector("h2");
+        const verificationCopy = verificationView.querySelector(".form-heading p");
+        const emailInput = document.getElementById("signup-email");
+        const passwordInput = document.getElementById("signup-password");
+        const termsAgreementInput = document.getElementById("signup-terms-agreement");
+        const messageBox = document.getElementById("signup-message");
+        const userInfoMessage = document.getElementById("user-info-message");
+        const verificationMessage = document.getElementById("verification-message");
+        const verificationEmail = document.getElementById("verification-email");
+        const studentInfoMessage = document.getElementById("student-info-message");
+        const checkVerificationButton = document.getElementById("check-verification-button");
+        const resendVerificationButton = document.getElementById("resend-verification-button");
+        const backToSignupButton = document.getElementById("back-to-signup-button");
+        const backToUserInfoButton = document.getElementById("back-to-user-info-button");
+        const collegeInput = document.getElementById("student-college");
+        const collegeAutocomplete = document.querySelector(".college-autocomplete");
+        const collegeSuggestions = document.getElementById("college-suggestions");
+        const collegeDirectory = document.getElementById("college-directory");
+        const courseSelect = document.getElementById("student-course");
+        const otherCourseField = document.getElementById("other-course-field");
+        const otherCourseInput = document.getElementById("student-course-other");
+        const userFullNameInput = document.getElementById("user-full-name");
+        const userAgeInput = document.getElementById("user-age");
+        const userGenderInput = document.getElementById("user-gender");
+        const collegeNames = Array.from(collegeDirectory.options, (option) => option.value);
+
+        let newUser = null;
+        let pendingSignup = null;
+        let pendingUserInformation = null;
+        let accountReady = false;
+        let activeCollegeIndex = -1;
+
+        const verificationActionSettings = {
+            url: "https://aralkap-c07de.web.app/signup.html?signup=verify"
+        };
+
+        function closeCollegeSuggestions() {
+            collegeSuggestions.hidden = true;
+            collegeInput.setAttribute("aria-expanded", "false");
+            collegeInput.removeAttribute("aria-activedescendant");
+            activeCollegeIndex = -1;
+        }
+
+        function renderCollegeSuggestions() {
+            const normalize = (value) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+            const query = normalize(collegeInput.value.trim());
+            const matches = collegeNames.filter((college) => normalize(college).includes(query));
+            collegeSuggestions.replaceChildren();
+            activeCollegeIndex = -1;
+            collegeInput.removeAttribute("aria-activedescendant");
+
+            if (matches.length === 0) {
+                const emptyMessage = document.createElement("p");
+                emptyMessage.className = "college-suggestions-empty";
+                emptyMessage.textContent = "No matching college. You can still enter it manually.";
+                collegeSuggestions.appendChild(emptyMessage);
+            } else {
+                matches.forEach((college, index) => {
+                    const option = document.createElement("button");
+                    option.type = "button";
+                    option.id = `college-suggestion-${index}`;
+                    option.className = "college-suggestion";
+                    option.setAttribute("role", "option");
+                    option.setAttribute("aria-selected", "false");
+                    option.textContent = college;
+                    option.addEventListener("pointerdown", (event) => event.preventDefault());
+                    option.addEventListener("click", () => {
+                        collegeInput.value = college;
+                        closeCollegeSuggestions();
+                    });
+                    collegeSuggestions.appendChild(option);
+                });
+            }
+
+            collegeSuggestions.hidden = false;
+            collegeInput.setAttribute("aria-expanded", "true");
+        }
+
+        function setActiveCollegeSuggestion(index) {
+            const options = collegeSuggestions.querySelectorAll('[role="option"]');
+            if (options.length === 0) return;
+
+            activeCollegeIndex = (index + options.length) % options.length;
+            options.forEach((option, optionIndex) => {
+                const isActive = optionIndex === activeCollegeIndex;
+                option.setAttribute("aria-selected", String(isActive));
+                if (isActive) {
+                    collegeInput.setAttribute("aria-activedescendant", option.id);
+                    option.scrollIntoView({ block: "nearest" });
+                }
+            });
+        }
+
+        collegeInput.addEventListener("focus", renderCollegeSuggestions);
+        collegeInput.addEventListener("input", renderCollegeSuggestions);
+        collegeInput.addEventListener("keydown", (event) => {
+            if (event.key === "Escape") {
+                closeCollegeSuggestions();
+                return;
+            }
+            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                if (collegeSuggestions.hidden) renderCollegeSuggestions();
+                event.preventDefault();
+                const step = event.key === "ArrowDown" ? 1 : -1;
+                const nextIndex = activeCollegeIndex < 0
+                    ? (step > 0 ? 0 : collegeSuggestions.querySelectorAll('[role="option"]').length - 1)
+                    : activeCollegeIndex + step;
+                setActiveCollegeSuggestion(nextIndex);
+                return;
+            }
+            if (event.key === "Enter" && !collegeSuggestions.hidden && activeCollegeIndex >= 0) {
+                event.preventDefault();
+                const activeOption = collegeSuggestions.querySelectorAll('[role="option"]')[activeCollegeIndex];
+                if (activeOption) {
+                    collegeInput.value = activeOption.textContent;
+                    closeCollegeSuggestions();
+                }
+            }
+        });
+        document.addEventListener("click", (event) => {
+            if (!collegeAutocomplete.contains(event.target)) closeCollegeSuggestions();
+        });
+
+        courseSelect.addEventListener("change", () => {
+            const isOtherCourse = courseSelect.value === "other";
+            otherCourseField.hidden = !isOtherCourse;
+            otherCourseInput.required = isOtherCourse;
+            if (!isOtherCourse) otherCourseInput.value = "";
+        });
+
+        function showVerification(user) {
+            signupHeading.hidden = true;
+            signupForm.hidden = true;
+            userInfoForm.hidden = true;
+            studentAccountForm.hidden = true;
+            verificationView.hidden = false;
+            verificationHeading.textContent = "Check your inbox";
+            verificationCopy.replaceChildren(
+                document.createTextNode("We sent a verification link to "),
+                verificationEmail,
+                document.createTextNode(". Confirm your email to finish signing up and access AralKap.")
+            );
+            verificationEmail.textContent = user.email || emailInput.value.trim();
+            verificationMessage.textContent = "";
+            checkVerificationButton.innerHTML = "I've verified my email <span>→</span>";
+            checkVerificationButton.hidden = false;
+            resendVerificationButton.hidden = false;
+            accountReady = false;
+        }
+
+        function showCredentials() {
+            signupHeading.hidden = false;
+            signupForm.hidden = false;
+            userInfoForm.hidden = true;
+            studentAccountForm.hidden = true;
+            verificationView.hidden = true;
+            messageBox.textContent = "";
+        }
+
+        function showUserInformation() {
+            signupHeading.hidden = true;
+            signupForm.hidden = true;
+            userInfoForm.hidden = false;
+            studentAccountForm.hidden = true;
+            verificationView.hidden = true;
+            backToSignupButton.hidden = !pendingSignup;
+            userInfoMessage.textContent = "";
+        }
+
+        function showStudentInformation() {
+            signupHeading.hidden = true;
+            signupForm.hidden = true;
+            userInfoForm.hidden = true;
+            studentAccountForm.hidden = false;
+            verificationView.hidden = true;
+        }
+
+        function showAccountReady() {
+            signupHeading.hidden = true;
+            signupForm.hidden = true;
+            userInfoForm.hidden = true;
+            studentAccountForm.hidden = true;
+            verificationView.hidden = false;
+            verificationHeading.textContent = "Your account is ready";
+            verificationCopy.textContent = "Your email is verified and your student information is saved. Continue to AralKap.";
+            verificationMessage.textContent = "Signup complete.";
+            verificationMessage.style.color = "#188038";
+            checkVerificationButton.innerHTML = "Continue to AralKap <span>→</span>";
+            resendVerificationButton.hidden = true;
+            accountReady = true;
+        }
+
+        function getSignupErrorMessage(error) {
+            if (error.code === "auth/email-already-in-use") {
+                return "This email already has an account. Go back and log in to continue signup.";
+            }
+            if (error.code === "auth/network-request-failed") {
+                return "Could not reach Firebase Authentication. Check your internet connection and try again.";
+            }
+            if (error.code === "unavailable") {
+                return "Could not reach Firebase Firestore. Check your connection and try again.";
+            }
+            if (error.code === "permission-denied") {
+                return "Firestore denied the student profile. Verify the account information and try again. Contact support if the problem continues.";
+            }
+            return error.message || "Signup could not be completed. Please try again.";
+        }
+
+        function populateSignupForms(profile) {
+            userFullNameInput.value = profile.fullName || "";
+            userAgeInput.value = profile.age === undefined || profile.age === null ? "" : profile.age;
+            userGenderInput.value = profile.gender || "";
+            collegeInput.value = profile.college || "";
+
+            const existingCourse = profile.course || "";
+            const courseIsListed = Array.from(courseSelect.options).some(
+                (option) => option.value === existingCourse && option.value !== "other"
+            );
+            courseSelect.value = courseIsListed ? existingCourse : existingCourse ? "other" : "";
+            otherCourseInput.value = courseIsListed ? "" : existingCourse;
+            courseSelect.dispatchEvent(new Event("change", { bubbles: true }));
+
+            document.getElementById("student-year-level").value = profile.yearLevel || "";
+        }
+
+        async function showSignupCompletionStep(user) {
+            const status = await getStudentInformationStatus(user);
+            populateSignupForms(status.profile);
+
+            if (status.complete) {
+                showAccountReady();
+                return;
+            }
+
+            if (status.missingUserInformation.length > 0) {
+                pendingUserInformation = null;
+                showUserInformation();
+                userInfoMessage.textContent = `Please complete: ${status.missingUserInformation.join(", ")}.`;
+                userInfoMessage.style.color = "#d93025";
+                return;
+            }
+
+            pendingUserInformation = {
+                fullName: status.profile.fullName,
+                age: Number(status.profile.age),
+                gender: status.profile.gender
+            };
+            showStudentInformation();
+            studentInfoMessage.textContent = `Please complete: ${status.missingStudentAccount.join(", ")}.`;
+            studentInfoMessage.style.color = "#d93025";
+        }
+
+        if (new URLSearchParams(window.location.search).get("signup") === "verify") {
+            onAuthStateChanged(auth, async (user) => {
+                if (!user) {
+                    messageBox.textContent = "Your signup session isn't available. Please log in to continue.";
+                    messageBox.style.color = "#d93025";
+                    return;
+                }
+
+                newUser = user;
+                try {
+                    const token = await user.getIdTokenResult(true);
+                    if (["super_admin", "admin"].includes(token.claims.role)) {
+                        window.location.replace("admin/dashboard.html");
+                        return;
+                    }
+
+                    showVerification(user);
+                    await reload(user);
+                    if (user.emailVerified) {
+                        await showSignupCompletionStep(user);
+                    }
+                } catch (error) {
+                    showVerification(user);
+                    verificationMessage.textContent = error.message;
+                    verificationMessage.style.color = "#d93025";
+                }
+            });
+        }
+
+        signupForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            messageBox.textContent = "";
+
+            if (!termsAgreementInput.checked) {
+                messageBox.textContent = "You must agree to the Terms and Conditions and Privacy and Information notice to sign up.";
+                messageBox.style.color = "#d93025";
+                termsAgreementInput.focus();
+                return;
+            }
+
+            pendingSignup = {
+                email: emailInput.value.trim(),
+                password: passwordInput.value,
+                termsAcceptedAt: new Date()
+            };
+            userInfoMessage.textContent = "";
+            studentInfoMessage.textContent = "";
+            showUserInformation();
+            document.getElementById("user-full-name").focus();
+        });
+
+        backToSignupButton.addEventListener("click", showCredentials);
+
+        userInfoForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            const data = new FormData(userInfoForm);
+            pendingUserInformation = {
+                fullName: data.get("fullName").trim(),
+                age: Number(data.get("age")),
+                gender: data.get("gender")
+            };
+            studentInfoMessage.textContent = "";
+            showStudentInformation();
+            document.getElementById("student-college").focus();
+        });
+
+        backToUserInfoButton.addEventListener("click", showUserInformation);
+
+        checkVerificationButton.addEventListener("click", async () => {
+            if (accountReady) {
+                window.location.href = "dashboard.html";
+                return;
+            }
+            if (!newUser) return;
+            verificationMessage.textContent = "Checking your email verification...";
+            verificationMessage.style.color = "inherit";
+            try {
+                await reload(newUser);
+                if (newUser.emailVerified) {
+                    await showSignupCompletionStep(newUser);
+                } else {
+                    verificationMessage.textContent = "Your email isn't verified yet. Open the link we sent, then try again.";
+                    verificationMessage.style.color = "#d93025";
+                }
+            } catch (error) {
+                verificationMessage.textContent = error.message;
+                verificationMessage.style.color = "#d93025";
+            }
+        });
+
+        resendVerificationButton.addEventListener("click", async (event) => {
+            if (!newUser) return;
+            const button = event.currentTarget;
+            button.disabled = true;
+            verificationMessage.textContent = "Sending a new verification email...";
+            verificationMessage.style.color = "inherit";
+            try {
+                await sendEmailVerification(newUser, verificationActionSettings);
+                verificationMessage.textContent = "A new verification email has been sent.";
+                verificationMessage.style.color = "#188038";
+            } catch (error) {
+                verificationMessage.textContent = error.message;
+                verificationMessage.style.color = "#d93025";
+            } finally {
+                button.disabled = false;
+            }
+        });
+
+        studentAccountForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            if (!pendingUserInformation) {
+                showUserInformation();
+                userInfoMessage.textContent = "Complete User Information before continuing.";
+                userInfoMessage.style.color = "#d93025";
+                return;
+            }
+
+            const isNewAccount = Boolean(pendingSignup);
+            let createdUser = false;
+            let user = newUser;
+
+            try {
+                studentInfoMessage.textContent = isNewAccount
+                    ? "Creating your account and saving your information..."
+                    : "Saving your student information...";
+                studentInfoMessage.style.color = "inherit";
+
+                if (isNewAccount) {
+                    await setPersistence(auth, browserLocalPersistence);
+                    const userCredential = await createUserWithEmailAndPassword(
+                        auth,
+                        pendingSignup.email,
+                        pendingSignup.password
+                    );
+                    user = userCredential.user;
+                    newUser = user;
+                    createdUser = true;
+                } else if (!user || !user.emailVerified) {
+                    studentInfoMessage.textContent = "Please restart signup or verify your email before saving student information.";
+                    studentInfoMessage.style.color = "#d93025";
+                    return;
+                }
+
+                const data = new FormData(studentAccountForm);
+                const selectedCourse = data.get("course");
+                const selectedCollegeOption = studentAccountForm.elements.namedItem("college")?.selectedOptions?.[0];
+                const selectedCourseOption = courseSelect.selectedOptions[0];
+                const selectedYearOption = document.getElementById("student-year-level").selectedOptions[0];
+                const college = selectedCollegeOption
+                    ? selectedCollegeOption.textContent.trim()
+                    : String(data.get("college") || "").trim();
+                const course = selectedCourse === "other"
+                    ? otherCourseInput.value.trim()
+                    : (selectedCourseOption?.textContent.trim() || String(selectedCourse || "").trim());
+                const yearLevel = normalizeYearLevel(data.get("yearLevel")) || normalizeYearLevel(selectedYearOption?.textContent);
+
+                if (!yearLevel) {
+                    studentInfoMessage.textContent = "Choose a valid year level before continuing.";
+                    studentInfoMessage.style.color = "#d93025";
+                    return;
+                }
+                const profileData = {
+                    email: user.email,
+                    fullName: pendingUserInformation.fullName,
+                    college,
+                    course,
+                    yearLevel,
+                    age: pendingUserInformation.age,
+                    gender: pendingUserInformation.gender,
+                    studentInformationComplete: true
+                };
+                if (isNewAccount) {
+                    Object.assign(profileData, {
+                        termsAccepted: true,
+                        privacyNoticeAcknowledged: true,
+                        termsAcceptedAt: pendingSignup.termsAcceptedAt,
+                        allowanceBalance: 0,
+                        createdAt: new Date()
+                    });
+                }
+
+                try {
+                    await setDoc(doc(db, "users", user.uid), profileData, { merge: true });
+                } catch (error) {
+                    if (createdUser) {
+                        try {
+                            await deleteUser(user);
+                            newUser = null;
+                        } catch (cleanupError) {
+                            console.error("Could not remove the incomplete account after saving student information failed:", cleanupError);
+                            pendingSignup = null;
+                            showVerification(user);
+                            verificationMessage.textContent = "We couldn't save your student information. Try signing in again to continue signup.";
+                            verificationMessage.style.color = "#d93025";
+                            return;
+                        }
+                    }
+                    throw error;
+                }
+
+                if (isNewAccount) {
+                    pendingSignup = null;
+                    window.history.replaceState(null, "", "?signup=verify");
+                    showVerification(user);
+                    try {
+                        await sendEmailVerification(user, verificationActionSettings);
+                        verificationMessage.textContent = "Your information is saved. Confirm your email to finish signing up.";
+                        verificationMessage.style.color = "#188038";
+                    } catch (error) {
+                        verificationMessage.textContent = `Your information is saved, but we couldn't send the verification email: ${error.message}`;
+                        verificationMessage.style.color = "#d93025";
+                    }
+                    return;
+                }
+
+                showAccountReady();
+            } catch (error) {
+                console.error("[AralKap signup] Registration failed.", {
+                    code: error.code || "unknown"
+                });
+                studentInfoMessage.textContent = getSignupErrorMessage(error);
+                studentInfoMessage.style.color = "#d93025";
+            }
+        });
+    </script>
+
+</body>
+</html>

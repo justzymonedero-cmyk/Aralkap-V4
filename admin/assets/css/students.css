@@ -1,0 +1,49 @@
+.student-directory-controls {
+  grid-template-columns: minmax(220px, 2fr) repeat(3, minmax(140px, 1fr));
+}
+
+.student-directory-controls label {
+  display: grid;
+  gap: 7px;
+}
+
+.student-directory-controls input,
+.student-directory-controls select {
+  width: 100%;
+  min-height: 40px;
+}
+
+.student-directory-summary {
+  margin: 0 21px 12px;
+  color: #718096;
+  font-size: 12px;
+}
+
+.student-directory-table {
+  min-width: 780px;
+}
+
+.student-directory-table td {
+  vertical-align: middle;
+}
+
+.student-pagination button:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+}
+
+@media (max-width: 760px) {
+  .student-directory-controls {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .student-directory-controls {
+    grid-template-columns: 1fr;
+  }
+
+  .student-directory-summary {
+    margin: 0 15px 12px;
+  }
+}

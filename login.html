@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | AralKap</title>
+
+  <link rel="stylesheet" href="css/design.css">
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body class="auth-split-page">
+  <a class="auth-wordmark" href="index.html" aria-label="AralKap home">
+    <img class="auth-mark" src="Icons/blue.svg" alt=""><strong>AralKap</strong>
+  </a>
+
+  <main class="auth-page">
+    <section class="auth-form-panel">
+      <div class="auth-card">
+        <section id="login-view" class="auth-view">
+          <div class="form-heading">
+            <h2>Welcome back</h2>
+            <p>Enter your credentials to continue.</p>
+          </div>
+
+          <form id="login-form" onsubmit="return false;">
+            <label for="login-email">Email address</label>
+            <input
+                id="login-email"
+                name="email"
+                type="email"
+                placeholder="you@example.com"
+                autocomplete="email"
+                required
+            >
+
+            <div class="label-row">
+              <label for="login-password">Password</label>
+              <button class="text-button" type="button" data-show="forgot-view">Forgot password?</button>
+            </div>
+
+            <div class="password-field">
+              <input
+                  id="login-password"
+                  name="password"
+                  type="password"
+                  placeholder="Enter your password"
+                  autocomplete="current-password"
+                  required
+              > 
+
+              <button class="password-toggle" type="button"data-toggle-password="login-password"aria-label="Show password">
+              <img src="Icons/show.png" alt=""> </button>
+
+            </div>
+
+            <p class="form-message" id="login-message" role="status"></p>
+            <button class="primary-button" type="submit">Log In <span>→</span></button>
+            <div class="auth-divider"> <span>OR</span> </div>
+            <div id="google-signin-button"></div>
+            <p class="form-message" id="google-message" role="status"></p>
+
+          </form>
+
+          <p class="switch-prompt">
+            Don't have an account?
+            <a class="text-button" href="signup.html">Sign up</a>
+          </p>
+        </section>
+
+        <section id="forgot-view" class="auth-view" hidden>
+          <button class="back-button" type="button" data-show="login-view">← Back to login</button>
+
+          <div class="form-heading">
+            <span class="eyebrow">ACCOUNT RECOVERY</span>
+            <h2>Forgot your password?</h2>
+            <p>Enter the email address associated with your account.</p>
+          </div>
+
+          <form id="forgot-form" onsubmit="return false;">
+            <label for="forgot-email">Email address</label>
+            <input id="forgot-email" type="email" placeholder="you@example.com" autocomplete="email" required>
+
+            <p class="form-message" id="forgot-message" role="status"></p>
+            <button class="primary-button" type="submit">Continue <span>→</span></button>
+          </form>
+        </section>
+      </div>
+      <footer class="auth-footer">
+        <a href="aboutus.html">About AralKap</a>
+        <a href="termscond/terms.html">Terms &amp; Privacy</a>
+      </footer>
+    </section>
+
+    <section class="auth-brand-panel" aria-label="AralKap student dashboard preview">
+      <div class="auth-dashboard-preview">
+        <div class="preview-toolbar">
+          <span class="preview-app-mark">A</span>
+          <strong>AralKap</strong>
+          <span class="preview-toolbar-label">Student dashboard</span>
+          <span class="preview-avatar" aria-hidden="true">S</span>
+        </div>
+        <div class="preview-content">
+          <div class="preview-greeting">
+            <span class="preview-kicker">YOUR STUDENT LIFE</span>
+            <h2>A little more organized.</h2>
+            <p>Everything you need for this week, in one place.</p>
+          </div>
+          <div class="preview-summary">
+            <article>
+              <span>Baon balance</span>
+              <strong>₱2,450</strong>
+              <small><i></i> Looking good this week</small>
+            </article>
+            <article>
+              <span>Tasks completed</span>
+              <strong>8 <small>/ 10</small></strong>
+              <small>You're nearly there</small>
+            </article>
+          </div>
+          <div class="preview-tasks">
+            <div class="preview-card-heading">
+              <strong>This week's tasks</strong>
+              <span>View all&nbsp; →</span>
+            </div>
+            <div class="preview-task-row">
+              <span class="preview-check">✓</span>
+              <span>Review lecture notes</span>
+              <small>Today</small>
+            </div>
+            <div class="preview-task-row">
+              <span class="preview-check"></span>
+              <span>Finish project outline</span>
+              <small>Tomorrow</small>
+            </div>
+            <div class="preview-task-row">
+              <span class="preview-check"></span>
+              <span>Prepare for quiz</span>
+              <small>Friday</small>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="auth-benefits" aria-label="AralKap benefits">
+        <p><span>✓</span> Keep classes, tasks, and deadlines in one clear list.</p>
+        <p><span>✓</span> Track your baon and everyday spending.</p>
+        <p><span>✓</span> Get study support whenever you need it.</p>
+      </div>
+    </section>
+  </main>
+  <script src="javascript.js"></script>
+
+  <script type="module">
+    import { auth } from "./firebase-config.js";
+    import {
+      browserLocalPersistence,
+      setPersistence,
+      signInWithEmailAndPassword,
+      reload,
+      sendPasswordResetEmail,
+      sendEmailVerification
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+
+    // 1. LOG IN HANDLER
+    const loginForm = document.getElementById("login-form");
+    const loginEmail = document.getElementById("login-email");
+    const loginPassword = document.getElementById("login-password");
+    const loginMessage = document.getElementById("login-message");
+    const verificationActionSettings = {
+      url: "https://aralkap-c07de.web.app/signup.html?signup=verify"
+    };
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation(); // Prevents old placeholder script from running
+      loginMessage.textContent = "Logging in...";
+      loginMessage.style.color = "inherit";
+
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+        const credential = await signInWithEmailAndPassword(
+          auth,
+          loginEmail.value.trim(),
+          loginPassword.value
+        );
+        const token = await credential.user.getIdTokenResult(true);
+        if (["super_admin", "admin"].includes(token.claims.role)) {
+          window.location.replace("admin/dashboard.html");
+          return;
+        }
+
+        await reload(credential.user);
+
+        if (!credential.user.emailVerified) {
+          await sendEmailVerification(credential.user, verificationActionSettings);
+          loginMessage.textContent = "Please verify your email using the link we sent. We'll return you to complete Student Information.";
+          loginMessage.style.color = "#188038";
+          setTimeout(() => {
+            window.location.href = "signup.html?signup=verify";
+          }, 1200);
+          return;
+        }
+
+        loginMessage.textContent = "Login successful! Redirecting...";
+        loginMessage.style.color = "#188038";
+
+        setTimeout(() => {
+          window.location.href = "dashboard.html";
+        }, 1000);
+      } catch (error) {
+        const credentialErrors = new Set([
+          "auth/invalid-credential",
+          "auth/invalid-login-credentials",
+          "auth/user-not-found",
+          "auth/wrong-password"
+        ]);
+        loginMessage.textContent = credentialErrors.has(error.code)
+          ? "Invalid email or password."
+          : error.message || "Unable to log in. Please try again.";
+        loginMessage.style.color = "#d93025";
+      }
+    }, true);
+
+    // 2. FORGOT PASSWORD HANDLER
+    const forgotForm = document.getElementById("forgot-form");
+    const forgotEmail = document.getElementById("forgot-email");
+    const forgotMessage = document.getElementById("forgot-message");
+
+    forgotForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      forgotMessage.textContent = "Sending reset link...";
+      forgotMessage.style.color = "inherit";
+
+      try {
+        await sendPasswordResetEmail(auth, forgotEmail.value.trim());
+        forgotMessage.textContent = "Password reset email sent! Check your inbox.";
+        forgotMessage.style.color = "#188038";
+      } catch (error) {
+        forgotMessage.textContent = error.message;
+        forgotMessage.style.color = "#d93025";
+      }
+    }, true);
+  </script>
+ 
+</body>
+</html>

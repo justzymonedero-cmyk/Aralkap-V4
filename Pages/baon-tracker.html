@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AralKap | Baon Tracker</title>
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <link rel="stylesheet" href="../css/baon-tracker.css">
+</head>
+<body class="app-page dark-glass-page baon-tracker-page">
+
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar dashboard-sidebar" id="app-sidebar" aria-label="Dashboard sidebar">
+        <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"></button>
+        <a class="dashboard-brand" href="dashboard.html" aria-label="AralKap dashboard">
+            <img src="../Icons/blue.svg" class="blue-icon" alt="">
+            <img src="../Icons/white.svg" class="white-icon" alt="">
+            <span>AralKap<small>STUDENT COMPANION</small></span>
+        </a>
+
+        <nav class="sidebar-nav dashboard-sidebar-nav" aria-label="Main navigation">
+            <a href="../dashboard.html" class="nav-link" aria-current="page">
+                <img src="../Icons/dashboard-lightmode.webp" class="nav-icon icon-lightmode" alt="Dashboard">
+                <img src="../Icons/dashboard-darkmode.webp" class="nav-icon icon-darkmode" alt="Dashboard">
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="tasks.html" class="nav-link ">
+                <img src="../Icons/todo-lightmode.webp" class="nav-icon icon-lightmode" alt="Tasks">
+                <img src="../Icons/todo.webp" class="nav-icon icon-darkmode" alt="Tasks">
+                <span class="nav-text">My Tasks</span>
+            </a>
+
+            <a href="baon-tracker.html" class="nav-link active">
+                <img src="../Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon Tracker">
+                <img src="../Icons/baon-darkmode.webp" class="nav-icon icon-darkmode" alt="Baon Tracker">
+                <span class="nav-text">Baon Tracker</span>
+            </a>
+
+            <a href="Acassistant.html" class="nav-link">
+                <img src="../Icons/aralkapAI-lightmode.webp" class="nav-icon icon-lightmode" alt="Acassistant">
+                <img src="../Icons/aralkapAI-darkmode.webp" class="nav-icon icon-darkmode" alt="Acassistant">
+                <span class="nav-text">Acassistant</span>
+            </a>
+
+            <a href="reviewer.html" class="nav-link">
+                <img src="../Icons/reviewer_blue.webp" class="nav-icon icon-lightmode" alt="Reviewer">
+                <img src="../Icons/reviewer_white.webp" class="nav-icon icon-darkmode" alt="Reviewer">
+                <span class="nav-text">Reviewer</span>
+            </a>
+
+            <a href="notifications.html" class="nav-link">
+                <img src="../Icons/notif-blue.webp" class="nav-icon icon-lightmode" alt="Notifications">
+                <img src="../Icons/notif-white.webp" class="nav-icon icon-darkmode" alt="Notifications">
+                <span class="nav-text">Notifications</span>
+                <span class="notification-count" data-notification-count aria-live="polite" hidden></span>
+            </a>
+        </nav>
+
+        <div class="dashboard-sidebar-footer sidebar-footer">
+            <a class="sidebar-profile-link" href="profile.html">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="../Icons/profile_icon_default.webp" alt="">
+                <span class="nav-text">My Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link">
+                <img src="../Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
+                <img src="../Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
+                <span class="nav-text">Settings</span>
+            </a>
+            <a href="about.html" class="nav-link">
+                <img src="../Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
+                <img src="../Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
+                <span class="nav-text">Help / About</span>
+            </a>
+            <button type="button" class="nav-link logout-button" data-account-signout>
+                <span class="nav-icon logout-icon">
+                    <img src="../Icons/door-blue.webp" class="icon-lightmode" alt=""><img src="../Icons/door-white.webp" class="icon-darkmode" alt="">
+                </span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <label for="sidebar-toggle" class="mobile-sidebar-overlay" aria-hidden="true"></label>
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div class="header-leading">
+                <button type="button" class="dashboard-mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">&#9776;</button>
+                <div class="menu-anchor">
+                    <button class="menu-trigger" id="nav-menu-button" type="button"
+                        aria-label="Open navigation" aria-haspopup="true"
+                        aria-expanded="false" aria-controls="app-nav-menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <nav class="floating-menu nav-popover" id="app-nav-menu"
+                        aria-label="Main navigation" hidden>
+                        <a class="floating-menu-link" href="../dashboard.html"><span>⌂</span>Dashboard</a>
+                        <a class="floating-menu-link" href="tasks.html"><span>✓</span>My Tasks</a>
+                        <a class="floating-menu-link" href="notifications.html"><span>&#128276;</span>Notifications<span class="notification-count" data-notification-count aria-live="polite" hidden></span></a>
+                        <a class="floating-menu-link" href="reviewer.html"><span>✦</span>Reviewers</a>
+                        <a class="floating-menu-link" href="baon-tracker.html"><span>₱</span>Baon Tracker</a>
+                        <a class="floating-menu-link" href="Acassistant.html"><span>✦</span>Acassistant</a>
+                    </nav>
+                </div>
+                <div class="header-title">
+                    <h1>Baon Tracker</h1>
+                    <p>Keep track of your allowance and spending habits.</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="profile-button" aria-hidden="true">
+                    <img data-user-avatar data-fallback-avatar="../Icons/user.png" src="../Icons/user.png" alt="">
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- PERIOD SELECTOR -->
+        <section class="baon-period">
+            <div>
+                <h2>Financial Overview</h2>
+                <p>Monitor your money and manage your budget.</p>
+            </div>
+
+            <select aria-label="Select period">
+                <option>This Month</option>
+                <option>This Week</option>
+                <option>This Year</option>
+            </select>
+        </section>
+
+
+        <!-- FINANCIAL SUMMARY -->
+        <section class="baon-feature-overview">
+            <article class="content-card allowance-card">
+                <div class="allowance-card-icon" aria-hidden="true">₱</div>
+                <span class="allowance-card-eyebrow">AVAILABLE TO SPEND</span>
+                <h2>Remaining baon</h2>
+                <strong id="active-allowance-value" class="allowance-total">₱0.00</strong>
+                <div class="allowance-card-details">
+                    <div class="allowance-card-detail"><span>Active allowance</span><strong id="allowance-total-value">₱0.00</strong></div>
+                    <div class="allowance-card-detail"><span>Spent this period</span><strong id="allowance-spent-value">₱0.00</strong></div>
+                    <div class="allowance-progress-track" role="progressbar" aria-label="Allowance spent" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                        <span id="allowance-progress-bar"></span>
+                    </div>
+                </div>
+                <p id="allowance-period-label">No active allowance</p>
+                <button class="baon-primary-button" id="add-allowance-button" type="button">+ Add allowance</button>
+            </article>
+            <article class="content-card spending-card">
+                <div class="section-heading">
+                    <div><span class="heading-icon">◉</span><h2>Expenses</h2></div>
+                    <span class="month-label">This Month</span>
+                    <button class="baon-primary-button" id="add-expense-button" type="button">+ Add expense</button>
+                </div>
+                <div class="spending-content">
+                    <div class="spending-chart" id="spending-chart"><div class="spending-chart-inner"><strong id="spending-total-value">₱0.00</strong><span>Total Expenses</span></div></div>
+                    <div class="spending-legend">
+                        <div class="legend-row" data-spending-category="Transportation"><span><i class="category-dot transport-dot"></i>Transportation</span><strong>₱0.00</strong></div>
+                        <div class="legend-row" data-spending-category="Food"><span><i class="category-dot food-dot"></i>Food</span><strong>₱0.00</strong></div>
+                        <div class="legend-row" data-spending-category="School"><span><i class="category-dot school-dot"></i>School</span><strong>₱0.00</strong></div>
+                        <div class="legend-row" data-spending-category="Others"><span><i class="category-dot other-dot"></i>Others</span><strong>₱0.00</strong></div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+
+        <!-- TRANSACTION HISTORY -->
+        <section class="content-card transaction-card">
+
+            <div class="section-heading transaction-heading">
+                <div>
+                    <span class="heading-icon">▤</span>
+                    <h2>Recent Transactions</h2>
+                </div>
+
+            </div>
+
+            <div class="transaction-filters">
+                <button class="transaction-tab active" type="button" data-transaction-type="Allowance">
+                    Allowance
+                </button>
+
+                <button class="transaction-tab" type="button" data-transaction-type="Expenses">
+                    Expenses
+                </button>
+            </div>
+
+
+            <!-- EMPTY TRANSACTIONS -->
+            <div class="transaction-empty">
+
+                <img src="../Icons/money_blue.webp" class="money-icon icon-lightmode" alt="Notifications">
+                <img src="../Icons/money_white.webp" class="money-icon icon-darkmode" alt="Notifications">
+
+                <h3>No allowance entries yet</h3>
+
+                <p>
+                    Allowance deposits will appear here.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- MONEY TIP -->
+        <section class="baon-advice">
+
+            <img src="../Icons/bulb_blue.webp" class="cute-icon icon-lightmode" alt="Notifications">
+            <img src="../Icons/bulb_white.webp" class="cute-icon icon-darkmode" alt="Notifications">
+
+            <div>
+                <h3>A little reminder!</h3>
+                <p>
+                    Track your spending regularly.
+                    Knowing where your money goes is the first step
+                    toward better money management.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    
+<!-- ADD ALLOWANCE OR EXPENSE FORM -->
+<div class="baon-modal" id="baon-modal" hidden>
+
+    <div class="baon-modal-overlay" data-close-modal></div>
+
+    <div class="baon-modal-content"
+         role="dialog"
+         aria-modal="true"
+         aria-labelledby="baon-modal-title">
+
+        <div class="baon-modal-header">
+            <div>
+                <h2 id="baon-modal-title">Add Allowance</h2>
+                <p id="baon-modal-description">Record money received.</p>
+            </div>
+
+            <button type="button"
+                    class="baon-modal-close"
+                    data-close-modal
+                    aria-label="Close">
+                &times;
+            </button>
+        </div>
+
+        <form id="baon-form">
+
+            <div class="baon-form-group" id="allowance-cycle-field" hidden>
+                <label for="allowance-cycle">Allowance schedule</label>
+                <select id="allowance-cycle">
+                    <option value="Weekly">Weekly</option>
+                    <option value="Monthly" selected>Monthly</option>
+                </select>
+                <small>It remains in transaction history after this period ends.</small>
+            </div>
+
+            <div class="baon-form-group" id="transaction-category-field">
+                <label for="transaction-category">Transaction Type</label>
+                <select id="transaction-category" required>
+                    <option value="" disabled selected>
+                        Select expense type
+                    </option>
+                    <option value="Food">Food</option>
+                    <option value="Transportation">Transportation</option>
+                    <option value="School">School</option>
+                    <option value="Others">Others</option>
+                </select>
+            </div>
+
+            <div class="baon-form-group">
+                <label for="transaction-amount">Amount (₱)</label>
+                <input type="number"
+                       id="transaction-amount"
+                       placeholder="0.00"
+                       min="0.01"
+                       step="0.01"
+                       required>
+            </div>
+
+            <div class="baon-form-group">
+                <label for="transaction-date">Date</label>
+                <input type="date"
+                       id="transaction-date"
+                       required>
+            </div>
+
+            <div class="baon-form-group">
+                <label for="transaction-note">Notes (Optional)</label>
+                <textarea id="transaction-note"
+                          rows="3"
+                          placeholder="Additional details..."></textarea>
+            </div>
+
+            <div class="baon-modal-actions">
+                <button type="button"
+                        class="baon-cancel-button"
+                        data-close-modal>
+                    Cancel
+                </button>
+
+                <button type="submit" class="baon-save-button">
+                    Save Allowance
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+
+<script src="../javascript.js"></script>
+<script type="module" src="../modules/dashboard/user-streak.js"></script>
+<script type="module" src="../modules/notifications/notifications.js"></script>
+
+    <script type="module">
+    import { auth, db } from "../firebase-config.js";
+    import { hasCompleteStudentInformation } from "../modules/student/student-information.js";
+    import { onAuthStateChanged, reload, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import {
+        collection,
+        addDoc,
+        getDocs,
+        doc,
+        updateDoc,
+        deleteDoc,
+        query,
+        orderBy
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    let currentUser = null;
+    let allTransactions = [];
+    let activeTypeFilter = "Allowance";
+    let activeEntryType = "Allowance";
+    let isSavingTransaction = false;
+    const baonForm = document.getElementById("baon-form");
+    const baonModal = document.getElementById("baon-modal");
+    const categoryField = document.getElementById("transaction-category-field");
+    const categorySelect = document.getElementById("transaction-category");
+    const allowanceCycleField = document.getElementById("allowance-cycle-field");
+    const allowanceCycleSelect = document.getElementById("allowance-cycle");
+    const modalTitle = document.getElementById("baon-modal-title");
+    const modalDescription = document.getElementById("baon-modal-description");
+    const saveButton = baonForm.querySelector('button[type="submit"]');
+    const transactionCard = document.querySelector(".transaction-card");
+    const emptyStateEl = document.querySelector(".transaction-empty");
+    const periodSelect = document.querySelector(".baon-period select");
+    const monthLabel = document.querySelector(".spending-card .month-label");
+    const currencyFormatter = new Intl.NumberFormat("en-PH", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+    const compactCurrencyFormatter = new Intl.NumberFormat("en-PH", {
+        notation: "compact",
+        maximumFractionDigits: 2
+    });
+
+    function formatCurrency(amount) {
+        return `₱${currencyFormatter.format(amount)}`;
+    }
+
+    function formatChartCurrency(amount) {
+        return amount >= 100000
+            ? `₱${compactCurrencyFormatter.format(amount)}`
+            : formatCurrency(amount);
+    }
+
+    function updateEntryForm(type) {
+        activeEntryType = type;
+        const isExpense = type === "Expenses";
+        const entryName = isExpense ? "Expense" : "Allowance";
+        modalTitle.textContent = `Add ${entryName}`;
+        modalDescription.textContent = isExpense
+            ? "Record a purchase or other expense."
+            : "Record money received.";
+        saveButton.textContent = `Save ${entryName}`;
+        categoryField.hidden = !isExpense;
+        categorySelect.required = isExpense;
+        allowanceCycleField.hidden = isExpense;
+        allowanceCycleSelect.required = !isExpense;
+    }
+
+    function openEntryForm(type) {
+        baonForm.reset();
+        allowanceCycleSelect.value = "Monthly";
+        categorySelect.value = "";
+        updateEntryForm(type);
+        baonModal.hidden = false;
+    }
+
+    ["add-allowance-button"].forEach((id) => {
+        document.getElementById(id).addEventListener("click", () => openEntryForm("Allowance"));
+    });
+    ["add-expense-button"].forEach((id) => {
+        document.getElementById(id).addEventListener("click", () => openEntryForm("Expenses"));
+    });
+    document.querySelectorAll("[data-close-modal]").forEach((button) => {
+        button.addEventListener("click", () => { baonModal.hidden = true; });
+    });
+
+    // 1. AUTH GUARD & INITIAL LOAD
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+            window.location.href = "../login.html";
+            return;
+        }
+        try {
+            await reload(user);
+            if (!user.emailVerified || !(await hasCompleteStudentInformation(user))) {
+                window.location.href = "../signup.html?signup=verify";
+                return;
+            }
+        } catch (error) {
+            console.error("Error verifying student information:", error);
+            const headerMessage = document.querySelector(".header-title p");
+            if (headerMessage) {
+                headerMessage.textContent = "Unable to verify your student information. Please refresh to try again.";
+            }
+            return;
+        }
+        currentUser = user;
+        await loadTransactions();
+        const addType = new URLSearchParams(window.location.search).get("add");
+        if (addType === "expense") openEntryForm("Expenses");
+        if (addType === "allowance") openEntryForm("Allowance");
+    });
+
+    // 2. LOGOUT HANDLER
+    const logoutBtn = document.querySelector("[data-account-signout]");
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", async () => {
+            await signOut(auth);
+            window.location.href = "../login.html";
+        });
+    }
+
+    // HELPER: Check if a transaction date belongs to the current active period
+    function isInCurrentPeriod(dateStr, period) {
+        if (!dateStr) return false;
+        const txDate = new Date(dateStr + "T00:00:00");
+        const now = new Date();
+
+        if (period === "This Year") {
+            return txDate.getFullYear() === now.getFullYear();
+        }
+
+        if (period === "This Month") {
+            return (
+                txDate.getFullYear() === now.getFullYear() &&
+                txDate.getMonth() === now.getMonth()
+            );
+        }
+
+        if (period === "This Week") {
+            // Start of current week (Sunday) to end of week (Saturday)
+            const startOfWeek = new Date(now);
+            startOfWeek.setHours(0, 0, 0, 0);
+            startOfWeek.setDate(now.getDate() - now.getDay());
+
+            const endOfWeek = new Date(startOfWeek);
+            endOfWeek.setDate(startOfWeek.getDate() + 6);
+            endOfWeek.setHours(23, 59, 59, 999);
+
+            return txDate >= startOfWeek && txDate <= endOfWeek;
+        }
+
+        return true;
+    }
+
+    // 3. LOAD ALL TRANSACTIONS FROM FIRESTORE
+    async function loadTransactions() {
+        if (!currentUser) return;
+        const txRef = collection(db, "users", currentUser.uid, "transactions");
+        const q = query(txRef, orderBy("date", "desc"));
+        const snapshot = await getDocs(q);
+
+        allTransactions = [];
+        snapshot.forEach((docSnap) => {
+            allTransactions.push({ id: docSnap.id, ...docSnap.data() });
+        });
+
+        await updateActivePeriodSummary();
+        renderGroupedHistory();
+    }
+
+    function isAllowanceActive(transaction, today = new Date()) {
+        if (transaction.type !== "Allowance") return false;
+        if (!transaction.cycle || !transaction.cycleEndDate) return isInCurrentPeriod(transaction.date, "This Month");
+        const start = new Date(`${transaction.date}T00:00:00`);
+        const end = new Date(`${transaction.cycleEndDate}T00:00:00`);
+        today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+        return today >= start && today < end;
+    }
+
+    function getActiveAllowanceTotal() {
+        return allTransactions
+            .filter((tx) => isAllowanceActive(tx))
+            .reduce((total, tx) => total + Number(tx.amount || 0), 0);
+    }
+
+    function summarizeExpenses(period) {
+        const categories = { Food: 0, Transportation: 0, School: 0, Others: 0 };
+        let totalExpenses = 0;
+
+        allTransactions
+            .filter((tx) =>
+                tx.type === "Expenses" &&
+                tx.status !== "cancelled" &&
+                isInCurrentPeriod(tx.date, period)
+            )
+            .forEach((tx) => {
+                const amount = Number(tx.amount || 0);
+                totalExpenses += amount;
+                categories[tx.category in categories ? tx.category : "Others"] += amount;
+            });
+
+        return { totalExpenses, categories };
+    }
+
+    function localDateString(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+        return `${year}-${month}-${day}`;
+    }
+
+    // Expired weekly/monthly allowances stay in history but no longer count as active.
+    async function updateActivePeriodSummary() {
+        const selectedPeriod = periodSelect ? periodSelect.value : "This Month";
+        if (monthLabel) monthLabel.textContent = selectedPeriod;
+
+        const totalAllowance = getActiveAllowanceTotal();
+        const activeAllowances = allTransactions.filter((tx) => isAllowanceActive(tx));
+        const { totalExpenses, categories } = summarizeExpenses(selectedPeriod);
+        const allowanceBalance = Math.max(0, totalAllowance - totalExpenses);
+        const spentPercentage = totalAllowance
+            ? Math.min(100, Math.round((totalExpenses / totalAllowance) * 100))
+            : 0;
+        const activeAllowanceEnd = activeAllowances.reduce((latest, tx) =>
+            tx.cycleEndDate && tx.cycleEndDate > latest ? tx.cycleEndDate : latest, "");
+        const allowanceLabel = document.getElementById("allowance-period-label");
+        allowanceLabel.textContent = activeAllowances.length
+            ? `Active${activeAllowanceEnd ? ` until ${activeAllowanceEnd}` : " this month"}`
+            : "No active allowance. Add a weekly or monthly allowance.";
+
+        document.getElementById("active-allowance-value").textContent = formatCurrency(allowanceBalance);
+        document.getElementById("allowance-total-value").textContent = formatCurrency(totalAllowance);
+        document.getElementById("allowance-spent-value").textContent = formatCurrency(totalExpenses);
+        const allowanceProgress = document.getElementById("allowance-progress-bar");
+        allowanceProgress.style.width = `${spentPercentage}%`;
+        allowanceProgress.closest('[role="progressbar"]').setAttribute("aria-valuenow", String(spentPercentage));
+        const spendingTotal = document.getElementById("spending-total-value");
+        spendingTotal.textContent = formatChartCurrency(totalExpenses);
+        spendingTotal.title = formatCurrency(totalExpenses);
+        spendingTotal.setAttribute("aria-label", `Total expenses: ${formatCurrency(totalExpenses)}`);
+        document.querySelectorAll("[data-spending-category]").forEach((row) => {
+            const amount = categories[row.dataset.spendingCategory];
+            const amountElement = row.querySelector("strong");
+            amountElement.textContent = formatCurrency(amount);
+            amountElement.title = formatCurrency(amount);
+        });
+        const colors = Object.fromEntries(
+            Object.keys(categories).map((category) => {
+                const marker = document.querySelector(
+                    `[data-spending-category="${category}"] .category-dot`,
+                );
+                return [
+                    category,
+                    marker ? getComputedStyle(marker).backgroundColor : "#0E367C",
+                ];
+            }),
+        );
+        let endAngle = 0;
+        const slices = Object.entries(categories).map(([category, amount]) => {
+            const nextAngle = totalExpenses ? endAngle + amount / totalExpenses * 100 : 0;
+            const slice = `${colors[category]} ${endAngle}% ${nextAngle}%`;
+            endAngle = nextAngle;
+            return slice;
+        });
+        document.getElementById("spending-chart").style.background = totalExpenses
+            ? `conic-gradient(${slices.join(", ")})`
+            : "";
+
+        // Sync current active balance to index.html Dashboard
+        await updateDoc(doc(db, "users", currentUser.uid), {
+            totalAllowance,
+            spentAllowance: totalExpenses,
+            allowanceBalance
+        });
+    }
+
+    // 5. RENDER FULL PERMANENT HISTORY GROUPED BY ALLOWANCE / MONTH
+    function renderGroupedHistory() {
+        const filtered = allTransactions.filter((tx) => {
+            return tx.type === activeTypeFilter;
+        });
+
+        transactionCard.querySelectorAll(".firebase-history-group").forEach((el) => el.remove());
+
+        if (filtered.length === 0) {
+            emptyStateEl.style.display = "";
+            emptyStateEl.querySelector("h3").textContent =
+                `No ${activeTypeFilter.toLowerCase()} entries yet`;
+            emptyStateEl.querySelector("p").textContent =
+                activeTypeFilter === "Allowance"
+                    ? "Allowance deposits will appear here."
+                    : "Your expenses will appear here.";
+            return;
+        }
+
+        emptyStateEl.style.display = "none";
+
+        // Group all saved transactions by Month & Year (e.g., "November 2026")
+        const groups = {};
+        filtered.forEach((tx) => {
+            const txDate = new Date((tx.date || "2026-01-01") + "T00:00:00");
+            const groupKey = txDate.toLocaleDateString("en-US", {
+                month: "long",
+                year: "numeric"
+            });
+            if (!groups[groupKey]) groups[groupKey] = [];
+            groups[groupKey].push(tx);
+        });
+
+        Object.entries(groups).forEach(([monthTitle, txs]) => {
+            // Find the allowance(s) recorded during this month
+            const monthAllowances = txs.filter((t) => t.type === "Allowance");
+            const allowanceNames =
+                monthAllowances.length > 0
+                    ? monthAllowances.map((a) => `${a.name} (₱${Number(a.amount).toFixed(2)})`).join(", ")
+                    : "No allowance recorded";
+
+            const isCurrentMonth = isInCurrentPeriod(txs[0].date, "This Month");
+            const statusBadge = isCurrentMonth
+                ? `<span style="font-size:0.75rem; padding:2px 8px; border-radius:999px; background:var(--green-soft); color:var(--green); font-weight:600;">Active</span>`
+                : `<span style="font-size:0.75rem; padding:2px 8px; border-radius:999px; background:rgba(128,128,128,0.15); opacity:0.8; font-weight:600;">Past History</span>`;
+
+            const groupWrapper = document.createElement("div");
+            groupWrapper.className = "firebase-history-group";
+            groupWrapper.style.cssText =
+                "margin-top:1.25rem; padding:1rem; border-radius:14px; border:1px solid rgba(128,128,128,0.22);";
+
+            groupWrapper.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; padding-bottom:0.75rem; border-bottom:1px solid rgba(128,128,128,0.15);">
+                    <div>
+                        <strong style="font-size:1.05rem;">📅 ${monthTitle}</strong>
+                        <div style="font-size:0.85rem; opacity:0.8; margin-top:2px;">
+                            Allowance: <strong>${allowanceNames}</strong>
+                        </div>
+                    </div>
+                    ${statusBadge}
+                </div>
+                <div class="group-items" style="display:flex; flex-direction:column; gap:0.6rem; margin-top:0.75rem;"></div>
+            `;
+
+            const itemsContainer = groupWrapper.querySelector(".group-items");
+
+            txs.forEach((tx) => {
+                const isIncome = tx.type === "Allowance";
+                const isCancelled = tx.type === "Expenses" && tx.status === "cancelled";
+                const amountColor = isIncome ? "#188038" : tx.type === "Savings" ? "#1a73e8" : "#d93025";
+                const sign = isIncome ? "+" : "-";
+
+                const item = document.createElement("div");
+                item.style.cssText =
+                    "display:flex; justify-content:space-between; align-items:center; padding:0.7rem 0.85rem; border-radius:10px; background:rgba(128,128,128,0.05); gap:1rem;";
+
+                item.innerHTML = `
+                    <div>
+                        <strong style="display:block; font-size:0.95rem;">${tx.name}</strong>
+                        <small style="opacity:0.75;">
+                            ${tx.type} · 📁 ${tx.category} · ${tx.date}${tx.cycle ? ` · ${tx.cycle} allowance until ${tx.cycleEndDate}` : ""}
+                            ${tx.note ? `· 📝 ${tx.note}` : ""}
+                            ${isCancelled ? " · Cancelled" : ""}
+                        </small>
+                    </div>
+                    <div style="display:flex; align-items:center; gap:0.85rem;">
+                        <strong style="color:${amountColor}; font-size:0.95rem;${isCancelled ? " text-decoration:line-through; opacity:0.6;" : ""}">
+                            ${sign}₱${Number(tx.amount).toFixed(2)}
+                        </strong>
+                        ${tx.type === "Expenses"
+                            ? `<button type="button" class="cancel-expense-btn" style="background:none; border:none; color:${isCancelled ? "#188038" : "#d93025"}; cursor:pointer; font-weight:600; font-size:0.85rem;">${isCancelled ? "Restore" : "Cancel"}</button>`
+                            : `<button type="button" class="delete-tx-btn" style="background:none; border:none; color:#d93025; cursor:pointer; font-weight:600; font-size:0.85rem;">Delete</button>`}
+                    </div>
+                `;
+
+                const cancelExpenseButton = item.querySelector(".cancel-expense-btn");
+                if (cancelExpenseButton) {
+                    cancelExpenseButton.setAttribute(
+                        "aria-label",
+                        `${isCancelled ? "Restore" : "Cancel"} expense: ${tx.name}`
+                    );
+                    cancelExpenseButton.addEventListener("click", async () => {
+                        if (!isCancelled && !window.confirm(`Cancel this ₱${Number(tx.amount).toFixed(2)} expense? It will no longer count toward your spending totals.`)) {
+                            return;
+                        }
+                        cancelExpenseButton.disabled = true;
+                        try {
+                            await updateDoc(doc(db, "users", currentUser.uid, "transactions", tx.id), {
+                                status: isCancelled ? "active" : "cancelled",
+                                cancelledAt: isCancelled ? null : new Date()
+                            });
+                            await loadTransactions();
+                        } catch (error) {
+                            cancelExpenseButton.disabled = false;
+                            alert(`Error ${isCancelled ? "restoring" : "cancelling"} expense: ${error.message}`);
+                        }
+                    });
+                }
+
+                const deleteButton = item.querySelector(".delete-tx-btn");
+                if (deleteButton) deleteButton.addEventListener("click", async () => {
+                    await deleteDoc(doc(db, "users", currentUser.uid, "transactions", tx.id));
+                    await loadTransactions();
+                });
+
+                itemsContainer.appendChild(item);
+            });
+
+            transactionCard.appendChild(groupWrapper);
+        });
+    }
+
+    // 6. SAVE NEW TRANSACTION
+    baonForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        if (!currentUser) return;
+        if (isSavingTransaction) return;
+
+        const type = activeEntryType;
+        const category = type === "Expenses" ? categorySelect.value : "Allowance";
+        const amount = parseFloat(document.getElementById("transaction-amount").value);
+        if (!Number.isFinite(amount) || amount <= 0) {
+            alert("Enter an amount greater than zero.");
+            return;
+        }
+
+        if (type === "Expenses") {
+            const selectedPeriod = periodSelect ? periodSelect.value : "This Month";
+            const availableBalance = Math.max(
+                0,
+                getActiveAllowanceTotal() - summarizeExpenses(selectedPeriod).totalExpenses
+            );
+            if (amount > availableBalance && !window.confirm(
+                `This expense is greater than your available allowance (${formatCurrency(availableBalance)}). Save it anyway?`
+            )) {
+                return;
+            }
+        }
+
+        isSavingTransaction = true;
+        saveButton.disabled = true;
+        const date = document.getElementById("transaction-date").value;
+        const note = document.getElementById("transaction-note").value.trim();
+        let cycleEndDate = null;
+        const cycle = type === "Allowance" ? allowanceCycleSelect.value : null;
+        const name = type === "Allowance" ? `${cycle} Allowance` : `${category} Expense`;
+        if (cycle && date) {
+            const cycleEnd = new Date(`${date}T00:00:00`);
+            if (cycle === "Weekly") cycleEnd.setDate(cycleEnd.getDate() + 7);
+            else cycleEnd.setMonth(cycleEnd.getMonth() + 1);
+            cycleEndDate = localDateString(cycleEnd);
+        }
+
+        try {
+            await addDoc(collection(db, "users", currentUser.uid, "transactions"), {
+                name,
+                type,
+                category,
+                amount,
+                date,
+                note,
+                cycle,
+                cycleEndDate,
+                status: "active",
+                periodTag: periodSelect ? periodSelect.value : "This Month",
+                createdAt: new Date()
+            });
+
+            baonForm.reset();
+            baonModal.hidden = true;
+            activeTypeFilter = type;
+            document.querySelectorAll(".transaction-tab").forEach((tab) => {
+                tab.classList.toggle("active", tab.dataset.transactionType === type);
+            });
+            await loadTransactions();
+        } catch (error) {
+            alert("Error saving transaction: " + error.message);
+        } finally {
+            isSavingTransaction = false;
+            saveButton.disabled = false;
+        }
+    }, true);
+
+    // 7. PERIOD DROPDOWN, FILTER TABS & SEARCH
+    if (periodSelect) {
+        periodSelect.addEventListener("change", async () => {
+            await updateActivePeriodSummary();
+        });
+    }
+
+    document.querySelectorAll(".transaction-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+            document.querySelectorAll(".transaction-tab").forEach((t) => t.classList.remove("active"));
+            tab.classList.add("active");
+            activeTypeFilter = tab.dataset.transactionType;
+            renderGroupedHistory();
+        });
+    });
+
+    updateEntryForm("Allowance");
+
+</script>
+
+
+</body>
+</html>
+

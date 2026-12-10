@@ -1,0 +1,939 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acasisstant | AralKap</title>
+    <link rel="stylesheet" href="../css/design.css">
+    <link rel="stylesheet" href="../css/dashboard.css">
+    <style>
+        .aa-message-content .aa-message-text {
+            min-width: 0;
+            max-width: 100%;
+            margin-top: 0.25rem;
+            color: var(--text);
+            font-size: 14px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .aa-message-content .aa-markdown {
+            min-width: 0;
+            max-width: 100%;
+            white-space: normal;
+        }
+
+        .aa-message-content .aa-markdown > :first-child {
+            margin-top: 0;
+        }
+
+        .aa-message-content .aa-markdown > :last-child {
+            margin-bottom: 0;
+        }
+
+        .aa-message-content .aa-markdown h1,
+        .aa-message-content .aa-markdown h2,
+        .aa-message-content .aa-markdown h3,
+        .aa-message-content .aa-markdown h4,
+        .aa-message-content .aa-markdown h5,
+        .aa-message-content .aa-markdown h6 {
+            margin: 0.9em 0 0.4em;
+            color: var(--heading);
+            line-height: 1.3;
+        }
+
+        .aa-message-content .aa-markdown h1 { font-size: 1.45rem; }
+        .aa-message-content .aa-markdown h2 { font-size: 1.3rem; }
+        .aa-message-content .aa-markdown h3 { font-size: 1.15rem; }
+        .aa-message-content .aa-markdown h4 { font-size: 1.05rem; }
+        .aa-message-content .aa-markdown h5 { font-size: 0.98rem; }
+        .aa-message-content .aa-markdown h6 { font-size: 0.92rem; }
+
+        .aa-message-content .aa-markdown ul,
+        .aa-message-content .aa-markdown ol {
+            margin: 0.55em 0;
+            padding-left: 1.6rem;
+        }
+
+        .aa-message-content .aa-markdown li + li {
+            margin-top: 0.2em;
+        }
+
+        .aa-message-content .aa-markdown-table-wrap {
+            width: 100%;
+            max-width: 100%;
+            margin: 0.8em 0;
+            overflow-x: auto;
+            overscroll-behavior-x: contain;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+        }
+
+        .aa-message-content .aa-markdown table {
+            width: 100%;
+            min-width: 32rem;
+            border-collapse: separate;
+            border-spacing: 0;
+            table-layout: auto;
+            font-size: 0.92em;
+        }
+
+        .aa-message-content .aa-markdown th,
+        .aa-message-content .aa-markdown td {
+            border-right: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 0.65rem 0.8rem;
+            text-align: left;
+            vertical-align: top;
+            overflow-wrap: anywhere;
+            white-space: normal;
+        }
+
+        .aa-message-content .aa-markdown th:last-child,
+        .aa-message-content .aa-markdown td:last-child {
+            border-right: 0;
+        }
+
+        .aa-message-content .aa-markdown th {
+            background: var(--purple-soft);
+            color: var(--purple);
+            font-weight: 700;
+        }
+
+        .aa-message-content .aa-markdown tbody tr:nth-child(even) {
+            background: var(--surface-muted);
+        }
+
+        .aa-message-content .aa-markdown tbody tr:last-child td {
+            border-bottom: 0;
+        }
+
+        .aa-message-content .aa-markdown code {
+            border-radius: 4px;
+            padding: 0.08em 0.3em;
+            background: rgba(128, 128, 128, 0.16);
+            font-family: Consolas, "Courier New", monospace;
+            font-size: 0.9em;
+        }
+
+        .aa-message-content .aa-markdown pre {
+            max-width: 100%;
+            margin: 0.75em 0;
+            padding: 0.75rem;
+            overflow-x: auto;
+            border-radius: 8px;
+            background: rgba(128, 128, 128, 0.13);
+            white-space: pre;
+        }
+
+        .aa-message-content .aa-markdown pre code {
+            padding: 0;
+            background: transparent;
+            font-size: 0.88em;
+        }
+
+        .aa-message-content .aa-markdown blockquote {
+            margin: 0.75em 0;
+            padding: 0.15em 0 0.15em 0.85em;
+            border-left: 3px solid var(--primary);
+            opacity: 0.88;
+        }
+
+        .aa-message-content .aa-markdown hr {
+            margin: 1em 0;
+            border: 0;
+            border-top: 1px solid rgba(128, 128, 128, 0.4);
+        }
+
+        .aa-message-content .aa-markdown a {
+            color: var(--primary);
+            overflow-wrap: anywhere;
+            text-decoration: underline;
+        }
+    </style>
+    <link rel="stylesheet" href="../css/glass-feature-pages.css">
+</head>
+<body class="app-page dark-glass-page acassistant-page">
+
+<div class="dashboard-container">
+
+    <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar dashboard-sidebar" id="app-sidebar" aria-label="Dashboard sidebar">
+        <button type="button" class="sidebar-collapse-button" aria-label="Collapse sidebar" aria-expanded="false" aria-controls="app-sidebar"></button>
+        <a class="dashboard-brand" href="dashboard.html" aria-label="AralKap dashboard">
+            <img src="../Icons/blue.svg" class="blue-icon" alt="">
+            <img src="../Icons/white.svg" class="white-icon" alt="">
+            <span>AralKap<small>STUDENT COMPANION</small></span>
+        </a>
+
+        <nav class="sidebar-nav dashboard-sidebar-nav" aria-label="Main navigation">
+            <a href="../dashboard.html" class="nav-link" aria-current="page">
+                <img src="../Icons/dashboard-lightmode.webp" class="nav-icon icon-lightmode" alt="Dashboard">
+                <img src="../Icons/dashboard-darkmode.webp" class="nav-icon icon-darkmode" alt="Dashboard">
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="tasks.html#task-list-section" class="nav-link ">
+                <img src="../Icons/todo-lightmode.webp" class="nav-icon icon-lightmode" alt="Tasks">
+                <img src="../Icons/todo.webp" class="nav-icon icon-darkmode" alt="Tasks">
+                <span class="nav-text">My Tasks</span>
+            </a>
+
+            <a href="baon-tracker.html" class="nav-link">
+                <img src="../Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon Tracker">
+                <img src="../Icons/baon-darkmode.webp" class="nav-icon icon-darkmode" alt="Baon Tracker">
+                <span class="nav-text">Baon Tracker</span>
+            </a>
+
+            <a href="Acassistant.html" class="nav-link active">
+                <img src="../Icons/aralkapAI-lightmode.webp" class="nav-icon icon-lightmode" alt="Acassistant">
+                <img src="../Icons/aralkapAI-darkmode.webp" class="nav-icon icon-darkmode" alt="Acassistant">
+                <span class="nav-text">Acassistant</span>
+            </a>
+
+            <a href="reviewer.html" class="nav-link">
+                <img src="../Icons/reviewer_blue.webp" class="nav-icon icon-lightmode" alt="Reviewer">
+                <img src="../Icons/reviewer_white.webp" class="nav-icon icon-darkmode" alt="Reviewer">
+                <span class="nav-text">Reviewer</span>
+            </a>
+
+            <a href="notifications.html" class="nav-link">
+                <img src="../Icons/notif-blue.webp" class="nav-icon icon-lightmode" alt="Notifications">
+                <img src="../Icons/notif-white.webp" class="nav-icon icon-darkmode" alt="Notifications">
+                <span class="nav-text">Notifications</span>
+                <span class="notification-count" data-notification-count aria-live="polite" hidden></span>
+            </a>
+        </nav>
+
+        <div class="dashboard-sidebar-footer sidebar-footer">
+            <a class="sidebar-profile-link" href="profile.html">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="../Icons/profile_icon_default.webp" alt="">
+                <span class="nav-text">My Profile</span>
+            </a>
+            <a href="settings.html" class="nav-link">
+                <img src="../Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
+                <img src="../Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
+                <span class="nav-text">Settings</span>
+            </a>
+            <a href="about.html" class="nav-link">
+                <img src="../Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
+                <img src="../Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
+                <span class="nav-text">Help / About</span>
+            </a>
+            <button type="button" class="nav-link logout-button" data-account-signout>
+                <span class="nav-icon logout-icon">
+                    <img src="../Icons/door-blue.webp" class="icon-lightmode" alt=""><img src="../Icons/door-white.webp" class="icon-darkmode" alt="">
+                </span>
+                <span class="nav-text">Logout</span>
+            </button>
+        </div>
+    </aside>
+
+
+ <!-- MAIN CONTENT -->
+    <main class="main-content">
+
+        <label for="sidebar-toggle" class="mobile-sidebar-overlay" aria-hidden="true"></label>
+
+        <!-- HEADER -->
+        <header class="dashboard-header">
+
+            <div class="header-leading">
+                <button type="button" class="dashboard-mobile-menu" aria-label="Open navigation" aria-expanded="false" aria-controls="app-sidebar">&#9776;</button>
+                <div class="menu-anchor">
+                    <button class="menu-trigger" id="nav-menu-button" type="button"
+                        aria-label="Open navigation" aria-haspopup="true"
+                        aria-expanded="false" aria-controls="app-nav-menu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <nav class="floating-menu nav-popover" id="app-nav-menu"
+                        aria-label="Main navigation" hidden>
+                        <a class="floating-menu-link" href="../dashboard.html"><span>⌂</span>Dashboard</a>
+                        <a class="floating-menu-link" href="tasks.html"><span>✓</span>My Tasks</a>
+                        <a class="floating-menu-link" href="notifications.html"><span>&#128276;</span>Notifications<span class="notification-count" data-notification-count aria-live="polite" hidden></span></a>
+                        <a class="floating-menu-link" href="reviewer.html"><span>✦</span>Reviewers</a>
+                        <a class="floating-menu-link" href="baon-tracker.html"><span>₱</span>Baon Tracker</a>
+                        <a class="floating-menu-link" href="Acassistant.html"><span>✦</span>Acassistant</a>
+                    </nav>
+                </div>
+                <div class="header-title">
+                    <h1>Acassistant</h1>
+                    <p>Your partner for your studies</p>
+                </div>
+            </div>
+
+            <div class="header-actions">
+                <div class="profile-button" aria-hidden="true">
+                    <img data-user-avatar data-fallback-avatar="../Icons/user.png" src="../Icons/user.png" alt="">
+                </div>
+            </div>
+
+        </header>
+
+
+        <!-- ASSISTANT INTRO -->
+        <section class="aa-intro-card">
+            <img src="../Icons/acassistant.gif" alt="Acassistant" class="aa-intro-image">
+            <div>
+                <span class="aa-intro-label">YOUR STUDY COMPANION</span>
+                <h2>Hi! I'm Acassistant.</h2>
+                <p>I'm here to help you study smarter, understand difficult topics, and stay organized with your schoolwork.</p>
+            </div>
+        </section>
+        <!-- CHAT INTERFACE -->
+        <section class="aa-chat-card">
+
+            <div class="aa-chat-header">
+
+                <div>
+                    <h2>Chat with Acasisstant</h2>
+                    <p>Ask anything related to your studies.</p>
+                </div>       
+
+            </div>
+
+
+            <!-- CHAT MESSAGES -->
+            <div class="aa-chat-messages">
+
+                <div class="aa-message">
+
+                    <div class="aa-message-avatar">
+                        <img src="../Icons/aralkapAI-lightmode.webp" class="icon-lightmode" alt="AralKap AI avatar">
+                        <img src="../Icons/aralkapAI-darkmode.webp" class="icon-darkmode" alt="AralKap AI avatar">
+                    </div>
+
+                    <div class="aa-message-content">
+                        <span>Acasisstant</span>
+
+                        <p>
+                            Hello! What are you studying today?
+                            You can ask me to explain a topic, help with
+                            homework, or organize your study schedule.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MESSAGE INPUT -->
+            <div class="aa-chat-input">
+
+                <input
+                    type="text"
+                    id="aa-message-input"
+                    placeholder="Message Acassistant..."
+                    autocomplete="off"
+                >
+
+               <button type="submit" class="aa-send-button">
+                    <img src="../Icons/send.png" alt="Send">
+                </button>
+
+            </div>
+
+            <p class="aa-disclaimer">
+                Acasisstant is an AI study companion. Always review and
+                understand the information provided.
+            </p>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="../javascript.js"></script>
+<script type="module" src="../modules/dashboard/user-streak.js"></script>
+<script type="module" src="../modules/notifications/notifications.js"></script>
+
+<script type="module">
+    import { auth, db } from "../firebase-config.js";
+    import { hasCompleteStudentInformation } from "../modules/student/student-information.js";
+    import { onAuthStateChanged, reload, signOut } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-auth.js";
+    import {
+        collection,
+        doc,
+        getDoc,
+        getDocs,
+        setDoc,
+        updateDoc,
+        deleteDoc,
+        query,
+        orderBy,
+        limit
+    } from "https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js";
+
+    let currentUser = null;
+    let currentSessionId = null;
+    let currentSessionPersisted = false;
+    let currentMessages = [];
+    let isSendingMessage = false;
+    let markdownLibrariesPromise = null;
+
+    const assistantChatUrl = "https://volunteer-mug-opera-scholarships.trycloudflare.com/chat";
+    const chatHeaderEl = document.querySelector(".aa-chat-header");
+    const chatMessagesEl = document.querySelector(".aa-chat-messages");
+    const messageInput = document.getElementById("aa-message-input");
+    const sendButton = document.querySelector(".aa-send-button");
+
+
+    const defaultGreetingHTML = `
+        <div class="aa-message">
+            <div class="aa-message-avatar">
+                <img src="../Icons/aralkapAI-lightmode.webp" class="icon-lightmode" alt="AralKap AI avatar">
+                <img src="../Icons/aralkapAI-darkmode.webp" class="icon-darkmode" alt="AralKap AI avatar">
+            </div>
+            <div class="aa-message-content">
+                <span>Acasisstant</span>
+                <p>
+                    Hello! What are you studying today?
+                    You can ask me to explain a topic, help with
+                    homework, or organize your study schedule.
+                </p>
+            </div>
+        </div>
+    `;
+
+    const markdownSanitizeOptions = {
+        ALLOWED_TAGS: [
+            "a", "blockquote", "br", "code", "del", "em", "h1", "h2", "h3",
+            "h4", "h5", "h6", "hr", "li", "ol", "p", "pre", "s", "strong",
+            "table", "tbody", "td", "th", "thead", "tr", "ul"
+        ],
+        ALLOWED_ATTR: ["class", "href", "title"],
+        ALLOWED_URI_REGEXP: /^https?:\/\/[^\s]+$/i
+    };
+
+    // 1. AUTH GUARD (Starts fresh conversation on every page visit)
+    onAuthStateChanged(auth, async (user) => {
+        if (!user) {
+            window.location.href = "../login.html";
+            return;
+        }
+        try {
+            await reload(user);
+            if (!user.emailVerified || !(await hasCompleteStudentInformation(user))) {
+                window.location.href = "../signup.html?signup=verify";
+                return;
+            }
+        } catch (error) {
+            console.error("Error verifying student information:", error);
+            const headerMessage = document.querySelector(".header-title p");
+            if (headerMessage) {
+                headerMessage.textContent = "Unable to verify your student information. Please refresh to try again.";
+            }
+            return;
+        }
+        currentUser = user;
+        startNewConversation();
+        const dashboardDraft = sessionStorage.getItem("aralkap-dashboard-assistant-draft");
+        if (dashboardDraft) {
+            sessionStorage.removeItem("aralkap-dashboard-assistant-draft");
+            handleSendMessage(dashboardDraft);
+        }
+    });
+
+    // 2. LOGOUT HANDLER
+    const logoutBtn = document.querySelector("[data-account-signout]");
+    if (logoutBtn) {
+        logoutBtn.addEventListener("click", async () => {
+            await signOut(auth);
+            window.location.href = "../login.html";
+        });
+    }
+
+    // 3. INJECT "+ NEW CHAT" & "HISTORY" CONTROLS INTO CHAT HEADER
+    const controlsWrap = document.createElement("div");
+    controlsWrap.style.cssText = "display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;";
+    controlsWrap.innerHTML = `
+        <button type="button" id="aa-new-chat-btn" style="padding:0.45rem 0.85rem; border-radius:8px; border:1px solid rgba(128,128,128,0.35); background:none; color:inherit; font-weight:600; cursor:pointer; font-size:0.85rem;">
+            + New Chat
+        </button>
+        <button type="button" id="aa-history-btn" style="padding:0.45rem 0.85rem; border-radius:8px; border:none; background:#1a73e8; color:#fff; font-weight:600; cursor:pointer; font-size:0.85rem;">
+            History
+        </button>
+    `;
+    if (chatHeaderEl) {
+        chatHeaderEl.style.display = "flex";
+        chatHeaderEl.style.justifyContent = "space-between";
+        chatHeaderEl.style.alignItems = "center";
+        chatHeaderEl.style.flexWrap = "wrap";
+        chatHeaderEl.style.gap = "0.75rem";
+        chatHeaderEl.appendChild(controlsWrap);
+    }
+
+    // 4. INJECT HISTORY MODAL
+    const historyModal = document.createElement("div");
+    historyModal.hidden = true;
+    historyModal.style.cssText =
+        "position:fixed; inset:0; background:rgba(0,0,0,0.5); display:none; align-items:center; justify-content:center; z-index:1000; padding:1rem;";
+    historyModal.innerHTML = `
+        <div style="background:var(--card-bg, #fff); color:inherit; width:100%; max-width:480px; max-height:80vh; display:flex; flex-direction:column; border-radius:16px; padding:1.25rem; box-shadow:0 12px 32px rgba(0,0,0,0.25);">
+            <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.75rem; border-bottom:1px solid rgba(128,128,128,0.2);">
+                <h3 style="margin:0;">Chat History</h3>
+                <button type="button" id="close-aa-history" style="background:none; border:none; font-size:1.5rem; cursor:pointer; color:inherit;">×</button>
+            </div>
+            <div id="aa-history-list" style="overflow-y:auto; margin-top:0.85rem; display:flex; flex-direction:column; gap:0.6rem;">
+                <p style="opacity:0.7; text-align:center;">Loading history...</p>
+            </div>
+        </div>
+    `;
+    document.body.appendChild(historyModal);
+
+    function closeHistoryModal() {
+        historyModal.style.display = "none";
+        historyModal.hidden = true;
+    }
+
+    document.getElementById("close-aa-history").addEventListener("click", closeHistoryModal);
+    historyModal.addEventListener("click", (e) => {
+        if (e.target === historyModal) closeHistoryModal();
+    });
+
+    // 5. START A FRESH CONVERSATION
+    function startNewConversation() {
+        if (isSendingMessage) return;
+        currentSessionId = currentUser
+            ? doc(collection(db, "users", currentUser.uid, "assistantSessions")).id
+            : null;
+        currentSessionPersisted = false;
+        currentMessages = [];
+        chatMessagesEl.innerHTML = defaultGreetingHTML;
+        if (messageInput) messageInput.value = "";
+    }
+
+    document.getElementById("aa-new-chat-btn").addEventListener("click", startNewConversation);
+
+    // 6. OPEN HISTORY & LOAD SAVED CONVERSATION SESSIONS
+    document.getElementById("aa-history-btn").addEventListener("click", async () => {
+        if (!currentUser) return;
+        historyModal.hidden = false;
+        historyModal.style.display = "flex";
+
+        const listEl = document.getElementById("aa-history-list");
+        listEl.innerHTML = `<p style="opacity:0.7; text-align:center;">Loading conversations...</p>`;
+
+        try {
+            const sessionsRef = collection(db, "users", currentUser.uid, "assistantSessions");
+            const q = query(sessionsRef, orderBy("updatedAt", "desc"), limit(3));
+            const snap = await getDocs(q);
+
+            if (snap.empty) {
+                listEl.innerHTML = `<p style="opacity:0.7; text-align:center; padding:1rem 0;">No saved conversations yet. Send a message to start one!</p>`;
+                return;
+            }
+
+            listEl.innerHTML = "";
+            snap.forEach((docSnap) => {
+                const session = docSnap.data();
+                const dateLabel = session.updatedAt?.toDate
+                    ? session.updatedAt.toDate().toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+                    : "Saved chat";
+
+                const row = document.createElement("div");
+                row.style.cssText =
+                    "display:flex; justify-content:space-between; align-items:center; padding:0.75rem 0.9rem; border-radius:10px; border:1px solid rgba(128,128,128,0.2); gap:0.75rem; cursor:pointer;";
+
+                const openArea = document.createElement("div");
+                openArea.className = "session-open-area";
+                openArea.style.cssText = "flex:1; min-width:0;";
+                const title = document.createElement("strong");
+                title.style.cssText = "display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;";
+                title.textContent = session.title || "Study Chat";
+                const details = document.createElement("small");
+                details.style.opacity = "0.7";
+                details.textContent = `${dateLabel} · ${(session.messages || []).length} messages`;
+                openArea.append(title, details);
+
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.className = "delete-session-btn";
+                deleteButton.style.cssText = "background:none; border:none; color:#d93025; font-weight:600; cursor:pointer; font-size:0.85rem;";
+                deleteButton.textContent = "Delete";
+                row.append(openArea, deleteButton);
+
+                openArea.addEventListener("click", async () => {
+                    if (isSendingMessage) return;
+                    const fullSnap = await getDoc(doc(db, "users", currentUser.uid, "assistantSessions", docSnap.id));
+                    if (fullSnap.exists()) {
+                        const data = fullSnap.data();
+                        currentSessionId = docSnap.id;
+                        currentSessionPersisted = true;
+                        currentMessages = data.messages || [];
+                        chatMessagesEl.innerHTML = defaultGreetingHTML;
+                        currentMessages.forEach((m) => {
+                            appendMessage(m.role === "user" ? "You" : "Acasisstant", m.text);
+                        });
+                    }
+                    closeHistoryModal();
+                });
+
+                deleteButton.addEventListener("click", async (e) => {
+                    e.stopPropagation();
+                    if (isSendingMessage) return;
+                    await deleteDoc(doc(db, "users", currentUser.uid, "assistantSessions", docSnap.id));
+                    if (currentSessionId === docSnap.id) {
+                        startNewConversation();
+                    }
+                    row.remove();
+                });
+
+                listEl.appendChild(row);
+            });
+        } catch (error) {
+            const errorMessage = document.createElement("p");
+            errorMessage.style.color = "#d93025";
+            errorMessage.textContent = `Error loading history: ${error.message}`;
+            listEl.replaceChildren(errorMessage);
+        }
+    });
+
+    // 7. APPEND MESSAGE BUBBLE TO UI
+    function getPipeTableCells(line) {
+        const trimmedLine = line.trim();
+        if (!trimmedLine || !trimmedLine.includes("|")) return null;
+        const cells = trimmedLine.split(/(?<!\\)\|/);
+        if (trimmedLine.startsWith("|")) cells.shift();
+        if (trimmedLine.endsWith("|")) cells.pop();
+        return cells.length > 1 ? cells : null;
+    }
+
+    function isPipeTableDivider(line, columnCount) {
+        const cells = getPipeTableCells(line);
+        return cells?.length === columnCount &&
+            cells.every((cell) => /^:?-{3,}:?$/.test(cell.trim()));
+    }
+
+    function normalizePipeTables(markdown) {
+        const lines = String(markdown).split(/\r?\n/);
+        const normalized = [];
+        let index = 0;
+
+        while (index < lines.length) {
+            const openingFence = lines[index].match(/^\s*(`{3,}|~{3,})/);
+            if (openingFence) {
+                const fenceCharacter = openingFence[1][0];
+                const fenceLength = openingFence[1].length;
+                normalized.push(lines[index]);
+                index += 1;
+                while (index < lines.length) {
+                    const line = lines[index];
+                    normalized.push(line);
+                    index += 1;
+                    const closingFence = line.match(/^\s*(`{3,}|~{3,})\s*$/);
+                    if (
+                        closingFence &&
+                        closingFence[1][0] === fenceCharacter &&
+                        closingFence[1].length >= fenceLength
+                    ) {
+                        break;
+                    }
+                }
+                continue;
+            }
+
+            const firstRow = getPipeTableCells(lines[index]);
+            if (!firstRow) {
+                normalized.push(lines[index]);
+                index += 1;
+                continue;
+            }
+
+            const rows = [lines[index]];
+            let nextIndex = index + 1;
+            while (nextIndex < lines.length) {
+                if (!lines[nextIndex].trim()) {
+                    let followingRow = nextIndex + 1;
+                    while (followingRow < lines.length && !lines[followingRow].trim()) {
+                        followingRow += 1;
+                    }
+                    const followingCells = lines[followingRow]
+                        ? getPipeTableCells(lines[followingRow])
+                        : null;
+                    if (followingCells?.length === firstRow.length) {
+                        nextIndex = followingRow;
+                        continue;
+                    }
+                    break;
+                }
+
+                const cells = getPipeTableCells(lines[nextIndex]);
+                if (!cells || cells.length !== firstRow.length) break;
+                rows.push(lines[nextIndex]);
+                nextIndex += 1;
+            }
+
+            if (rows.length < 2) {
+                normalized.push(lines[index]);
+                index += 1;
+                continue;
+            }
+
+            normalized.push(rows[0]);
+            if (!isPipeTableDivider(rows[1], firstRow.length)) {
+                normalized.push(`| ${firstRow.map(() => "---").join(" | ")} |`);
+            }
+            normalized.push(...rows.slice(1));
+            index = nextIndex;
+        }
+
+        return normalized.join("\n");
+    }
+
+    function renderAssistantMarkdown(container, markdown) {
+        const source = String(markdown);
+        container.textContent = source;
+
+        if (!markdownLibrariesPromise) {
+            markdownLibrariesPromise = Promise.all([
+                import("https://cdn.jsdelivr.net/npm/marked@15.0.12/lib/marked.esm.js"),
+                import("https://cdn.jsdelivr.net/npm/dompurify@3.2.6/+esm")
+            ]).then(([markedModule, purifyModule]) => ({
+                marked: markedModule.marked,
+                DOMPurify: purifyModule.default
+            })).catch((error) => {
+                console.error("Could not load the Acassistant Markdown libraries:", error);
+                return null;
+            });
+        }
+
+        markdownLibrariesPromise.then((libraries) => {
+            if (!libraries || !container.isConnected) return;
+
+            const parsedMarkdown = libraries.marked.parse(
+                normalizePipeTables(source),
+                { gfm: true }
+            );
+            const sanitizedHtml = libraries.DOMPurify.sanitize(
+                parsedMarkdown,
+                markdownSanitizeOptions
+            );
+            container.innerHTML = sanitizedHtml;
+            container.classList.add("aa-markdown");
+
+            container.querySelectorAll("a").forEach((link) => {
+                const href = link.getAttribute("href");
+                let url;
+                try {
+                    url = new URL(href);
+                } catch {
+                    link.replaceWith(document.createTextNode(link.textContent || ""));
+                    return;
+                }
+                if (url.protocol !== "http:" && url.protocol !== "https:") {
+                    link.replaceWith(document.createTextNode(link.textContent || ""));
+                    return;
+                }
+                link.href = url.href;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+            });
+
+            container.querySelectorAll("table").forEach((table) => {
+                const wrapper = document.createElement("div");
+                wrapper.className = "aa-markdown-table-wrap";
+                table.parentNode.insertBefore(wrapper, table);
+                wrapper.appendChild(table);
+            });
+        }).catch((error) => {
+            console.error("Could not render an Acassistant Markdown message:", error);
+            if (container.isConnected) container.textContent = source;
+        });
+    }
+
+    function appendMessage(sender, text, isTemp = false) {
+        const wrapper = document.createElement("div");
+        wrapper.className = "aa-message";
+        if (isTemp) wrapper.id = "aa-typing-indicator";
+
+        const isUser = sender === "You";
+        if (isUser) {
+            wrapper.style.flexDirection = "row-reverse";
+            wrapper.style.textAlign = "right";
+        }
+
+        const avatar = document.createElement("div");
+        avatar.className = "aa-message-avatar";
+        const avatarImage = document.createElement("img");
+        avatarImage.src = isUser ? "../Icons/user.png" : "../Icons/aralkapAI-lightmode.webp";
+        avatarImage.alt = sender;
+        avatar.appendChild(avatarImage);
+
+        const content = document.createElement("div");
+        content.className = "aa-message-content";
+        if (isUser) {
+            content.style.cssText = "background:rgba(26,115,232,0.12); border-radius:14px; padding:0.75rem 1rem;";
+        }
+        const senderLabel = document.createElement("span");
+        senderLabel.textContent = sender;
+        const messageText = document.createElement("div");
+        messageText.className = "aa-message-text";
+        if (isUser) {
+            messageText.textContent = text;
+        } else {
+            renderAssistantMarkdown(messageText, text);
+        }
+        content.append(senderLabel, messageText);
+        wrapper.append(avatar, content);
+
+        chatMessagesEl.appendChild(wrapper);
+        chatMessagesEl.scrollTop = chatMessagesEl.scrollHeight;
+        return wrapper;
+    }
+
+    // 8. SEND MESSAGE TO THE LOCAL QWEN GATEWAY
+    async function handleSendMessage(customText = null) {
+        const userText = (customText !== null ? customText : messageInput.value).trim();
+        if (!userText || !currentUser || isSendingMessage) return;
+
+        isSendingMessage = true;
+        if (sendButton) sendButton.disabled = true;
+        if (messageInput) messageInput.disabled = true;
+        const newChatButton = document.getElementById("aa-new-chat-btn");
+        const historyButton = document.getElementById("aa-history-btn");
+        if (newChatButton) newChatButton.disabled = true;
+        if (historyButton) historyButton.disabled = true;
+        messageInput.value = "";
+        appendMessage("You", userText);
+        currentMessages.push({ role: "user", text: userText });
+
+        const typingEl = appendMessage("Acasisstant", "Thinking...", true);
+
+        try {
+            let token;
+            try {
+                token = await currentUser.getIdToken();
+            } catch {
+                throw new Error("Couldn't verify your login. Please sign in again and try again.");
+            }
+
+            const sessionsRef = collection(db, "users", currentUser.uid, "assistantSessions");
+            let sessionId = currentSessionId;
+            let createdNewSession = false;
+            if (!sessionId) {
+                sessionId = doc(sessionsRef).id;
+                currentSessionId = sessionId;
+            }
+            if (!currentSessionPersisted) {
+                const title = userText.length > 45 ? userText.slice(0, 45) + "..." : userText;
+                await setDoc(doc(db, "users", currentUser.uid, "assistantSessions", sessionId), {
+                    title,
+                    messages: [],
+                    createdAt: new Date(),
+                    updatedAt: new Date()
+                });
+                currentSessionPersisted = true;
+                createdNewSession = true;
+            }
+            if (
+                typeof sessionId !== "string" ||
+                !sessionId.trim() ||
+                sessionId.length > 128 ||
+                sessionId.includes("/")
+            ) {
+                throw new Error("A valid chat session could not be created. Start a new chat and try again.");
+            }
+
+            let response;
+            try {
+                response = await fetch(assistantChatUrl, {
+                    method: "POST",
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({ message: userText, sessionId })
+                });
+            } catch {
+                throw new Error("Couldn't connect to Acassistant. Check your connection and try again.");
+            }
+
+            if (response.status === 401) {
+                throw new Error("Your login has expired or is invalid. Please sign in again.");
+            }
+            if (response.status === 429) {
+                throw new Error("Acassistant has reached its request limit. Please wait a moment and try again.");
+            }
+            if (response.status === 502 || response.status === 503) {
+                throw new Error("The Acassistant AI backend is unavailable right now. Please try again shortly.");
+            }
+            if (!response.ok) {
+                throw new Error(`Acassistant request failed (HTTP ${response.status}). Please try again.`);
+            }
+
+            let data;
+            try {
+                data = await response.json();
+            } catch {
+                throw new Error("Acassistant returned an unreadable response. Please try again.");
+            }
+            if (
+                !data ||
+                typeof data !== "object" ||
+                typeof data.reply !== "string" ||
+                !data.reply.trim()
+            ) {
+                throw new Error("Acassistant returned an empty reply. Please try again.");
+            }
+            const replyText = data.reply.trim();
+
+            typingEl.remove();
+            appendMessage("Acasisstant", replyText);
+            currentMessages.push({ role: "model", text: replyText });
+
+            await updateDoc(doc(db, "users", currentUser.uid, "assistantSessions", sessionId), {
+                messages: currentMessages,
+                updatedAt: new Date()
+            });
+            if (createdNewSession) {
+                await pruneAssistantHistory(sessionsRef);
+            }
+        } catch (error) {
+            typingEl.remove();
+            appendMessage("Acasisstant", `⚠️ ${error.message}`);
+        } finally {
+            isSendingMessage = false;
+            if (sendButton) sendButton.disabled = false;
+            if (messageInput) messageInput.disabled = false;
+            if (newChatButton) newChatButton.disabled = false;
+            if (historyButton) historyButton.disabled = false;
+        }
+    }
+
+    async function pruneAssistantHistory(sessionsRef) {
+        const historyQuery = query(sessionsRef, orderBy("updatedAt", "desc"));
+        const historySnapshot = await getDocs(historyQuery);
+        await Promise.all(historySnapshot.docs.slice(3).map((session) => deleteDoc(session.ref)));
+    }
+
+    // 9. INPUT & SUGGESTION CARD LISTENERS
+    if (sendButton) {
+        sendButton.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            handleSendMessage();
+        });
+    }
+
+    if (messageInput) {
+        messageInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                e.stopImmediatePropagation();
+                handleSendMessage();
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
+

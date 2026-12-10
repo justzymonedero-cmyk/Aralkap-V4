@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Students | AralKap Admin</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+  <link rel="stylesheet" href="assets/css/students.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="dashboard.html"><span class="brand-mark">A</span><span>AralKap<small>ADMIN PORTAL</small></span></a>
+      <nav aria-label="Admin navigation">
+        <a class="nav-link" href="dashboard.html"><span>▦</span>Dashboard</a>
+        <a class="nav-link active" href="students.html" data-super-admin-only hidden aria-current="page"><span>♙</span>Students</a>
+        <a class="nav-link" href="announcements.html"><span>▤</span>Announcements</a>
+        <a class="nav-link" href="feedback.html"><span>✉</span>Feedback Management</a>
+        <a class="nav-link" href="administrator.html"><span>♙</span>My profile</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <span class="role-label" id="role-label">Verifying access…</span>
+        <button class="signout-button" id="signout-button" type="button">Logout</button>
+      </div>
+    </aside>
+    <main class="main-area">
+      <header class="topbar">
+        <button class="menu-button" id="menu-button" aria-label="Toggle navigation" type="button">☰</button>
+        <div><p class="eyebrow">STUDENT MANAGEMENT</p><h1>Students</h1></div>
+        <div class="user-chip" id="user-email">Verifying account…</div>
+      </header>
+      <section class="page-content">
+        <div class="notice" id="page-notice" role="status" aria-live="polite">Checking Super Admin access…</div>
+        <section class="panel" id="student-directory-panel" aria-labelledby="student-directory-heading" hidden>
+          <div class="panel-heading">
+            <div>
+              <h2 id="student-directory-heading">Student directory</h2>
+              <p>Profiles from Firestore users/{uid}. Only the requested profile fields are displayed.</p>
+            </div>
+            <button class="button-secondary" id="refresh-students" type="button">Refresh</button>
+          </div>
+          <div class="notice notice-error" id="student-error" role="alert" hidden></div>
+          <div class="student-directory-controls">
+            <label for="student-search">Search name or email
+              <input id="student-search" type="search" autocomplete="off" placeholder="Search students">
+            </label>
+            <label for="course-filter">Course
+              <select id="course-filter"><option value="">All courses</option></select>
+            </label>
+            <label for="year-filter">Year level
+              <select id="year-filter"><option value="">All year levels</option></select>
+            </label>
+            <label for="date-sort">Registration date
+              <select id="date-sort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+              </select>
+            </label>
+          </div>
+          <p class="student-directory-summary" id="student-summary" aria-live="polite">Loading student profiles…</p>
+          <div class="table-wrap">
+            <table class="student-directory-table">
+              <thead>
+                <tr>
+                  <th scope="col">Full name</th>
+                  <th scope="col">Email</th>
+                  <th scope="col">Course</th>
+                  <th scope="col">Year level</th>
+                  <th scope="col">Registration date</th>
+                  <th scope="col">Profile status</th>
+                </tr>
+              </thead>
+              <tbody id="student-rows" aria-live="polite">
+                <tr><td class="empty-cell" colspan="6">Loading student profiles…</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="student-pagination" id="student-pagination" hidden>
+            <span id="pagination-summary"></span>
+            <div>
+              <button class="button-secondary" id="previous-page" type="button">Previous</button>
+              <span id="page-label" aria-live="polite"></span>
+              <button class="button-secondary" id="next-page" type="button">Next</button>
+            </div>
+          </div>
+          <p class="security-note">This directory reads full Firestore profile documents after authorization, but displays only the fields listed above. It is not a Firebase Authentication account directory.</p>
+        </section>
+      </section>
+    </main>
+  </div>
+  <script src="js/sidebar-navigation.js"></script>
+  <script type="module" src="js/students.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Request Admin Access | AralKap</title>
+  <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body>
+  <main class="login-card">
+    <a class="brand" href="../index.html"><span class="brand-mark">A</span><span>AralKap<small>ADMIN PORTAL</small></span></a>
+    <h1>Request Admin Access</h1>
+    <p>Sign in with your existing student account to check Admin access eligibility.</p>
+    <p class="notice notice-error">Applications are currently unavailable: Firestore rules deny direct client access to adminRequests, and this project has no deployed trusted request backend.</p>
+    <div class="notice notice-error" id="feedback" role="alert" hidden></div>
+    <form id="application-login-form">
+      <label>Email<input id="login-email" type="email" required autocomplete="username"></label>
+      <label>Password<input id="login-password" type="password" required autocomplete="current-password"></label>
+      <button class="button-link" type="submit">Sign in</button>
+      <p id="login-error" role="alert" class="error-message"></p>
+    </form>
+    <section id="application-panel" hidden>
+      <p id="account-email"></p>
+      <p id="account-message" role="status" hidden></p>
+      <button class="button-secondary" id="signout-button" type="button">Sign out</button>
+    </section>
+    <p class="security-note"><a href="login.html">Back to Admin sign in</a></p>
+    <p class="security-note"><a href="../login.html">Student login</a></p>
+  </main>
+  <script type="module" src="js/request-access.js"></script>
+</body>
+</html>
