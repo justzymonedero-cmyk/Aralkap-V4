@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f8f7fb">
     <title>AralKap | Dashboard</title>
     <link rel="stylesheet" href="css/design.css">
-    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/design-dashboard.css">
 </head>
 <body class="dashboard-page app-page">
     <input type="checkbox" id="sidebar-toggle" class="sidebar-toggle">
@@ -20,23 +20,66 @@
         </a>
 
         <nav class="sidebar-nav dashboard-sidebar-nav" aria-label="Main navigation">
-            <a href="dashboard.html" class="nav-link active" aria-current="page"><span class="dashboard-nav-glyph">&#9632;</span><span class="nav-text">Dashboard</span></a>
-            <a href="Pages/tasks.html#task-list-section" class="nav-link"><span class="dashboard-nav-glyph">&#10003;</span><span class="nav-text">Tasks</span></a>
-            <a href="Pages/baon-tracker.html" class="nav-link"><span class="dashboard-nav-glyph">&#8369;</span><span class="nav-text">Baon Tracker</span></a>
-            <a href="Pages/Acassistant.html" class="nav-link"><span class="dashboard-nav-glyph">&#10022;</span><span class="nav-text">Acassistant</span></a>
-            <a href="Pages/reviewer.html" class="nav-link"><span class="dashboard-nav-glyph">&#9641;</span><span class="nav-text">Reviewer</span></a>
-            <a href="Pages/notifications.html" class="nav-link"><span class="dashboard-nav-glyph">&#128276;</span><span class="nav-text">Notifications</span><span class="notification-count" data-notification-count aria-live="polite" hidden></span></a>
+            <a href="dashboard.html" class="nav-link active" aria-current="page">
+                <img src="Icons/dashboard-lightmode.webp" class="nav-icon icon-lightmode" alt="Dashboard">
+                <img src="Icons/dashboard-darkmode.webp" class="nav-icon icon-darkmode" alt="Dashboard">
+                <span class="nav-text">Dashboard</span>
+            </a>
+
+            <a href="Pages/tasks.html#task-list-section" class="nav-link">
+                <img src="Icons/todo-lightmode.webp" class="nav-icon icon-lightmode" alt="Tasks">
+                <img src="Icons/todo.webp" class="nav-icon icon-darkmode" alt="Tasks">
+                <span class="nav-text">My Tasks</span>
+            </a>
+
+            <a href="Pages/baon-tracker.html" class="nav-link">
+                <img src="Icons/baon-lightmode.webp" class="nav-icon icon-lightmode" alt="Baon Tracker">
+                <img src="Icons/baon-darkmode.webp" class="nav-icon icon-darkmode" alt="Baon Tracker">
+                <span class="nav-text">Baon Tracker</span>
+            </a>
+
+            <a href="Pages/Acassistant.html" class="nav-link">
+                <img src="Icons/aralkapAI-lightmode.webp" class="nav-icon icon-lightmode" alt="Acassistant">
+                <img src="Icons/aralkapAI-darkmode.webp" class="nav-icon icon-darkmode" alt="Acassistant">
+                <span class="nav-text">Acassistant</span>
+            </a>
+
+            <a href="Pages/reviewer.html" class="nav-link">
+                <img src="Icons/reviewer_blue.webp" class="nav-icon icon-lightmode" alt="Reviewer">
+                <img src="Icons/reviewer_white.webp" class="nav-icon icon-darkmode" alt="Reviewer">
+                <span class="nav-text">Reviewer</span>
+            </a>
+
+            <a href="Pages/notifications.html" class="nav-link">
+                <img src="Icons/notif-blue.webp" class="nav-icon icon-lightmode" alt="Notifications">
+                <img src="Icons/notif-white.webp" class="nav-icon icon-darkmode" alt="Notifications">
+                <span class="nav-text">Notifications</span>
+                <span class="notification-count" data-notification-count aria-live="polite" hidden></span>
+            </a>
         </nav>
 
         <div class="dashboard-sidebar-footer sidebar-footer">
             <a class="sidebar-profile-link" href="Pages/profile.html">
-                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="Icons/user.png" alt="">
+                <img data-user-avatar data-fallback-avatar="Icons/user.png" src="Icons/profile_icon_default.webp" alt="">
                 <span class="nav-text">My Profile</span>
             </a>
-            <a href="Pages/settings.html" class="nav-link"><span class="dashboard-nav-glyph">&#9881;</span><span class="nav-text">Settings</span></a>
-            <a href="/Pages/about.html" class="nav-link"><span class="dashboard-nav-glyph">?</span><span class="nav-text">Help / About</span></a>
+            
+            <a href="Pages/settings.html" class="nav-link">
+                <img src="Icons/settings-blue.webp" class="nav-icon icon-lightmode" alt="Settings">
+                <img src="Icons/settings-white.webp" class="nav-icon icon-darkmode" alt="Settings">
+                <span class="nav-text">Settings</span>
+            </a>
+
+            <a href="Pages/about.html" class="nav-link">
+                <img src="Icons/about_blue.webp" class="nav-icon icon-lightmode" alt="Help / About">
+                <img src="Icons/about_white.webp" class="nav-icon icon-darkmode" alt="Help / About">
+                <span class="nav-text">Help / About</span>
+            </a>
+
             <button type="button" class="nav-link logout-button" data-account-signout>
-                <span class="nav-icon logout-icon"><img src="Icons/logout.png" alt="Logout"></span>
+                <span class="nav-icon logout-icon">
+                    <img src="Icons/door-blue.webp" class="icon-lightmode" alt=""><img src="Icons/door-white.webp" class="icon-darkmode" alt="">
+                </span>
                 <span class="nav-text">Logout</span>
             </button>
         </div>
@@ -51,8 +94,7 @@
                 <div class="header-title">
                     <p class="dashboard-eyebrow">YOUR STUDENT SPACE</p>
                     <h1 id="dashboard-welcome-heading">Welcome back, Student</h1>
-                    <p id="dashboard-current-date">Your day, organized in one place.</p>
-                </div>
+                                </div>
             </div>
             <div class="header-actions">
                 <div class="dashboard-streak-chip" aria-label="Current study streak">
@@ -70,9 +112,7 @@
             <section class="dashboard-section dashboard-module-card dashboard-todo-section" id="dashboard-todo" aria-labelledby="dashboard-todo-title">
                 <div class="dashboard-section-heading">
                     <div>
-                        <span class="dashboard-section-index">01 / TODAY</span>
-                        <h2 id="dashboard-todo-title">To-do</h2>
-                        <p>Your priorities for today, pulled from your task list.</p>
+                        <h2 id="dashboard-todo-title">To-do</h2> 
                     </div>
                     <a class="dashboard-button dashboard-button-primary" href="Pages/tasks.html?create=todo">+ Add today’s to-do</a>
                 </div>
@@ -90,11 +130,8 @@
             <section class="dashboard-section dashboard-module-card dashboard-pera-card" id="dashboard-pera" aria-labelledby="dashboard-pera-title">
                 <div class="dashboard-section-heading dashboard-section-heading-compact">
                     <div>
-                        <span class="dashboard-section-index">02 / MONEY</span>
                         <h2 id="dashboard-pera-title">Baon Tracker</h2>
-                        <p>Your allowance and spending this month.</p>
                     </div>
-                    <a class="dashboard-icon-link dashboard-peso-icon" href="Pages/baon-tracker.html" aria-label="Open Baon Tracker">₱</a>
                 </div>
                 <div class="dashboard-money-hero">
                     <span>Remaining baon</span>
@@ -117,9 +154,7 @@
             <section class="dashboard-section dashboard-module-card dashboard-assistant-section" id="dashboard-acassistant" aria-labelledby="dashboard-assistant-title">
                 <div class="dashboard-assistant-brand">
                     <div class="dashboard-assistant-icon"><img src="Icons/aralkapAI-lightmode.webp" alt=""></div>
-                    <div>
-                        <span class="dashboard-section-index">03 / LEARN WITH AI</span>
-                        <h2 id="dashboard-assistant-title">Acassistant</h2>
+                    <div>                        <h2 id="dashboard-assistant-title">Acassistant</h2>
                         <p>Hi! What are you working through today? I can help you study, code, and prepare.</p>
                     </div>
                     <a class="dashboard-button dashboard-button-secondary dashboard-assistant-open" href="Pages/Acassistant.html">Open Acassistant <span aria-hidden="true">↗</span></a>
@@ -142,9 +177,7 @@
             <section class="dashboard-section dashboard-module-card" id="dashboard-reviewers" aria-labelledby="dashboard-reviewers-title">
                 <div class="dashboard-section-heading dashboard-section-heading-compact">
                     <div>
-                        <span class="dashboard-section-index">04 / REVIEW</span>
                         <h2 id="dashboard-reviewers-title">Reviewer</h2>
-                        <p>Pick up where your last study session left off.</p>
                     </div>
                     <a class="dashboard-icon-link" href="Pages/reviewer.html" aria-label="Generate a reviewer">+</a>
                 </div>
