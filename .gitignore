@@ -1,5 +1,4 @@
 .env
-firebase-config.js
 node_modules/
 .firebase/
 firebase-debug.log
